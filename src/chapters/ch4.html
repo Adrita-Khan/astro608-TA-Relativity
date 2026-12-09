@@ -1,0 +1,473 @@
+<chapter title="Foundations of general relativity" pages="105–134">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>GR describes gravitation as the geometry of spacetime. Chapter 3 gave the tools (manifold, metric, connection, curvature, geodesics). Here they are combined with physical principles to obtain Einstein's field equations.</p>
+<ol class="flow"><li>Spacetime and its global properties</li><li>Equivalence principle → local inertial frames → geodesic motion</li><li>Stress–energy tensor: the source</li><li>Field equations and the constant $\kappa$</li><li>Cosmological constant, solving, uniqueness</li></ol></div>
+
+<h2 id="s4-map">Chapter 4 mind map</h2>
+<p>The whole chapter on one page. Select any entry to go to where it is explained. Use <b>recall mode</b> to hide the details so that each branch can be self-tested.</p>
+<mindmap>
+= Foundations of general relativity :: Matter and energy curve spacetime, and free bodies follow that curvature
+# Spacetime @@ s4-1
+- Lorentzian 4-manifold $(M,\vb g)$ @@ s4-1
+- Oriented and time-oriented @@ s4-1-1
+- General covariance @@ s4-1
+# Local inertial frames @@ s4-2
+- At a point $g=\eta$ and $\Gamma=0$ @@ s4-2-1
+- 20 second derivatives survive: curvature @@ s4-2-1
+- Free fall is a timelike geodesic @@ s4-2-2
+- Riemann and Fermi normal coordinates @@ s4-2-3
+# Stress–energy tensor @@ s4-3
+- Energy, flux, momentum, stress @@ s4-3-1
+- $\nabla_\mu T^{\mu\nu}=0$ @@ s4-3-2
+- Dust: $T^{\mu\nu}=\rho u^\mu u^\nu$ @@ s4-3-4
+- Perfect fluid: $\rho$ and $p$ @@ s4-3-5
+# Field equations @@ s4-4
+- $G_{\mu\nu}=8\pi G\,T_{\mu\nu}/c^4$ @@ s4-4
+- Trace-reversed form @@ s4-4-1
+- Ricci changes volume, Weyl shape @@ s4-4-2
+- $\Lambda$ acts as vacuum energy @@ s4-6
+# Newtonian limit @@ s4-5
+- $g_{00}=-(1+2\phi/c^2)$ @@ s4-5-1
+- Geodesics give $\vb a=-\nabla\phi$ @@ s4-5-1
+- Poisson's equation fixes $8\pi G/c^4$ @@ s4-5-2
+# Structure and solutions @@ s4-7
+- 4 constraints, 6 evolution equations @@ s4-7
+- 3+1 initial value problem @@ s4-8-1
+- Exact, linear, post-Newtonian, numerical @@ s4-8
+- Lovelock: essentially unique @@ s4-9
+* Locally physics is special relativity. Gravity shows in how local frames fit together.
+* The coupling runs both ways: matter shapes geometry and geometry moves matter.
+* The form of the equations is almost forced. Newton's theory supplies the constant.
+</mindmap>
+<flow title="How the argument runs">
+a: Spacetime with a Lorentzian metric @@ s4-1
+b: Equivalence principle: local inertial frames @@ s4-2
+c: Free bodies follow geodesics @@ s4-2-2
+d: Sources: conserved $T_{\mu\nu}$ @@ s4-3
+e*: Field equations $G_{\mu\nu}\propto T_{\mu\nu}$ @@ s4-4
+f: Newtonian limit fixes the constant @@ s4-5
+g: Solve them: Chapters 5 and 6 @@ s4-8
+a > b
+a > d
+b > c
+d > e
+c > f
+e > f
+f > g
+</flow>
+
+<h2 id="s4-1">4.1 Spacetime and physical principles</h2>
+<p><b>Postulate.</b> Spacetime is a smooth 4-dimensional manifold $M$ with a Lorentzian metric $\vb g$ of signature $(-,+,+,+)$. The metric determines:</p>
+<ul><li>the causal structure (light cones);</li><li>proper time along timelike curves;</li><li>lengths of spacelike intervals;</li><li>the unique torsion-free, metric-compatible (Levi-Civita) connection $\nabla$;</li><li>the curvatures $R^\alpha{}_{\beta\gamma\delta}$, $R_{\alpha\beta}$, $R$.</li></ul>
+<p><b>General covariance:</b> physical laws are invariant under arbitrary smooth coordinate changes (diffeomorphisms), so they are written with tensor fields. Coordinates have no physical meaning of their own; only tensorial relations carry invariant content.</p>
+<p><b>Index convention from here on:</b> when $x^0$ is a time coordinate, Greek indices $\mu,\nu,\ldots$ run over $0,1,2,3$ and Latin indices $i,j,\ldots$ over $1,2,3$.</p>
+
+<h3 id="s4-1-1">4.1.1 Orientability of spacetime</h3>
+<p>Some global properties must be added by hand to match nature:</p>
+<ul><li>The weak interaction acts only on left-handed particles (right-handed antiparticles): parity is violated, so there must be a globally consistent distinction between left and right.</li>
+<li>There is an arrow of time: entropy grows, and particle physics violates time reversal through CP violation. So past and future must be globally distinguishable.</li></ul>
+<table class="plain"><thead><tr><th>Property</th><th>Meaning</th><th>If it fails</th></tr></thead><tbody>
+<tr><td><b>Time orientable</b></td><td>there is a continuous, nowhere-vanishing timelike vector field $\vb v$: a consistent choice of "future" half of every light cone</td><td>an observer could go round a loop and return with past and future swapped</td></tr>
+<tr><td><b>Spatially orientable</b></td><td>there is a smooth orthonormal spacelike triad ($(n-1)$-tuple) of consistent handedness</td><td>like a Möbius strip, a right-handed frame returns left-handed</td></tr>
+<tr><td><b>Orientable manifold</b></td><td>a consistent choice of positive volume on all charts (equivalently, a nowhere-vanishing volume 4-form)</td><td>no global oriented volume</td></tr></tbody></table>
+<p>Time + space orientability imply manifold orientability; the converse need not hold. GR's standard interpretation assumes spacetime has all three.</p>
+<fig name="mobius">Non-orientability on a Möbius strip: a right-handed frame carried once around returns as its mirror image.</fig>
+
+<h2 id="s4-2">4.2 The equivalence principle and local inertial frames</h2>
+<p><mark><b>Equivalence principle</b> (§2.2.2): <i>locally</i>, the effects of gravity can be transformed away by going to a freely falling frame.</mark> Mathematically, at any event $P$ there are coordinates with</p>
+$$@Local inertial frame@ g_{\mu\nu}(P)=\eta_{\mu\nu},\qquad\Gamma^\mu{}_{\alpha\beta}(P)=0\tag{4.1}$$
+<p>This is a <b>local inertial frame</b> (LIF), or <b>normal coordinates</b>. There the laws of special relativity hold, up to tidal corrections set by curvature.</p>
+
+<h3 id="s4-2-1">4.2.1 Normal coordinates: existence and counting</h3>
+<p>Expand the metric about $P$:</p>
+$$g_{\mu\nu}(x)=g_{\mu\nu}\big|_P+g_{\mu\nu,\alpha}\big|_P(x^\alpha-x^\alpha_P)+\tfrac12g_{\mu\nu,\alpha\beta}\big|_P(x^\alpha-x^\alpha_P)(x^\beta-x^\beta_P)+\cdots\tag{4.2}$$
+<p>Can new coordinates $y^\mu$ give $g_{\mu\nu}(P)=\eta_{\mu\nu}$ and $g_{\mu\nu,\alpha}(P)=0$ (4.3)? Count freedom against conditions.</p>
+<details class="deriv" open><summary>Step by step: the counting argument</summary>
+<p><b>Step 1, fix $g_{\mu\nu}(P)$.</b> The linear part of the transformation, $A^\mu{}_\alpha=\pd y^\mu/\pd x^\alpha|_P$ (4.4), has <b>16</b> parameters. $g_{\mu\nu}(P)=\eta_{\mu\nu}$ is <b>10</b> conditions. Always possible; the remaining $16-10=6$ are the Lorentz group (3 rotations, 3 boosts).</p>
+<p><b>Step 2, fix first derivatives.</b> The second derivatives $\pd^2y^\mu/\pd x^\alpha\pd x^\beta$ (4.5) give $4\times10=$ <b>40</b> parameters. $g_{\mu\nu,\alpha}(P)=0$ is $10\times4=$ <b>40</b> conditions. Exactly enough, so $\Gamma^\mu{}_{\alpha\beta}(P)=0$ (4.6), and at $P$ covariant derivatives become partial derivatives.</p>
+<p><b>Step 3, second derivatives cannot all vanish.</b> The third derivatives of $y^\mu$ give $4\times\binom{4+3-1}{3}=4\times20=$ <b>80</b> parameters. $g_{\mu\nu,\alpha\beta}(P)=0$ is $10\times10=$ <b>100</b> conditions. So $100-80=$ <b>20</b> combinations survive any coordinate choice: exactly the 20 independent components of Riemann.</p></details>
+<table class="plain num"><thead><tr><th>Quantity at $P$</th><th>Free parameters</th><th>Conditions</th><th>Result</th></tr></thead><tbody>
+<tr><td>$g_{\mu\nu}$</td><td>16</td><td>10</td><td>6 left over (Lorentz)</td></tr><tr><td>$g_{\mu\nu,\alpha}$</td><td>40</td><td>40</td><td>all removable</td></tr><tr><td>$g_{\mu\nu,\alpha\beta}$</td><td>80</td><td>100</td><td>20 remain (curvature)</td></tr></tbody></table>
+$$g_{\mu\nu}(P)=\eta_{\mu\nu},\quad\Gamma^\mu{}_{\alpha\beta}(P)=0,\quad R^\mu{}_{\nu\alpha\beta}(P)\neq0\ \text{in general}\tag{4.7}$$
+<div class="box key"><p class="bt">The precise equivalence principle</p><p>Gravity can be removed <i>locally</i>; tidal forces (curvature) cannot.</p></div>
+
+<h3 id="s4-2-2">4.2.2 Geodesics and free fall</h3>
+<p>In a small freely falling laboratory, free massive particles move with constant velocity:</p>
+$$\frac{\d^2x^\mu}{\d\tau^2}=0\tag{4.8}$$
+<div class="box margin"><p class="bt">Marking in the notes (p. 108)</p><p>Boxed and starred: $\d^2x^\mu/\d\tau^2=0$, valid <b>only in a LIF</b>.</p></div>
+<p>It is not tensorial. The tensor that reduces to $\d^2x^\mu/\d\tau^2$ in a LIF is $\nabla_{\dot\gamma}\dot\gamma$. So the law of free fall in any coordinates is</p>
+$$\nabla_{\dot\gamma}\dot\gamma=0\tag{4.9}$$
+$$@Free fall (timelike geodesic)@ \frac{\d^2x^\mu}{\d\tau^2}+\Gamma^\mu{}_{\alpha\beta}\frac{\d x^\alpha}{\d\tau}\frac{\d x^\beta}{\d\tau}=0\tag{4.10}$$
+<p><b>Freely falling test bodies follow timelike geodesics.</b> <mark>A geodesic is the "straightest possible" path in curved spacetime (and, for timelike curves, extremises proper time).</mark> Gravity is not a Newtonian force but geometry guiding motion.</p>
+<p class="small">Why $\tau$ is affine: the four-velocity $u^\mu=\d x^\mu/\d\tau$ has constant norm $u^\mu u_\mu=-c^2$. Light has no proper time, so null geodesics need another affine parameter $\lambda$.</p>
+
+<h3 id="s4-2-3">4.2.3 Riemann normal coordinates</h3>
+<p>Cartesian coordinates use straight lines through the origin as axes. Riemann (1854) did the same with geodesics. For $\vb v\in T_PM$ let $\gamma_{\vb v}$ be the geodesic with $\gamma_{\vb v}(0)=P$, $\dot\gamma_{\vb v}(0)=\vb v$ (4.11). The <b>exponential map</b> is</p>
+$$@Exponential map@ \exp_P(\vb v)=\gamma_{\vb v}(1)\tag{4.12}$$
+<p>Take an orthonormal basis $\vb e_\mu$ of $T_PM$, write $\vb v=v^\mu\vb e_\mu$, and give the point $Q=\exp_P(\vb v)$ the coordinates $x^\mu(Q)=v^\mu$ (4.13). Then $g_{\mu\nu}(P)=\eta_{\mu\nu}$, $\Gamma(P)=0$ (4.14), and</p>
+$$@Metric in Riemann normal coordinates@ g_{\mu\nu}(x)=\eta_{\mu\nu}-\tfrac13R_{\mu\alpha\nu\beta}(P)\,x^\alpha x^\beta+\mathcal O(|x|^3)\tag{4.15}$$
+<p>Curvature enters at <b>second order</b>: tides are the leading trace of gravity near $P$.</p>
+<fig name="normalcoords">Riemann normal coordinates: geodesics leaving $P$ serve as axes. Extended too far they cross again and the coordinates stop being one-to-one.</fig>
+<p><b>Range of validity.</b> To stop geodesics re-intersecting, and for the truncated expansion to be accurate:</p>
+$$|x^\alpha|\ll|R_{\mu\gamma\delta\nu}(P)|^{-1/2},\qquad|x^\alpha|\ll\frac{|R_{\mu\gamma\delta\nu}(P)|}{|R_{\mu\gamma\delta\nu,\rho}(P)|}\tag{4.16–4.17}$$
+
+<h3 id="s4-2-4">4.2.4 Fermi normal coordinates</h3>
+<p>Riemann coordinates serve one point. For a freely falling <i>observer</i> one builds coordinates along a whole timelike geodesic $\gamma(\tau)$ (Fermi, 1922).</p>
+<ol><li>$\vb u=\dot\gamma$ with $u^\mu u_\mu=-c^2$.</li><li>At $\gamma(\tau_0)$ choose an orthonormal <b>tetrad</b> $\{\vb e_a\}$, $g_{\mu\nu}e_a^\mu e_b^\nu=\eta_{ab}$, with $\vb e_0=\vb u/c$. The index $a$ labels the tetrad legs.</li>
+<li>Parallel transport it: $\nabla_{\vb u}\vb e_a=0$ (4.18). (An accelerated worldline would need Fermi–Walker transport, not covered here.)</li>
+<li>From $\gamma(\tau)$ shoot spacelike geodesics orthogonal to $\vb u$: $Q=\exp_{\gamma(\tau)}(v^i\vb e_i)$.</li>
+<li>Coordinates of $Q$: $x^0=\tau$, $x^i=v^i$ (4.19) (take $x^0=c\tau$ for length units).</li></ol>
+<p>On the whole geodesic $g_{\mu\nu}=\eta_{\mu\nu}$, $\Gamma=0$ (4.20), and nearby:</p>
+$$g_{00}=-1-R_{0i0j}x^ix^j,\quad g_{0i}=-\tfrac23R_{0kij}x^kx^j,\quad g_{ij}=\delta_{ij}-\tfrac13R_{ikjl}x^kx^l\qquad+\,\mathcal O(|x|^3)\tag{4.21–4.23}$$
+<p>All corrections are quadratic in distance: in a falling laboratory the leading gravitational effects are tides. Validity: a tube around $\gamma$, limited by caustics of the spatial geodesics and by the curvature radius; along $\gamma$ itself valid for all $\tau$.</p>
+<fig name="fermi">Fermi coordinates: a parallel-transported frame along the observer's worldline, valid inside a tube around it.</fig>
+
+<h2 id="s4-3"><mark>4.3 The stress–energy tensor</mark></h2>
+<h3 id="s4-3-1">4.3.1 General introduction</h3>
+<p>In SR the <mark>energy, momentum and stresses of continuous matter or fields</mark> are one object, the <mark><b>stress–energy tensor</b> $\vb T$, a symmetric $(2,0)$ tensor field $T^{\mu\nu}$</mark>. Von Laue (1911), building on Maxwell, Abraham and Minkowski, showed that the classical stress tensor must be combined with energy and momentum densities into a single relativistic object. Einstein generalised it to curved spacetime in 1915 as the universal source.</p>
+<p><b>Geometric definition:</b></p>
+<div class="box def"><p>$T^{\mu\nu}$ = flux density of the $\nu$-component of four-momentum across the hypersurface $x^\mu={\rm const}$.</p></div>
+<p class="small">The total flux through a hypersurface $\Sigma$ with normal $n_\mu$ is $\Phi^\nu=\int_\Sigma T^{\mu\nu}n_\mu\,d\Sigma$.</p>
+<p>This fixes how components transform, but physical meaning needs an observer's orthonormal axes. In an inertial (orthonormal) frame:</p>
+<fig name="tmunu">The anatomy of $T^{\mu\nu}$, with the hand-drawn block diagram from page 112.</fig>
+<table class="plain"><thead><tr><th>Component</th><th>Physical meaning</th></tr></thead><tbody>
+<tr><td>$T^{00}$</td><td>energy density</td></tr><tr><td>$T^{0i}$</td><td>$i$-th component of momentum density (times $c$)</td></tr><tr><td>$T^{i0}$</td><td>energy flux in direction $i$ (divided by $c$)</td></tr><tr><td>$T^{ij}$</td><td>stress tensor: pressure (diagonal) and shear (off-diagonal)</td></tr></tbody></table>
+<widget name="tmunu">Click a component of $T^{\mu\nu}$ to see what flows through which surface.</widget>
+<p>These readings carry over to GR only in an orthonormal LIF.</p>
+<p><b>★ Symmetry.</b> <mark>Conservation of angular momentum requires $T^{\mu\nu}=T^{\nu\mu}$</mark> for ordinary matter and fields. In particular <mark>momentum density $T^{0i}$ equals energy flux $T^{i0}$</mark>: energy and momentum are parts of one four-vector $p^\mu=(E/c,p^i)$ and mix under Lorentz transformations. (Coordinates here: $x^\mu=(ct,x^i)$, $\eta={\rm diag}(-1,1,1,1)$.)</p>
+
+<h3 id="s4-3-2">4.3.2 Conservation laws</h3>
+<p><mark>In SR with global Cartesian coordinates all Christoffel symbols vanish everywhere</mark>, and local conservation of energy–momentum is</p>
+$$\pd_\mu T^{\mu\nu}=0\tag{4.24}$$
+<p>In curved spacetime no coordinates kill all $\Gamma$ everywhere, and $\pd_\mu T^{\mu\nu}$ is not a tensor. We need a derivative that acts on tensors, returns a tensor and reduces to $\pd_\mu$ in a LIF: the <mark>Levi-Civita covariant derivative</mark>. So the <mark>special-relativistic conservation law becomes in GR</mark></p>
+$$@Local energy-momentum conservation@ \nabla_\mu T^{\mu\nu}=0\tag{4.25}$$
+<p>valid in all coordinates and <mark>reducing to $\pd_\mu T^{\mu\nu}=0$ in a freely falling frame</mark>. ★ <mark>It expresses local conservation of energy and momentum for matter and fields on curved spacetime.</mark></p>
+<div class="box tip"><p class="bt">Unpack the components</p><p>$\nu=0$: $\pd_t(\text{energy density})+\nabla\cdot(\text{energy flux})=0$. $\nu=i$: $\pd_t(\text{momentum density})_i+\pd_j(\text{stress})_{ij}=0$ (Euler's equation for a fluid). In curved spacetime the $\Gamma$ terms describe the exchange with the gravitational field, so there is in general no global conserved energy.</p></div>
+
+<h3 id="s4-3-3">4.3.3 The momentarily comoving reference frame</h3>
+<p><mark>An <b>MCRF</b> is a LIF at an event $p$ on a fluid element's worldline in which that element is instantaneously at rest.</mark> Boost among all LIFs so the time basis vector aligns with the fluid's four-velocity ($u^\mu u_\mu=-c^2$):</p>
+$$\vb e_0=\frac{\vb u}{c}\quad(4.26)\qquad\Rightarrow\qquad u^\mu(p)=(c,0,0,0)\tag{4.27}$$
+<p>This fixes the three boosts; three rotations remain free. The component meanings are as in SR: $T_{00}$ energy density, $T_{0i}$ momentum density / energy flux (up to sign from lowering the index), $T_{ij}$ spatial stresses, all in the fluid's rest frame.</p>
+
+<h3 id="s4-3-4">4.3.4 Stress–energy tensor for dust</h3>
+<p><mark><b>Dust</b>: idealised matter of non-interacting particles with no internal relative motion.</mark> All particles at an event share one four-velocity, so their worldlines form a <i>geodesic congruence</i> (a family of non-crossing geodesics filling a region, $u^\nu\nabla_\nu u^\mu=0$). Describe it by $u^\mu(x)$ and rest mass density $\rho(x)$. In the MCRF:</p>
+<ul><li><mark>the only non-zero quantity is the rest energy density $\rho c^2$;</mark></li><li><mark>no momentum density, $T^{0i}=0$;</mark></li><li><mark>no stresses, $T^{ij}=0$.</mark></li></ul>
+$$T^{\mu\nu}_{\rm MCRF}=\begin{pmatrix}\rho c^2&0_{1\times3}\\0_{3\times1}&0_{3\times3}\end{pmatrix}\tag{4.28}$$
+<p>Since $u^\mu u^\nu={\rm diag}(c^2,0,0,0)$ here (4.29), we have $T^{\mu\nu}=\rho u^\mu u^\nu$ (4.30). A tensor equation true in one frame is true in all:</p>
+$$@Dust@ T^{\mu\nu}_{\rm dust}=\rho\,u^\mu u^\nu\tag{4.31}$$
+
+<h3 id="s4-3-5">4.3.5 Perfect (ideal) fluids</h3>
+<p>Real fluids <b>exert pressure</b>; an ideal fluid is isotropic in its rest frame:</p>
+$$u^\mu=(c,0,0,0),\qquad T^{\mu\nu}_{\rm MCRF}=\begin{pmatrix}\rho c^2&0\\0&p\,\delta^{ij}\end{pmatrix}\tag{4.32}$$
+<p>$\rho$ is the rest mass density and $p$ the isotropic pressure: the same in all directions.</p>
+<details class="deriv" open><summary>Step by step: covariant form</summary>
+<p><b>1.</b> $u^\mu u^\nu={\rm diag}(c^2,0,0,0)$ (4.33).</p>
+<p><b>2.</b> Subtract: $T^{\mu\nu}-(\rho+p/c^2)u^\mu u^\nu={\rm diag}(\rho c^2-\rho c^2-p,\ p,p,p)={\rm diag}(-p,p,p,p)=p\,\eta^{\mu\nu}$ (4.34).</p>
+<p><b>3.</b> At $p$ in a LIF $g^{\mu\nu}=\eta^{\mu\nu}$, so replace $\eta^{\mu\nu}\to g^{\mu\nu}$ (4.35). The result is tensorial, hence general.</p></details>
+$$@Perfect fluid@ T^{\mu\nu}=\left(\rho+\frac{p}{c^2}\right)u^\mu u^\nu+p\,g^{\mu\nu}\tag{4.36}$$
+<div class="box margin"><p class="bt">Handwritten note (p. 114)</p><p>In the rest frame $T={\rm diag}(\rho,p,p,p)$, reading $\rho$ as the energy density $\rho_mc^2$.</p></div>
+<fig name="fluids">Dust has no momentum exchange between particles; an ideal fluid pushes equally on every face of a small element.</fig>
+
+<h3 id="s4-3-6">4.3.6 Physical decomposition of the stress–energy tensor</h3>
+<p>In arbitrary coordinates the components are not directly "energy density" or "momentum flux" until projected onto an observer's frame.</p>
+<p><b>Observer:</b> a future-directed timelike worldline $\gamma(\tau)$, $\tau$ = the reading of the observer's own clock. The tangent $\vb u$ (four-velocity) is the observer's time axis. It singles out the <b>instantaneous rest space</b>, all directions that are "spatial" for this observer:</p>
+$${\rm Rest}(\vb u)=\{\vb X\in T_pM\mid g_{\mu\nu}X^\mu u^\nu=0\}\tag{4.37}$$
+<details class="deriv" open><summary>Step by step: the orthogonal projector</summary>
+<p>From linear algebra, $\vb v_\parallel=\dfrac{\langle\vb v,\vb u\rangle}{\langle\vb u,\vb u\rangle}\vb u$ (4.38) and $\vb v_\perp=\vb v-\vb v_\parallel$ (4.39). In components:</p>
+$$v^\mu_\perp=\left(\delta^\mu{}_\nu-\frac{u_\nu u^\mu}{g_{\gamma\delta}u^\gamma u^\delta}\right)v^\nu=h^\mu{}_\nu v^\nu\tag{4.40}$$
+<p>Apply it to both factors of $v^\mu w^\nu=(v_\parallel+v_\perp)^\mu(w_\parallel+w_\perp)^\nu$ (4.41). Any $(2,0)$ tensor splits uniquely:</p>
+$$A^{\mu\nu}=A_{\parallel\parallel}u^\mu u^\nu+u^\mu A^\nu_{\parallel\perp}+u^\nu A^\mu_{\perp\parallel}+A^{\mu\nu}_{\perp\perp}\tag{4.42}$$
+$$A_{\parallel\parallel}=\frac{u_\alpha u_\beta A^{\alpha\beta}}{(g_{\gamma\delta}u^\gamma u^\delta)^2},\ A^\nu_{\parallel\perp}=\frac{u_\alpha h^\nu{}_\beta A^{\alpha\beta}}{g_{\gamma\delta}u^\gamma u^\delta},\ A^\mu_{\perp\parallel}=\frac{u_\beta h^\mu{}_\alpha A^{\alpha\beta}}{g_{\gamma\delta}u^\gamma u^\delta},\ A^{\mu\nu}_{\perp\perp}=h^\mu{}_\alpha h^\nu{}_\beta A^{\alpha\beta}\tag{4.43–4.46}$$
+<p>(one scalar, two spatial vectors, one spatial tensor).</p></details>
+<p>With $g_{\mu\nu}u^\mu u^\nu=-c^2$ (4.47):</p>
+$$@Rest-space projector@ h^\mu{}_\nu=\delta^\mu{}_\nu+\frac1{c^2}u^\mu u_\nu,\qquad h_{\mu\nu}=g_{\mu\nu}+\frac1{c^2}u_\mu u_\nu\tag{4.48, 4.52}$$
+<p>It is idempotent, $h^\mu{}_\alpha h^\alpha{}_\nu=h^\mu{}_\nu$ (4.49), and kills the time direction, $h^\mu{}_\nu u^\nu=0$ (4.50). In an MCRF $h^\mu{}_\nu={\rm diag}(0,1,1,1)$ (4.51).</p>
+<fig name="projection">Splitting a vector into the part along the observer's time axis and the part in the observer's rest space.</fig>
+<p><b>Summary:</b> contracting with $\vb u$ extracts what is measured along the observer's time; projecting with $h$ extracts what is in the rest space. This replaces the flat-space rule "look at the 0-component".</p>
+
+<h3 id="s4-3-7">4.3.7 Physical interpretation of the stress–energy tensor</h3>
+<table class="plain"><thead><tr><th>Quantity measured by observer $u^\mu$</th><th>Definition</th></tr></thead><tbody>
+<tr><td><b>Energy density</b> ($\epsilon=c^2A_{\parallel\parallel}$)</td><td>$\epsilon=\dfrac1{c^2}T_{\mu\nu}u^\mu u^\nu$ (4.53)</td></tr>
+<tr><td><b>Momentum density / energy flux</b> (spatial: $q_\mu u^\mu=0$)</td><td>$q_\mu=-\dfrac1{c^2}h_\mu{}^\alpha T_{\alpha\beta}u^\beta$ (4.54)</td></tr>
+<tr><td><b>Isotropic pressure</b> (1/3 because rest space is 3D)</td><td>$p=\tfrac13h^{\mu\nu}T_{\mu\nu}$ (4.55)</td></tr>
+<tr><td><b>Anisotropic stress</b> (symmetric, spatial, trace-free: shear and distortion)</td><td>$\pi_{\mu\nu}=h_\mu{}^\alpha h_\nu{}^\beta T_{\alpha\beta}-ph_{\mu\nu}$ (4.56)</td></tr></tbody></table>
+$$@Decomposition of the stress-energy tensor@ T_{\mu\nu}=\frac{\epsilon}{c^2}u_\mu u_\nu+(q_\mu u_\nu+q_\nu u_\mu)+p\,h_{\mu\nu}+\pi_{\mu\nu}\tag{4.57}$$
+<div class="box check"><p class="bt">Check this in the notes (eq. 4.57)</p><p>The notes put a factor $1/c^2$ in front of $(q_\mu u_\nu+q_\nu u_\mu)$. With $q_\mu$ defined as the momentum density in (4.54) there is none: contract (4.57) with $u^\nu$ and project with $h$ to check that (4.54) is recovered. The version above is consistent.</p></div>
+<p><b>Ideal fluid:</b> no heat flux, no anisotropic stress ($q_\mu=0=\pi_{\mu\nu}$):</p>
+$$T_{\mu\nu}=\frac{\epsilon}{c^2}u_\mu u_\nu+ph_{\mu\nu}=\frac{\epsilon+p}{c^2}u_\mu u_\nu+p\,g_{\mu\nu}\tag{4.58}$$
+<p>In the MCRF this gives $T_{00}=\epsilon$, $T_{ij}=p\,\delta_{ij}$.</p>
+
+<h2 id="s4-4">4.4 From Newtonian gravity to general relativity</h2>
+
+<flow title="Building the field equations">
+a: Newton: $\nabla^2\phi=4\pi G\rho$ @@ s4-4
+b: Right side: energy density becomes the tensor $T_{\mu\nu}$ @@ s4-3
+c: Left side: curvature with at most second derivatives of $g$ @@ s4-4
+d: Must be symmetric and divergence-free, like $T_{\mu\nu}$ @@ s4-3-2
+e*: $G_{\mu\nu}+\Lambda g_{\mu\nu}=\kappa\,T_{\mu\nu}$ @@ s4-6
+f: Match the Newtonian limit @@ s4-5-2
+g*: $\kappa=8\pi G/c^4$ @@ s4-5-2
+a > b
+a > c
+b > d
+c > d
+d > e
+e > f
+f > g
+</flow>
+
+<p>Newtonian gravity has two equations: a <b>field equation</b> (how matter makes the field) and an <b>equation of motion</b> (how the field moves matter).</p>
+$$@Poisson equation@ \nabla^2\phi=4\pi G\rho\qquad\qquad\frac{\d^2\vb x}{\d t^2}=-\nabla\phi\tag{4.59, 4.60}$$
+<p>$G$ is Newton's constant and $\phi(\vb x)$ the potential. Poisson's equation involves second derivatives of $\phi$; keep that in mind. Einstein needed relativistic analogues of both. The equation of motion we already have (§4.2.2):</p>
+$$\frac{\d^2x^\mu}{\d\tau^2}+\Gamma^\mu{}_{\nu\rho}\frac{\d x^\nu}{\d\tau}\frac{\d x^\rho}{\d\tau}=0\tag{4.61}$$
+<p>where <mark>$\tau$ is the proper time along the trajectory</mark>.</p>
+<p>For the field equation: the Newtonian source is $\rho$, but SR says mass and energy are equivalent, momentum has inertia, and pressure and stress matter dynamically. All are packaged <mark>covariantly in the stress–energy tensor</mark>; <mark>in a LIF, $T^{00}$ of dust is $\rho c^2$</mark>. So look for</p>
+$$O^{\mu\nu}=\kappa T^{\mu\nu},\qquad O_{\mu\nu}=\kappa T_{\mu\nu}\tag{4.62–4.63}$$
+<details class="deriv" open><summary>Step by step: building $O_{\mu\nu}$</summary>
+<p><b>Requirement 1:</b> $O_{\mu\nu}$ is a symmetric $(0,2)$ tensor built from $g$ and at most its first and second derivatives (as in Poisson and Maxwell; higher derivatives bring Ostrogradsky instabilities). The candidates are $R_{\mu\nu}$, $Rg_{\mu\nu}$, $g_{\mu\nu}$.</p>
+<p><b>Simplest form</b> (the coefficient of $R_{\mu\nu}$ is absorbed in $\kappa$):</p>
+$$O_{\mu\nu}=R_{\mu\nu}+\alpha Rg_{\mu\nu}+\beta g_{\mu\nu},\qquad\alpha,\beta\in\mathbb R\tag{4.64}$$
+<p><b>Requirement 2:</b> local conservation, $\nabla^\mu T_{\mu\nu}=0$ (4.65), forces $\nabla^\mu O_{\mu\nu}=0$ (4.66). Metric compatibility removes the $\beta$ term, leaving $(R_{\mu\nu}+\alpha Rg_{\mu\nu})^{;\mu}=0$ (4.67).</p>
+<p><b>Use Bianchi</b> (3.196): $R_{\mu\nu}{}^{;\mu}=\tfrac12R_{;\nu}$, so $(\tfrac12+\alpha)R_{;\nu}=0$ for every spacetime, hence $\alpha=-\tfrac12$:</p>
+$$O_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}+\beta g_{\mu\nu}=G_{\mu\nu}+\beta g_{\mu\nu}\tag{4.68}$$</details>
+<p>In 1915 Einstein took $\beta=0$ (see §4.6), giving the <b>Einstein field equations</b> (EFE):</p>
+$$@★ Einstein field equations@ R_{\mu\nu}-\frac12Rg_{\mu\nu}=\kappa\,T_{\mu\nu},\qquad\kappa=\frac{8\pi G}{c^4}\tag{4.69}$$
+<nota>
+$g_{\mu\nu}$ :: metric tensor :: the unknown field; gravity itself
+$R_{\mu\nu},\ R$ :: Ricci tensor and scalar :: contractions of curvature
+$G_{\mu\nu}$ :: Einstein tensor :: divergence-free combination of curvature
+$T_{\mu\nu}$ :: stress–energy tensor :: the source: energy, momentum, pressure, stress
+$\kappa$ :: coupling constant, $8\pi G/c^4\approx2.08\times10^{-43}\,{\rm N^{-1}}$ :: tiny: spacetime is very stiff
+$G,\ c$ :: Newton's constant; speed of light :: set the scales
+</nota>
+<p>Gravity is not a force acting inside spacetime; it is spacetime geometry. Wheeler's summary: "Matter tells spacetime how to curve; spacetime tells matter how to move."</p>
+<fig name="efe">The two-way loop of GR: the field equations (curvature from matter) and the geodesic equation (motion from curvature).</fig>
+<div class="box history"><p class="bt">Einstein's four papers of November 1915</p>
+<p>Three years after adopting the metric as the gravitational field, Einstein published four successive versions in one month (writing to his son Hans Albert that it was among the finest work of his life, and that he often forgot lunch).</p>
+<ul class="timeline">
+<li><b>4 Nov</b>: $R_{\mu\nu}=-\kappa T_{\mu\nu}$, restricted to coordinates with $\sqrt{-g}=1$. Not generally covariant; $\nabla^\mu T_{\mu\nu}=0$ not automatic.</li>
+<li><b>11 Nov</b>: $\sqrt{-g}=1$ becomes just a coordinate condition. To keep conservation he had to assume $T=T^\mu{}_\mu=0$, true only for electromagnetic radiation (reflecting the hope that all matter was electromagnetic).</li>
+<li><b>18 Nov</b>: with the same equations he computes Mercury's anomalous perihelion advance and gets the observed value.</li>
+<li><b>25 Nov</b>: drops $T=0$ by adding the trace term: $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa T_{\mu\nu}$, identically divergence-free.</li></ul></div>
+
+<h3 id="s4-4-1">4.4.1 Trace-reversed form</h3>
+<details class="deriv" open><summary>Step by step</summary>
+<p>Contract (4.69) with $g^{\mu\nu}$: $g^{\mu\nu}R_{\mu\nu}-\tfrac12Rg^{\mu\nu}g_{\mu\nu}=\kappa g^{\mu\nu}T_{\mu\nu}$ (4.70). In 4D, $g^{\mu\nu}g_{\mu\nu}=4$, so</p>
+$$R-2R=\kappa T\quad\Rightarrow\quad R=-\kappa T,\qquad T:=T^\mu{}_\mu\tag{4.71}$$
+<p>Substitute back into (4.69).</p></details>
+$$@Trace-reversed field equations@ R_{\mu\nu}=\kappa\left(T_{\mu\nu}-\tfrac12T\,g_{\mu\nu}\right)\tag{4.72}$$
+<p>This shows directly what sources the Ricci tensor. In vacuum ($T_{\mu\nu}=0$): $R_{\mu\nu}=0$.</p>
+
+<h3 id="s4-4-2">4.4.2 Physical meaning of the field equations</h3>
+$$G_{\mu\nu}=\kappa T_{\mu\nu}\tag{4.73}$$
+<p>Follow a small cloud of freely falling test particles.</p>
+<p><b><mark>Ricci curvature: change of volume.</mark></b> For a tiny ball of non-interacting particles, initially at rest relative to each other, with volume $V(\tau)$:</p>
+$$@Volume change of a dust ball@ \frac1V\frac{\d^2V}{\d\tau^2}=-R_{\mu\nu}u^\mu u^\nu\tag{4.74}$$
+<p><mark class="y">The Ricci tensor directly controls the convergence or divergence of nearby geodesics.</mark> Einstein's equation says this is set by local energy, momentum flow and pressure:</p>
+$$R_{\mu\nu}u^\mu u^\nu=\kappa\left(T_{\mu\nu}u^\mu u^\nu+\tfrac12Tc^2\right)\tag{4.75}$$
+<div class="box check"><p class="bt">Check this in the notes (eq. 4.75)</p><p>The notes write $+\tfrac12T$; since $g_{\mu\nu}u^\mu u^\nu=-c^2$ the term is $+\tfrac12Tc^2$. For an ideal fluid the right side is $\tfrac12\kappa c^2(\epsilon+3p)$: pressure gravitates too.</p></div>
+<p><i>Matter tells spacetime how to focus or defocus geodesics.</i> A dust cloud collapses faster with higher energy density, pressure or energy flux.</p>
+<p><b>Weyl curvature: change of shape.</b> (4.74) says nothing about shape. A sphere can become an ellipsoid or be sheared at fixed volume. <mark class="y">Shape distortions are governed by the Weyl tensor $C_{\mu\nu\rho\sigma}$, the part of curvature not fixed by the local matter.</mark> It encodes the "free" gravitational field: gravitational waves and tides from distant matter.</p>
+$$\text{Ricci}\longrightarrow\textbf{volume change}\qquad\text{Weyl}\longrightarrow\textbf{shape change (tidal shear)}\tag{4.76}$$
+<widget name="dustball">Compare a ball of test particles inside matter (Ricci: shrinks uniformly) with one outside a star (Weyl: stretches radially, squeezes sideways, same volume).</widget>
+<div class="box key"><p class="bt">Summary</p><p>The field equations do <b>not</b> fix all of the curvature. They fix only the Ricci part (focusing by local matter). The Weyl part carries tides, radiation and the influence of distant masses, determined by the field equations together with the Bianchi identities and boundary conditions.</p></div>
+
+<h2 id="s4-5">4.5 ★ Newtonian limit</h2>
+<p>We fix $\kappa$ by requiring that <mark>GR reproduces Newtonian gravity in the appropriate limit:</mark></p>
+<ol><li><mark>weak gravitational fields;</mark></li><li><mark>slow motion of matter;</mark></li><li><mark>no time evolution of the field.</mark></li></ol>
+<div class="box margin"><p class="bt">Handwritten note (p. 122)</p><p>Start from $\dfrac{\d^2x^\mu}{\d\tau^2}+\Gamma^\mu{}_{\alpha\beta}\dfrac{\d x^\alpha}{\d\tau}\dfrac{\d x^\beta}{\d\tau}=0$.</p></div>
+
+<h3 id="s4-5-1">4.5.1 Geodesic equation</h3>
+<details class="deriv" open><summary>Step by step: from geodesic to Newton</summary>
+<p><b>0. Start</b> (4.77): $\dfrac{\d^2x^\mu}{\d\tau^2}+\Gamma^\mu{}_{\alpha\beta}\dfrac{\d x^\alpha}{\d\tau}\dfrac{\d x^\beta}{\d\tau}=0$.</p>
+<p><b>1. Slow motion:</b> $|\d x^i/\d t|\ll c$ implies $|\d x^i/\d\tau|\ll c\,\d t/\d\tau=\d x^0/\d\tau$ (4.78). Only the $00$ term survives:</p>
+$$\frac{\d^2x^\mu}{\d\tau^2}+\Gamma^\mu{}_{00}\left(\frac{\d x^0}{\d\tau}\right)^2\simeq0\tag{4.79}$$
+<p><b>2. Static field:</b> $\Gamma^\mu{}_{00}=\tfrac12g^{\mu\nu}(g_{0\nu,0}+g_{0\nu,0}-g_{00,\nu})$ (4.80) reduces to $\Gamma^\mu{}_{00}=-\tfrac12g^{\mu\nu}g_{00,\nu}$ (4.81).</p>
+<p><b>3. Weak field:</b></p>
+$$g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu},\qquad|h_{\mu\nu}|\ll1\tag{4.82}$$
+<p><b>4. Inverse metric:</b> write $g^{\mu\nu}=\eta^{\mu\nu}+\varepsilon^{\mu\nu}$. Then $(\eta^{\mu\nu}+\varepsilon^{\mu\nu})(\eta_{\nu\sigma}+h_{\nu\sigma})=\delta^\mu{}_\sigma$ (4.83). Drop $\varepsilon h$: $\varepsilon^{\mu\nu}\eta_{\nu\sigma}+\eta^{\mu\nu}h_{\nu\sigma}\simeq0$ (4.84). Contract with $\eta^{\sigma\rho}$:</p>
+$$g^{\mu\nu}=\eta^{\mu\nu}-h^{\mu\nu}\tag{4.85}$$
+<p><b>5.</b> Then $\Gamma^\mu{}_{00}\simeq-\tfrac12(\eta^{\mu\nu}-h^{\mu\nu})h_{00,\nu}\simeq-\tfrac12\eta^{\mu\nu}h_{00,\nu}$ (4.86), and</p>
+$$\frac{\d^2x^\mu}{\d\tau^2}-\frac12\eta^{\mu\nu}h_{00,\nu}\,c^2\left(\frac{\d t}{\d\tau}\right)^2\simeq0\tag{4.87}$$
+<p><b>6. $\mu=0$:</b> $h_{00,0}=0$, so $c\,\d^2t/\d\tau^2\simeq0$, $t=a\tau+b$ (4.88). Choose $a=1$, $b=0$: $t=\tau$.</p>
+<p><b>7. Spatial components:</b></p>
+$$\frac{\d^2x^i}{\d t^2}-\frac{c^2}{2}h_{00,i}\simeq0\tag{4.89}$$
+<p><b>8. Match</b> Newton, $\d^2x^i/\d t^2=-\pd_i\phi$ (4.90): $h_{00}=-2\phi/c^2+{\rm const}$ (4.91). The constant is removed by rescaling time or fixed by $g_{00}\to-1$ at infinity.</p></details>
+$$@★ Newtonian limit of g00@ g_{00}=-\left(1+\frac{2\phi}{c^2}\right)\tag{4.92}$$
+<p>The Newtonian potential is a small perturbation of the time–time component of the metric. Newtonian gravity is, to leading order, the <b>uneven flow of time</b>.</p>
+
+<h3 id="s4-5-2">4.5.2 Field equations</h3>
+<p>They should reduce to Poisson's equation. In quasi-inertial coordinates $u^\mu=\gamma(c,v^i)$ with $\gamma=(1-v^2/c^2)^{-1/2}\simeq1$ (4.93), and $T^{\mu\nu}=(\rho+p/c^2)u^\mu u^\nu+pg^{\mu\nu}$ (4.94). Cold, slow matter (gas, fluids, planets, stars well below nuclear density) has $v\ll c$ and $p\ll\rho c^2$:</p>
+$$T^{00}\simeq\rho c^2,\quad T^{0i}\simeq\rho c\,v^i,\quad T^{ij}\simeq\rho v^iv^j+p\delta^{ij};\qquad\frac{T^{0i}}{T^{00}}\sim\frac vc,\quad\frac{T^{ij}}{T^{00}}\sim\frac{v^2}{c^2}+\frac{p}{\rho c^2}\tag{4.95–4.96}$$
+<p>So $T^{00}$ dominates; $T^{0i}$ is one power of $v/c$ down (post-Newtonian), $T^{ij}$ two powers.</p>
+<details class="deriv" open><summary>Step by step: the source side</summary>
+<p><b>Trace:</b> $T=g_{\mu\nu}T^{\mu\nu}\simeq\eta_{\mu\nu}T^{\mu\nu}\simeq-\rho c^2$ (4.97). ($h^{\mu\nu}T_{\mu\nu}\sim(\phi/c^2)\rho c^2$ is higher order.)</p>
+<p><b>Trace-reversed source:</b></p>
+$$T_{\mu\nu}-\tfrac12Tg_{\mu\nu}\simeq{\rm diag}(\rho c^2,0,0,0)+\tfrac12\rho c^2\,{\rm diag}(-1,1,1,1)=\frac{\rho c^2}{2}{\rm diag}(1,1,1,1)\tag{4.98}$$
+<p>proportional to the identity.</p></details>
+<details class="deriv" open><summary>Step by step: the geometry side (linearised curvature)</summary>
+<p>Raise and lower with $\eta_{\mu\nu}$ and keep first order in $h$:</p>
+$$\Gamma^\mu{}_{\alpha\beta}\simeq\tfrac12\eta^{\mu\nu}(h_{\beta\nu,\alpha}+h_{\alpha\nu,\beta}-h_{\alpha\beta,\nu})\tag{4.99}$$
+<p>Products $\Gamma\Gamma$ are second order, so $R^\alpha{}_{\beta\gamma\delta}\simeq\Gamma^\alpha{}_{\delta\beta,\gamma}-\Gamma^\alpha{}_{\gamma\beta,\delta}$ (4.100), giving</p>
+$$@Linearised Riemann tensor@ R^\alpha{}_{\beta\gamma\delta}\simeq\tfrac12\eta^{\alpha\nu}(h_{\delta\nu,\gamma\beta}-h_{\delta\beta,\gamma\nu}-h_{\gamma\nu,\delta\beta}+h_{\gamma\beta,\delta\nu})\tag{4.101}$$
+<p>(valid for any perturbation of Minkowski; the starting point for gravitational waves and tides).</p>
+$$R_{\beta\delta}=\tfrac12\eta^{\alpha\nu}(h_{\delta\nu,\alpha\beta}-h_{\delta\beta,\alpha\nu}-h_{\alpha\nu,\delta\beta}+h_{\alpha\beta,\delta\nu})\tag{4.102}$$
+<p><b>The 00 component</b> with $h_{\mu\nu,0}=0$:</p>
+$$R_{00}\simeq-\tfrac12\eta^{\alpha\nu}h_{00,\alpha\nu}=-\tfrac12\nabla^2h_{00}\tag{4.103}$$</details>
+<details class="deriv" open><summary>Step by step: fixing κ</summary>
+<p>The 00 component of $R_{\mu\nu}=\kappa(T_{\mu\nu}-\tfrac12Tg_{\mu\nu})$ (4.104) is $R_{00}\simeq\kappa\rho c^2/2$ (4.105), so</p>
+$$-\tfrac12\nabla^2h_{00}\simeq\tfrac\kappa2\rho c^2\ \Rightarrow\ \nabla^2h_{00}\simeq-\kappa\rho c^2\tag{4.106}$$
+<p>Insert $h_{00}=-2\phi/c^2$:</p>
+$$\nabla^2\phi=\tfrac\kappa2\rho c^4\tag{4.107}$$
+<p>Compare with $\nabla^2\phi=4\pi G\rho$:</p>
+$$@Einstein's constant@ \kappa=\frac{8\pi G}{c^4}\tag{4.108}$$</details>
+<h4>What the other components say</h4>
+<p><b>Time–space:</b> for a static field $R_{0i}\simeq\tfrac12(-\nabla^2h_{i0}+h^j{}_{0,ij})$ (4.109), and its source is suppressed by $v/c$, so $\tfrac12(-\nabla^2h_{i0}+h^j{}_{0,ij})\simeq0$ (4.110), solved by $h_{0i}\simeq0$ (4.111). At post-Newtonian order mass currents do source this sector: <b>gravitomagnetism</b>, frame dragging, the Lense–Thirring effect.</p>
+<p><b>Space–space:</b></p>
+$$R_{ij}\simeq\tfrac12\big(h_{00,ij}+h^k{}_{j,ki}-h_{ij,kk}-h^k{}_{k,ij}+h^k{}_{i,jk}\big)\tag{4.112}$$
+<p>The source is isotropic, $\propto\delta_{ij}$. Splitting into trace and trace-free parts, the trace-free equations (with regularity and fall-off at infinity) force the spatial perturbation to be isotropic and tied to $h_{00}$: $h_{ij}\simeq h_{00}\,\delta_{ij}$ (4.113).</p>
+$$@★ Weak-field metric@ ds^2=-\left(1+\frac{2\phi}{c^2}\right)c^2dt^2+\left(1-\frac{2\phi}{c^2}\right)(dx^2+dy^2+dz^2)\tag{4.114}$$
+<div class="box check"><p class="bt">Check this in the notes (eq. 4.114)</p><p>The printed line element has $dt^2$ where $c^2dt^2$ is needed.</p></div>
+<p>The potential perturbs <b>both</b> time and space. Slow particles feel only $g_{00}$, but the spatial factor is required by the field equations and keeps the local speed of light equal to $c$; for light it doubles the Newtonian-style deflection.</p>
+<p><b>Curvature in this limit.</b> The tidal components are</p>
+$$@Newtonian tidal tensor@ R_{0i0j}=\frac1{c^2}\pd_i\pd_j\phi$$
+<p>These are what govern slow bodies. The notes add that the purely spatial components $R_{ijkl}$ vanish, while an isotropic spatial rescaling is still allowed.</p>
+<div class="box check"><p class="bt">Check this in the notes (p. 128)</p><p>For the metric (4.114) the spatial $R_{ijkl}$ are <i>not</i> zero: they are of the same order, $\pd\pd\phi/c^2$. They simply have negligible effect on slow particles, because they enter multiplied by $v^2/c^2$.</p></div>
+
+<h2 id="s4-6">4.6 The cosmological constant</h2>
+<p>In 1917 Einstein kept $\beta\neq0$, to address (1) boundary conditions "at infinity" in a covariant theory and (2) a cosmological model matching the astronomy of the day. The "Universe" then meant the Milky Way; Hubble's evidence for expansion was a decade away. The 1915 equations have no static cosmological solution: gravity makes matter expand or collapse. So he added a term:</p>
+$$@Field equations with Λ@ R_{\mu\nu}-\tfrac12Rg_{\mu\nu}+\Lambda g_{\mu\nu}=\kappa T_{\mu\nu}\tag{4.115}$$
+<p>$\Lambda$ (equal to the discarded $\beta$) is the <b>cosmological constant</b>. Positive $\Lambda$ <b>generates repulsive gravitational effects</b>, and a suitable value balances matter in the static, spatially closed <b>Einstein universe</b> (no boundary conditions needed). That model is unstable to small perturbations, but $\Lambda g_{\mu\nu}$ remains an allowed, natural term; its value and sign are for observation to decide.</p>
+<h4>Zel'dovich and vacuum energy</h4>
+<p>In the late 1960s Zel'dovich noted that $\Lambda$ behaves exactly like the stress–energy of the quantum vacuum. The vacuum is not "nothing" but the lowest-energy state of the quantum fields, and it must be Lorentz invariant (in flat space, or in the tangent space at each event). The only rank-2 tensor with the same components in every inertial frame is proportional to the metric:</p>
+$$T^{\rm vac}_{\mu\nu}=A\,g_{\mu\nu}$$
+<details class="deriv" open><summary>Step by step: equation of state of the vacuum</summary>
+<p><b>Energy density:</b> $\epsilon_{\rm vac}=\dfrac1{c^2}A\,g_{\mu\nu}u^\mu u^\nu=-A$ (using $g_{\mu\nu}u^\mu u^\nu=-c^2$), so $A=-\epsilon_{\rm vac}$.</p>
+<p><b>Pressure:</b> $p=\tfrac13h^{\mu\nu}T_{\mu\nu}$ with $h^{\mu\nu}g_{\mu\nu}=3$:</p>
+$$p_{\rm vac}=\tfrac13h^{\mu\nu}(-\epsilon_{\rm vac}g_{\mu\nu})=-\epsilon_{\rm vac}$$
+<p><b>Flux and shear:</b> $h_\mu{}^\alpha g_{\alpha\beta}u^\beta=h_{\mu\beta}u^\beta=0$ gives $q_\mu=0$; $h h g-h=0$ gives $\pi_{\mu\nu}=0$.</p></details>
+<p>The vacuum is a perfect fluid with <b>$p=-\epsilon$</b>. Moving $\Lambda g_{\mu\nu}$ to the right side:</p>
+$$@Λ as vacuum energy@ -\Lambda g_{\mu\nu}=\kappa T^{\rm vac}_{\mu\nu}=-\kappa\,\epsilon_{\rm vac}g_{\mu\nu}\quad\Rightarrow\quad\Lambda=\frac{8\pi G}{c^4}\epsilon_{\rm vac}$$
+<p>So even empty space carries energy that curves spacetime. With (4.75), $\epsilon+3p=-2\epsilon<0$: test bodies are pushed apart.</p>
+<h4>Modern understanding</h4>
+<p>Type Ia supernovae (1998), with the cosmic microwave background and large-scale structure, show accelerated expansion, explained by a small positive $\Lambda$:</p>
+$$\epsilon^{\rm obs}_{\rm vac}\approx(2\times10^{-3}\,{\rm eV})^4\ \ (\hbar=c=1),\qquad\frac{\epsilon^{\rm obs}_{\rm vac}}{c^2}\approx10^{-29}\,{\rm g\,cm^{-3}}\tag{4.116–4.117}$$
+<p>This gives the standard $\Lambda$CDM model ($\Lambda$ plus cold dark matter).</p>
+<p><b>The cosmological constant problem.</b> Adding quantum zero-point energies up to the Planck scale gives</p>
+$$\epsilon^{\rm QFT}_{\rm vac}\sim(10^{28}\,{\rm eV})^4,\qquad\frac{\epsilon^{\rm QFT}_{\rm vac}}{\epsilon^{\rm obs}_{\rm vac}}\sim10^{120}\tag{4.118–4.119}$$
+<p>the largest known mismatch between theory and observation. Why the vacuum gravitates so little is unsolved.</p>
+
+<h2 id="s4-7">4.7 Properties of the field equations</h2>
+<ul><li><b>Ten</b> coupled, second-order, <b>non-linear</b> PDEs for $g_{\mu\nu}(x^0,\ldots,x^3)$. Curvature contains derivatives and products of derivatives: "gravity gravitates". Solutions cannot be superposed, unlike electromagnetism.</li>
+<li>The <mark>Einstein tensor obeys the differential Bianchi identity $\nabla^\mu G_{\mu\nu}=0$</mark> (4.120). So the <mark>ten equations are not independent: four serve as <i>constraints</i>, leaving six evolution equations for the metric.</mark></li>
+<li>Diffeomorphism invariance means four components of $g_{\mu\nu}$ are coordinate choice (gauge). One solution gives all its coordinate versions by the tensor law; only six functions carry coordinate-independent content.</li>
+<li>The <b>absolute value of energy matters</b>. In Newtonian mechanics adding a constant $V_0$ to potential energy does nothing; in GR a constant energy density curves spacetime. Hence the vacuum-energy problem.</li>
+<li><mark>Where $T_{\mu\nu}=0$ the equations reduce to</mark> $R_{\mu\nu}=0$ (4.121): <mark><b>Ricci flat</b></mark>. This does not mean Riemann vanishes; <mark>the remaining curvature is in the Weyl tensor, the "free gravitational field"</mark>. Spacetime can curve without matter present.</li></ul>
+<p class="small">Going further: once the four constraints and four gauge freedoms are both used up, the gravitational field has 2 independent degrees of freedom per point. They are met again as the two polarisations of gravitational waves in Chapter 6.</p>
+
+<h2 id="s4-8">4.8 Solving the field equations</h2>
+<p>Solving means finding $g_{\mu\nu}(x)$ with $G_{\mu\nu}=\kappa T_{\mu\nu}$ for given sources and boundary or initial conditions. Exact solutions need strong symmetry.</p>
+<table class="plain"><thead><tr><th>Method</th><th>When</th><th>Use</th></tr></thead><tbody>
+<tr><td><b>Exact solutions</b></td><td>high symmetry</td><td>idealised but analytic (Ch. 5: Schwarzschild)</td></tr>
+<tr><td><b>Linearised gravity</b></td><td>$g=\eta+h$, $|h|\ll1$</td><td>waves far from sources, weak fields (Ch. 6)</td></tr>
+<tr><td><b>Post-Newtonian</b></td><td>slow, weak: expand in $v/c$</td><td>Solar System tests, binary orbits, inspiral templates for LIGO/Virgo/KAGRA</td></tr>
+<tr><td><b>Numerical relativity</b></td><td>strong, dynamical: mergers</td><td>computes metric and waveforms; essential for the 2015 LIGO prediction</td></tr></tbody></table>
+
+<flow title="Which method should solve the equations?">
+a?: Does the problem have a high degree of symmetry?
+b*: Exact solution (Chapter 5)
+c?: Is gravity weak?
+d*: Linearised or post-Newtonian expansion (Chapter 6)
+e*: Strong and dynamical: numerical relativity
+a > b : yes
+a > c : no
+c > d : yes
+c > e : no
+</flow>
+
+<h3 id="s4-8-1">4.8.1 The initial value formulation</h3>
+<p>The "3+1" (<b>ADM</b>, Arnowitt–Deser–Misner) decomposition slices spacetime into spacelike hypersurfaces:</p>
+$$M=\bigcup_t\Sigma_t$$
+<p>$t$ labels slices; it is nobody's proper time. The slicing is a gauge choice.</p>
+<fig name="foliation">3+1 decomposition: data on one slice are evolved to the next.</fig>
+<ul><li><b>Initial data</b> on $\Sigma_{t_0}$: the induced 3-metric $h_{ij}$ (distances within the slice) and the extrinsic curvature $K_{ij}$ (how the slice sits in spacetime).</li>
+<li><b>Constraints</b> (4 equations, non-linear elliptic): one Hamiltonian (scalar) and three momentum constraints. Not every $(h_{ij},K_{ij})$ is allowed.</li>
+<li><b>Evolution</b> (6 equations, hyperbolic): advance $h_{ij},K_{ij}$; a gauge choice is needed for well-posedness.</li>
+<li><b>Consistency:</b> by the Bianchi identities, constraints satisfied on one slice stay satisfied on all later ones.</li></ul>
+
+<h2 id="s4-9">4.9 Lovelock's theorem</h2>
+<p>Are Einstein's equations the only possibility?</p>
+<div class="box law"><p class="bt">Lovelock's theorem</p><p>In four dimensions, the only symmetric $(0,2)$ tensor $O_{\mu\nu}$ that (1) is built from $g_{\mu\nu}$ and its first and second derivatives, (2) is divergence free, $\nabla^\mu O_{\mu\nu}=0$, and (3) gives field equations of at most second order, is</p>
+$$@Lovelock's theorem@ O_{\mu\nu}=a\,G_{\mu\nu}+b\,g_{\mu\nu}\tag{4.122}$$</div>
+<p><mark>Up to a cosmological constant and a rescaling of Newton's constant, the Einstein field equations are <i>unique</i> in four dimensions.</mark></p>
+<ul><li>They are the <i>only</i> equations consistent with general covariance, a metric description and second-order dynamics.</li>
+<li>The $g_{\mu\nu}$ term appears naturally: $\Lambda$ is not "added by hand".</li>
+<li>Any 4D modification of GR must break an assumption: higher derivatives ($f(R)$ gravity), extra fields (scalar–tensor theories), or giving up metricity or covariance. These typically add degrees of freedom and risk instabilities.</li></ul>
+<div class="box margin"><p class="bt">Handwritten note (p. 134)</p><p><b>General covariance</b> = the same in all coordinate systems.</p></div>
+
+<h2 id="s4-sum">Chapter 4 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>Spacetime: oriented, time-oriented Lorentzian 4-manifold.</li>
+<li>LIF: $g=\eta$, $\Gamma=0$ at a point; 20 second-derivative combinations (curvature) remain.</li>
+<li>Free fall = timelike geodesic.</li>
+<li>$T^{\mu\nu}$: dust $\rho u^\mu u^\nu$; perfect fluid $(\rho+p/c^2)u^\mu u^\nu+pg^{\mu\nu}$; $\nabla_\mu T^{\mu\nu}=0$.</li>
+<li>EFE: $G_{\mu\nu}+\Lambda g_{\mu\nu}=(8\pi G/c^4)T_{\mu\nu}$.</li>
+<li>Newtonian limit: $g_{00}=-(1+2\phi/c^2)$.</li>
+<li>Ricci changes volume, Weyl changes shape.</li>
+<li>Lovelock: EFE are essentially unique.</li></ul></div>
+<quiz>
+? In a local inertial frame at $P$, which generally does <b>not</b> vanish?
++ $R^\mu{}_{\nu\alpha\beta}(P)$
+- $\Gamma^\mu{}_{\alpha\beta}(P)$
+- $g_{\mu\nu,\alpha}(P)$
+- $g_{\mu\nu}(P)-\eta_{\mu\nu}$
+> Curvature depends on second derivatives, 20 combinations of which cannot be removed.
+? What forces $\alpha=-1/2$ in $O_{\mu\nu}=R_{\mu\nu}+\alpha Rg_{\mu\nu}+\beta g_{\mu\nu}$?
++ $\nabla^\mu T_{\mu\nu}=0$ together with the Bianchi identity
+- The Newtonian limit
+- Symmetry of $T_{\mu\nu}$
+- The equivalence principle
+> Only $G_{\mu\nu}+\beta g_{\mu\nu}$ is identically divergence-free.
+? What is the equation of state of vacuum energy?
++ $p=-\epsilon$
+- $p=0$
+- $p=\epsilon/3$
+- $p=\epsilon$
+> Lorentz invariance forces $T\propto g$.
+? $T^{\mu\nu}$ for dust is
++ $\rho u^\mu u^\nu$
+- $p\,g^{\mu\nu}$
+- $\rho g^{\mu\nu}$
+- $(\rho+p/c^2)u^\mu u^\nu$
+> Dust has no pressure.
+? In the Newtonian limit the potential first appears in
++ $g_{00}=-(1+2\phi/c^2)$
+- $g_{0i}$
+- $T_{ij}$
+- $\Lambda$
+> Slow particles only sample $g_{00}$.
+? How many of the ten field equations are constraints?
++ 4
+- 6
+- 2
+- 0
+> The Bianchi identity relates them; six are evolution equations.
+? Which curvature part changes the shape of a small dust ball at fixed volume?
++ Weyl
+- Ricci scalar
+- Cosmological constant
+- Traceful Ricci
+> Ricci controls volume; Weyl controls tidal shear.
+</quiz>
+<cards>
+LIF || Coordinates at $P$ with $g=\eta$ and $\Gamma=0$.
+Exponential map || $\exp_P(\vb v)=\gamma_{\vb v}(1)$.
+MCRF || Local inertial frame instantaneously at rest with a fluid element.
+$h^\mu{}_\nu$ || $\delta^\mu{}_\nu+u^\mu u_\nu/c^2$, projector onto the observer's rest space.
+Einstein field equations || $G_{\mu\nu}+\Lambda g_{\mu\nu}=\dfrac{8\pi G}{c^4}T_{\mu\nu}$.
+Trace-reversed EFE || $R_{\mu\nu}=\kappa(T_{\mu\nu}-\tfrac12Tg_{\mu\nu})$.
+Ricci flat || $R_{\mu\nu}=0$, as in vacuum.
+ADM || 3+1 slicing with data $(h_{ij},K_{ij})$.
+Lovelock || In 4D only $aG_{\mu\nu}+bg_{\mu\nu}$ works.
+Cosmological constant problem || Naive QFT vacuum energy exceeds observation by about $10^{120}$.
+</cards>

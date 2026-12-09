@@ -1,0 +1,419 @@
+<chapter title="Special relativity in a nutshell" pages="1–11">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>It starts from Newton's picture of space and time, shows that Maxwell's electromagnetism does not fit inside it, and repairs the clash with Einstein's postulates. It then rebuilds the result geometrically as <b>Minkowski spacetime</b>. Every tool introduced here (metric, interval, four-vector, tensor) is reused, on a curved stage, in general relativity (GR).</p>
+<ol class="flow"><li>Newton and Galileo</li><li>Maxwell and the speed $c$</li><li>Einstein's postulates</li><li>Spacetime and four-vectors</li><li>Covariant electromagnetism</li></ol></div>
+
+<h2 id="s1-map">Chapter 1 mind map</h2>
+<p>The whole chapter on one page. Select any entry to go to where it is explained. Use <b>recall mode</b> to hide the details so that each branch can be self-tested.</p>
+<mindmap>
+= Special relativity :: One invariant speed joins space and time into a single geometry
+# Newtonian picture @@ s1-1-1
+- Absolute space, universal time @@ s1-1-1
+- Galilean transformation $\vb x'=\vb x-\vb vt$, $t'=t$ @@ s1-1-2
+- Velocities add: $\vb u'=\vb u-\vb v$ @@ s1-1-2
+- Relativity principle @@ s1-1-3
+# Maxwell's challenge @@ s1-1-4
+- Four equations for $\vb E$ and $\vb B$ @@ s1-1-4
+- Waves at $c=1/\sqrt{\mu_0\epsilon_0}$ @@ s1-1-4
+- Clash with Galilean velocity addition @@ s1-1-4
+# Einstein's repair @@ s1-2
+- Postulates: relativity and invariant $c$ @@ s1-2
+- Lorentz boost, $\gamma=1/\sqrt{1-v^2/c^2}$ @@ s1-3
+- Time dilation, length contraction @@ s1-2-1
+- Simultaneity is relative @@ s1-2-1
+- Composed speeds never exceed $c$ @@ s1-2-1
+# Minkowski spacetime @@ s1-3
+- Interval $\d s^2=\eta_{\mu\nu}\d x^\mu\d x^\nu$ @@ s1-3
+- $\eta=\mathrm{diag}(-1,1,1,1)$ @@ s1-3
+- Timelike, null, spacelike @@ s1-3-2
+- Light cone fixes causality @@ s1-3-2
+# Four-vectors @@ s1-3-1
+- $U\cdot U=-c^2$, $A\cdot U=0$ @@ s1-3-1
+- Four-momentum $p^\mu=mU^\mu$ @@ s1-3-1
+- $E^2=p^2c^2+m^2c^4$ @@ s1-3-1
+# Covariant electromagnetism @@ s1-4
+- Tensor $F_{\mu\nu}$ unites $\vb E$ and $\vb B$ @@ s1-4
+- Sources: $\pd_\nu F^{\mu\nu}=\mu_0J^\mu$ @@ s1-4
+- Bianchi identity $\pd_{[\lambda}F_{\mu\nu]}=0$ @@ s1-4
+* Laws of physics take the same form in every inertial frame.
+* Observers disagree about times and lengths, but agree on the interval. The invariants carry the physics.
+* Writing laws with four-vectors and tensors makes their invariance automatic. General relativity reuses this trick.
+</mindmap>
+<flow title="How the argument runs">
+a: Newton and Galileo: absolute time, velocities add @@ s1-1-2
+b: Maxwell: light waves travel at one speed $c$ @@ s1-1-4
+c*: Conflict: they cannot both hold for all inertial frames @@ s1-1-4
+d: Einstein keeps relativity and constant $c$, gives up universal time @@ s1-2
+e: Lorentz transformations @@ s1-3
+f: Invariant interval: Minkowski geometry @@ s1-3
+g*: Physical laws written as tensor equations @@ s1-4
+a > c
+b > c
+c > d
+d > e
+e > f
+f > g
+</flow>
+
+<h2 id="s1-1">1.1 Motivation for special relativity</h2>
+<p>The course opens with a philosophical puzzle (framed in the <i>Stanford Encyclopedia of Philosophy</i>). Are space and time a stage that exists whether or not anything happens on it, like a canvas waiting for paint? Or do they exist only as relations between things and processes, the way "parenthood" exists only when there are parents and children? Keep this question in mind: Newton takes the first view, and GR ends up close to the second.</p>
+
+<h3 id="s1-1-1">1.1.1 Axioms of Newtonian mechanics</h3>
+<p>Classical mechanics rests on three axioms:</p>
+<ol>
+<li>There is an <b>absolute space</b>, with Euclidean geometry, in which Newton's laws hold. (<i>Euclidean</i> means ordinary flat geometry: Pythagoras works, parallel lines never meet. Chapter 3 makes this precise.)</li>
+<li>An <b>inertial frame</b> is a reference frame in uniform motion relative to absolute space. (The term is due to Ludwig Lange, 1885.)</li>
+<li>All inertial frames share one <b>universal time</b>.</li>
+</ol>
+<p><b>What is a reference frame?</b> Picture a physics laboratory filled with a rigid lattice of measuring rods and a clock at every point. The rods give each event a position $\vb{x}$, the clocks give it a time $t$. Together they form a coordinate system in which experiments can be run.</p>
+<fig name="frames">A reference frame is a lattice of rods and clocks. A second frame $S'$ moves with constant velocity $\vb v$ relative to $S$.</fig>
+
+<h3 id="s1-1-2">1.1.2 Galilean transformations</h3>
+<p>In 1632 Galileo argued that someone doing experiments below the deck of a ship moving at constant velocity cannot tell whether the ship is moving. This <b>Galilean relativity</b> is built into Newtonian mechanics (the <i>Principia</i> appeared in 1687).</p>
+<p>Take two inertial coordinate systems $S\equiv(t,\vb x)$ and $S'\equiv(t',\vb x')$, with $S'$ moving at constant velocity $\vb v$ relative to $S$, and with the spatial origins coinciding at $t=t'=0$.</p>
+<details class="deriv" open><summary>Step by step: positions, velocities, accelerations</summary>
+<p><b>Step 1 (position).</b> After a time $t$ the origin of $S'$ sits at $\vb v t$ in $S$. A particle at $\vb x(t)$ in $S$ is therefore seen from $S'$ at the displacement from that moving origin:</p>
+$$@Galilean position@ \vb x'(t)=\vb x(t)-\vb v t \tag{1.1}$$
+<p><b>Step 2 (velocity).</b> Differentiate once. Because $t'=t$, differentiating with respect to $t'$ or $t$ is the same, and $\vb v$ is constant:</p>
+$$@Galilean velocity addition@ \vb u'(t)=\frac{\d \vb x'}{\d t}=\frac{\d\vb x}{\d t}-\vb v=\vb u(t)-\vb v \tag{1.2}$$
+<p><b>Step 3 (acceleration).</b> Differentiate again; $\d\vb v/\d t=0$:</p>
+$$\vb a'(t)=\vb a(t) \tag{1.3}$$
+<p><b>Step 4 (time).</b> Universal time (axiom 3):</p>
+$$t'=t \tag{1.4}$$
+</details>
+<nota>
+$S,\;S'$ :: two inertial reference frames :: the "observers" being compared
+$\vb x$ :: position three-vector $(x,y,z)$ :: where an event happens
+$t,\;t'$ :: time read in $S$ and $S'$ :: equal in Newton, different in Einstein
+$\vb v$ :: constant velocity of $S'$ relative to $S$ :: the only thing that distinguishes the two frames
+$\vb u=\d\vb x/\d t$ :: velocity of a particle :: frame dependent
+$\vb a=\d^2\vb x/\d t^2$ :: acceleration :: the same in all inertial frames, so $\vb F=m\vb a$ keeps its form
+</nota>
+<div class="box key"><p class="bt">Key point</p><p>Equation (1.2) is the classical law for composing velocities: velocities simply subtract. Equation (1.3) is why mechanics cannot detect uniform motion.</p></div>
+
+<h3 id="s1-1-3">1.1.3 Relativity principle</h3>
+<p>Galileo's idea was later raised to a general principle:</p>
+<div class="box law"><p class="bt">Principle of relativity (named by Henri Poincaré, 1900)</p><p>The equations describing the laws of physics should have the <b>same form</b> in all admissible frames of reference.</p></div>
+<p>"Same form" does not mean the same numbers. A particle's velocity differs between $S$ and $S'$; what must agree is the equation that connects the quantities.</p>
+
+<h3 id="s1-1-4">1.1.4 Maxwell equations</h3>
+<p><b>A short history.</b> "Electric" comes from the Greek word for amber (used in this sense by William Gilbert in the 1640s for substances that attract when rubbed), and "magnetic" from the Greek region Magnesia, where lodestones that attract iron were found. Quantitative study began late in the 18th century. In the 1780s Charles-Augustin de Coulomb described the electrostatic force between two point charges (Henry Cavendish had found it about a decade earlier but did not publish):</p>
+$$@Coulomb force@ \vb F_{\rm electric}=\frac{1}{4\pi\epsilon_0}\,\frac{q_1q_2}{r^2}\,\hat{\vb r}\tag{1.5}$$
+<nota>
+$q_1,q_2$ :: the two electric charges :: their sign decides attraction or repulsion
+$r$, $\hat{\vb r}$ :: separation distance and the unit vector along it :: gives the inverse-square law and the direction
+$\epsilon_0\approx 8.85\times10^{-12}\ {\rm F\,m^{-1}}$ :: electric constant (older name: permittivity of free space) :: sets the strength of the electric force
+</nota>
+<ul class="timeline">
+<li><b>1820</b> Hans Christian Ørsted notices by chance that a current deflects a compass needle: electric currents produce magnetism. Until then the two were thought to be unrelated.</li>
+<li><b>1820</b> André-Marie Ampère quantifies the magnetic effect of a steady current.</li>
+<li><b>1831</b> Michael Faraday explains electromagnetic induction (a moving magnet drives a current in a coil) through changes in the flux of "lines of force". These lines grew into today's idea of a <b>field</b>.</li>
+<li><b>1850s–1870s</b> James Clerk Maxwell gives a rigorous mathematical theory: 20 equations written with potentials.</li>
+<li><b>1884</b> Oliver Heaviside (with parallel work by Gibbs and Hertz) rewrites them with vector notation as the four equations used today.</li>
+<li><b>1886–1891</b> Heinrich Hertz, in Karlsruhe, produces and receives electromagnetic waves and shows they travel at the speed of light.</li>
+</ul>
+<p>The <b>fields</b> are defined by the force on a vanishingly small positive test charge, so that the test charge does not disturb the sources:</p>
+$$\vb E=\lim_{q\to0}\frac{\vb F_{\rm electric}}{q}\tag{1.6}\qquad\qquad \vb v\times\vb B=\lim_{q\to0}\frac{\vb F_{\rm magnetic}}{q}$$
+<p>(The second definition is eq. 1.7 of the notes; $\vb v$ is the velocity of the test charge.) These definitions guarantee that $\vb E$ and $\vb B$ depend on the source distribution alone.</p>
+
+<h4>The four Maxwell equations</h4>
+$$@Gauss (electric)@ \nabla\cdot\vb E=\frac{\rho}{\epsilon_0}\tag{1.8}$$
+$$@Gauss (magnetic)@ \nabla\cdot\vb B=0\tag{1.9}$$
+$$@Faraday induction@ \nabla\times\vb E=-\frac{\pd\vb B}{\pd t}\tag{1.10}$$
+$$@Ampère–Maxwell@ \nabla\times\vb B=\mu_0\left(\vb J+\epsilon_0\frac{\pd\vb E}{\pd t}\right)\tag{1.11}$$
+<nota>
+$\nabla\cdot$ :: divergence :: net outflow of a field from a point (measures sources)
+$\nabla\times$ :: curl :: local circulation of a field (measures swirl)
+$\rho$ :: electric charge density (C m⁻³) :: source of $\vb E$
+$\vb J$ :: electric current density (A m⁻²) :: source of $\vb B$
+$\mu_0$ :: magnetic constant (permeability of free space) :: sets the strength of magnetic effects
+$\epsilon_0\,\pd\vb E/\pd t$ :: displacement current density :: Maxwell's addition; without it there are no light waves
+</nota>
+<table class="plain"><thead><tr><th>Equation</th><th>In words</th></tr></thead><tbody>
+<tr><td>(1.8)</td><td>Charges are sources of $\vb E$. This is the differential form of Gauss's law and is equivalent to Coulomb's law (1.5).</td></tr>
+<tr><td>(1.9)</td><td>The flux of $\vb B$ through any closed surface is zero: no magnetic monopoles (an experimental fact).</td></tr>
+<tr><td>(1.10)</td><td>A changing $\vb B$ produces a circulating $\vb E$ (Faraday).</td></tr>
+<tr><td>(1.11)</td><td>Currents and changing $\vb E$ produce a circulating $\vb B$.</td></tr>
+</tbody></table>
+<fig name="maxwell">Field-line pictures of the four Maxwell equations.</fig>
+<details class="deriv"><summary>Why Maxwell had to add the displacement current</summary>
+<p>The original Ampère law is $\nabla\times\vb B=\mu_0\vb J$, valid only for steady currents. Take its divergence. The identity $\nabla\cdot(\nabla\times\vb B)=0$ would then force $\nabla\cdot\vb J=0$ always. But while a capacitor charges, charge piles up on a plate, so $\nabla\cdot\vb J=-\pd\rho/\pd t\neq0$.</p>
+<p>With the extra term: $0=\mu_0\left(\nabla\cdot\vb J+\epsilon_0\pd_t\nabla\cdot\vb E\right)=\mu_0(\nabla\cdot\vb J+\pd_t\rho)$, using (1.8). This is exactly <b>charge conservation</b>. Maxwell introduced the term by analogy with Faraday's law.</p></details>
+
+<h4>Electromagnetic waves</h4>
+<p>Maxwell's second great achievement: in empty space ($\rho=0$, $\vb J=0$) the fields obey wave equations.</p>
+<details class="deriv" open><summary>Step by step: the wave equation from Maxwell's equations</summary>
+<p><b>Step 1.</b> Take the curl of Faraday's law (1.10): $\nabla\times(\nabla\times\vb E)=-\pd_t(\nabla\times\vb B)$.</p>
+<p><b>Step 2.</b> Use the identity $\nabla\times(\nabla\times\vb E)=\nabla(\nabla\cdot\vb E)-\nabla^2\vb E$. In vacuum $\nabla\cdot\vb E=0$, leaving $-\nabla^2\vb E$.</p>
+<p><b>Step 3.</b> On the right use (1.11) with $\vb J=0$: $\nabla\times\vb B=\mu_0\epsilon_0\,\pd_t\vb E$. Hence $-\nabla^2\vb E=-\mu_0\epsilon_0\,\pd_t^2\vb E$.</p>
+<p><b>Step 4.</b> Define $c$ by $c^2=1/(\mu_0\epsilon_0)$ and rearrange. The same steps starting from (1.11) give the equation for $\vb B$:</p>
+$$@Vacuum wave equation@ \left(\frac{1}{c^2}\frac{\pd^2}{\pd t^2}-\nabla^2\right)\vb E=0,\qquad\left(\frac{1}{c^2}\frac{\pd^2}{\pd t^2}-\nabla^2\right)\vb B=0\tag{1.12–1.13}$$
+$$@Speed of light@ c=\frac{1}{\sqrt{\mu_0\epsilon_0}}\tag{1.14}$$
+</details>
+<nota>
+$\nabla^2$ :: Laplacian $\pd_x^2+\pd_y^2+\pd_z^2$ :: measures how a value differs from its neighbourhood average
+$c\approx 2.998\times10^8\ {\rm m\,s^{-1}}$ :: phase velocity of electromagnetic waves in vacuum :: the speed of light; fixed by two constants measurable on a bench
+</nota>
+<p>Maxwell proposed that light <i>is</i> an electromagnetic wave of short wavelength. Hertz's laboratory waves (called "Hertzian waves" for a couple of decades before "radio waves" took over) confirmed it. Hertz saw no practical use for them, yet Marconi and Braun soon developed wireless telegraphy and received the 1909 Nobel Prize. Hertz's apparatus is displayed in the Deutsches Museum in Munich; he later directed the Physics Institute in Bonn and died at 36.</p>
+
+<h4>The problem: waves relative to what?</h4>
+<p>Maxwell's equations give light a fixed speed $c$. But Galilean velocity addition (1.2) says a speed can equal $c$ in only <i>one</i> frame. Which one? Huygens and Newton had imagined light travelling in an invisible medium, as sound travels in a fluid: the <b>luminiferous</b> ("light-carrying") <b>aether</b>, named after Aristotle's fifth element. Maxwell assumed $c$ was measured in the aether's rest frame.</p>
+<p>All attempts to measure the Earth's speed through the aether failed. Fixes were proposed (the aether is dragged along by the Earth; or moving bodies shrink along their motion, the <b>Lorentz–FitzGerald contraction</b>), but no explanation was fully convincing.</p>
+
+<h2 id="s1-2">1.2 Special relativity: a brief summary</h2>
+<p>In 1905, aged 26, Albert Einstein published <i>On the Electrodynamics of Moving Bodies</i>. Special relativity (SR) rests on three postulates:</p>
+<div class="box law"><p class="bt">Postulates of special relativity</p><ol>
+<li>There exist global reference frames in which free objects (no forces) move in straight lines at constant velocity. These are the <b>inertial frames</b> (already used by Galileo and Newton).</li>
+<li>The laws of physics are the same in all inertial frames.</li>
+<li>The speed of light in vacuum is a universal constant $c$, the same in every inertial frame.</li></ol></div>
+<p>The third postulate is the revolutionary one: it contradicts Galilean transformations outright. Einstein accepted it in order to reconcile electrodynamics with mechanics. In effect he promoted Maxwell's equations to fundamental laws and applied the relativity principle to them.</p>
+<p>Postulates 2 and 3 together mean there is <b>no privileged rest frame</b>. Between two observers in uniform relative motion, no mechanical, optical or electromagnetic experiment can say which one is "really moving". Motion is only relative, and the aether has no job left.</p>
+<p>Einstein first called it his theory "on the principle of relativity". In 1906 Max Planck wrote of <i>Relativtheorie</i> and Alfred Bucherer (in Bonn) of <i>Relativitätstheorie</i>; Einstein soon adopted "theory of relativity".</p>
+
+<h3 id="s1-2-1">1.2.1 Relativistic kinematics</h3>
+<p>An <b>event</b> is an occurrence that can be given a single time and place in a frame (a car crash, a flash). The postulates imply four effects.</p>
+<nota>
+$\beta=v/c$ :: speed as a fraction of light speed :: dimensionless measure of "how relativistic"
+$\gamma=(1-\beta^2)^{-1/2}$ :: Lorentz factor, $\gamma\ge1$ :: size of every relativistic correction
+$\tau$ :: proper time :: time on a clock carried by the particle; all observers agree on it
+$\d L_0$ :: proper length :: length measured in the object's own rest frame
+$w,\;w'$ :: velocity of an object along $x$ in the first and second frame :: they combine non-linearly
+</nota>
+<h4>1. Relativity of simultaneity</h4>
+<p>Two events at different places that are simultaneous for one observer need not be simultaneous for another. From eq. (1.15) below, events with $\Delta t=0$ and separation $\Delta x$ have $\Delta t'=-\gamma v\,\Delta x/c^2\neq0$.</p>
+<h4>2. Time dilation</h4>
+<p>The time between two events depends on the observer. For an observer moving at $v=\beta c$ relative to a particle:</p>
+$$@Time dilation@ \d\tau=\gamma^{-1}\,\d t\qquad\text{so}\qquad \d\tau\le\d t$$
+<details class="deriv" open><summary>Step by step: the light clock</summary>
+<p>A clock sends light up to a mirror a distance $h$ away and back. In its rest frame one tick takes $\Delta\tau=2h/c$. Seen from a frame where the clock moves sideways at speed $v$, the light follows a longer zig-zag. With tick duration $\Delta t$, each half is the hypotenuse of a triangle with sides $h$ and $v\Delta t/2$:</p>
+$$\left(\frac{c\,\Delta t}{2}\right)^2=h^2+\left(\frac{v\,\Delta t}{2}\right)^2$$
+<p>The speed along the diagonal is still $c$ (postulate 3). Solve for $\Delta t$:</p>
+$$\Delta t=\frac{2h/c}{\sqrt{1-v^2/c^2}}=\gamma\,\Delta\tau$$
+</details>
+<fig name="lightclock">The light clock. Left: at rest. Right: moving, where light must cover a longer path at the same speed, so each tick lasts longer.</fig>
+<h4>3. Length contraction (Lorentz–FitzGerald)</h4>
+$$@Length contraction@ \d L_0=\gamma\,\d L$$
+<p>The proper length $\d L_0$ is always the longest; a moving observer measures $\d L=\d L_0/\gamma$.</p>
+<details class="deriv"><summary>Step by step: from the Lorentz transformation</summary>
+<p>A rod rests in $S'$ with ends at $x'_1,x'_2$, so $L_0=x'_2-x'_1$. To measure it, $S$ must mark both ends <i>at the same $t$</i>. From (1.16), $x'_2-x'_1=\gamma\,[(x_2-x_1)-v(t_2-t_1)]=\gamma L$ since $t_2=t_1$. Therefore $L=L_0/\gamma$.</p></details>
+<h4>4. Composition of velocities</h4>
+<p>An object moves along $x$ at velocity $w$ for the first observer. A second observer moving along $x$ at $v$ relative to the first sees it moving at:</p>
+$$@Relativistic velocity composition@ w'=\frac{w-v}{1-wv/c^2}$$
+<details class="deriv" open><summary>Step by step</summary>
+<p>Take differentials of (1.15) and (1.16): $\d x'=\gamma(\d x-v\,\d t)$ and $\d t'=\gamma(\d t-v\,\d x/c^2)$. Divide, then divide numerator and denominator by $\d t$, with $w=\d x/\d t$:</p>
+$$w'=\frac{\d x'}{\d t'}=\frac{\d x-v\,\d t}{\d t-v\,\d x/c^2}=\frac{w-v}{1-vw/c^2}$$
+<p><b>Checks.</b> If $w=c$ then $w'=(c-v)/(1-v/c)=c$ (postulate 3 holds). If $v,w\ll c$ then $w'\approx w-v$ (Galileo, eq. 1.2).</p></details>
+<widget name="gamma">Move the slider to see how $\gamma$, clock rate and length change with speed. The curve diverges as $\beta\to1$.</widget>
+
+<h2 id="s1-3">1.3 Spacetime</h2>
+<p>In 1908 Hermann Minkowski recast SR as a mathematical model that joins three-dimensional space and one-dimensional time into one four-dimensional <b>spacetime continuum</b>. (Minkowski had taught Einstein mathematics at the Zurich Polytechnic, now ETH, between 1896 and 1900; Einstein reportedly showed little enthusiasm then.)</p>
+<p>The basic elements are <b>events</b>. Spacetime is the set of all events: the whole history of the Universe. Each observer picks a coordinate system and labels an event with four real numbers $x^\mu\equiv(t,x_1,x_2,x_3)$. A particle's <b>worldline</b> is the sequence of events making up its history, its path through spacetime.</p>
+<h4>Lorentz transformations</h4>
+<p>If $S'$ moves along $x$ at speed $v$ relative to $S$, with origins coinciding at $t=t'=0$:</p>
+$$@Lorentz boost (time)@ t'=\gamma\left(t-\frac{vx}{c^2}\right)\tag{1.15}$$
+$$@Lorentz boost (space)@ x'=\gamma\,(x-vt),\qquad y'=y,\qquad z'=z\tag{1.16–1.18}$$
+$$@Lorentz factor@ \gamma=\frac{1}{\sqrt{1-v^2/c^2}}\tag{1.19}$$
+<details class="deriv"><summary>Where these come from (derivation from the postulates)</summary>
+<p><b>Assumptions:</b> space and time are homogeneous (so the map is linear), isotropic, and light moves at $c$ in both frames.</p>
+<p><b>1.</b> The origin of $S'$ moves as $x=vt$, so linearity gives $x'=\gamma(x-vt)$ for some factor $\gamma(v)$.</p>
+<p><b>2.</b> By the relativity principle the inverse has the same form with $v\to-v$: $x=\gamma(x'+vt')$.</p>
+<p><b>3.</b> A light flash from the origin satisfies $x=ct$ and $x'=ct'$. Substituting: $ct'=\gamma(c-v)t$ and $ct=\gamma(c+v)t'$.</p>
+<p><b>4.</b> Multiply the two: $c^2tt'=\gamma^2(c^2-v^2)tt'$, giving $\gamma=(1-v^2/c^2)^{-1/2}$.</p>
+<p><b>5.</b> Insert $x'$ into $x=\gamma(x'+vt')$ and solve for $t'$: $t'=\gamma(t-vx/c^2)$.</p></details>
+<p>$\gamma$ diverges as $v\to c$. The transformations are symmetric: if $S'$ moves at $+v$ relative to $S$, then $S$ moves at $-v$ relative to $S'$, and the inverse is obtained by replacing $v$ with $-v$. Neither frame is "really moving".</p>
+<p>In compact form $x'^\mu=\Lambda^\mu{}_\nu x^\nu$, with</p>
+$$@Boost matrix in (t,x,y,z)@ \Lambda^\mu{}_\nu=\begin{pmatrix}\gamma&-\beta\gamma/c&0&0\\-c\beta\gamma&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\tag{1.20}$$
+<div class="box tip"><p class="bt">Einstein summation convention</p><p>An index that appears twice in one term (once up, once down) is summed over all its values: $\Lambda^\mu{}_\nu x^\nu\equiv\sum_{\nu=0}^{3}\Lambda^\mu{}_\nu x^\nu$. Here this is ordinary matrix-times-vector multiplication. The repeated ("dummy") index can be renamed freely; the unrepeated ("free") index must match on both sides.</p></div>
+<nota>
+$x^\mu$ :: the four coordinates of an event, $\mu=0,1,2,3$ :: upper index: components of a "contravariant" object
+$\Lambda^\mu{}_\nu$ :: Lorentz transformation matrix :: converts coordinates between inertial frames
+Greek indices $\mu,\nu,\alpha,\ldots$ :: run over $0,1,2,3$ :: spacetime components
+Latin indices $i,j,k$ :: run over $1,2,3$ :: space components only
+</nota>
+<widget name="boost">Spacetime diagram in units $c=1$. Change the boost speed and watch the primed axes tilt towards the light ray. Events A and B are simultaneous in $S$; read their times in $S'$.</widget>
+<div class="box history"><p class="bt">Historical note: Lorentz transformations before relativity</p><ul class="timeline">
+<li><b>1887</b> W. Voigt writes a linear relation mixing space and time while studying the Doppler effect. The same year, the Michelson–Morley experiment returns a null result.</li>
+<li><b>1889, 1892</b> G. FitzGerald and H. A. Lorentz propose contraction by $\sqrt{1-v^2/c^2}$ for bodies moving through the aether.</li>
+<li><b>1892–1904</b> Lorentz refines Voigt's idea by requiring Maxwell's equations to keep their form in a moving frame within a stationary aether.</li>
+<li><b>1899</b> J. Larmor notes that moving clocks slow by $\gamma$.</li>
+<li><b>1904–1905</b> H. Poincaré sees that these relations form a group leaving $x^2+y^2+z^2-c^2t^2$ invariant, and states the relativity principle for all laws.</li>
+<li><b>1905</b> Einstein drops the aether and reads Lorentz symmetry as a real property of nature.</li></ul></div>
+
+<h4>The invariant interval and the Minkowski metric</h4>
+$$@Spacetime interval@ \d s^2=-c^2\d\tau^2=-c^2\d t^2+\d x_1^2+\d x_2^2+\d x_3^2=-c^2\d t^2+\d r^2$$
+<p>This is an <b>invariant</b>: all inertial observers compute the same value.</p>
+<details class="deriv" open><summary>Step by step: proof of invariance under a boost</summary>
+<p>Insert (1.15)–(1.16) in differential form:</p>
+$$-c^2\d t'^2+\d x'^2=\gamma^2\left[-c^2\left(\d t-\tfrac{v}{c^2}\d x\right)^2+(\d x-v\,\d t)^2\right]$$
+<p>Expand. The cross terms $+2v\,\d t\,\d x$ and $-2v\,\d t\,\d x$ cancel, leaving</p>
+$$\gamma^2\left(1-\frac{v^2}{c^2}\right)\left(-c^2\d t^2+\d x^2\right)=-c^2\d t^2+\d x^2 .$$</details>
+<p>The interval is written with the <b>Minkowski metric tensor</b> $\eta_{\mu\nu}$:</p>
+$$@Interval with the metric@ \d s^2=\eta_{\mu\nu}\,\d x^\mu\d x^\nu=-c^2\d\tau^2$$
+$$@Minkowski metric@ \eta_{\mu\nu}=\begin{pmatrix}-c^2&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\qquad \eta^{\mu\nu}=\begin{pmatrix}-1/c^2&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\tag{1.21, 1.22}$$
+<div class="box check"><p class="bt">Check this in the notes (sign)</p><p>The printed text on page 8 reads $c^2\d\tau^2=\eta_{\mu\nu}\d x^\mu\d x^\nu$. With the metric (1.21) the right side equals $\d s^2=-c^2\d\tau^2$, so a minus sign is missing.</p></div>
+<div class="box margin"><p class="bt">Handwritten note (p. 8)</p><p>$\d s^2=-c^2\d\tau^2$ and $\d s^2=g_{\mu\nu}\,\d x^\mu\d x^\nu$. These two lines are the correct statement. $g_{\mu\nu}$ is the general (curved) metric; in SR it reduces to $\eta_{\mu\nu}$.</p></div>
+<nota>
+$\d s^2$ :: squared spacetime interval between neighbouring events :: the invariant "distance" of spacetime; can have either sign
+$\eta_{\mu\nu}$ :: Minkowski metric (flat spacetime) :: turns coordinate differences into invariant intervals
+$\eta^{\mu\nu}$ :: its inverse, $\eta^{\mu\alpha}\eta_{\alpha\nu}=\delta^\mu_\nu$ :: used to raise indices
+$\delta^\mu_\nu$ :: Kronecker delta (1 if $\mu=\nu$, else 0) :: the identity matrix
+</nota>
+<h4>The Poincaré group and conservation laws</h4>
+<p>The most general transformations preserving the Minkowski metric form the <b>Poincaré group</b>: translations in time and space, spatial rotations, and boosts. Each element satisfies</p>
+$$@Metric-preserving condition@ \eta_{\mu\nu}=\eta_{\alpha\beta}\,\Lambda^\alpha{}_\mu\,\Lambda^\beta{}_\nu\tag{1.23}$$
+<details class="deriv"><summary>Why there are exactly ten parameters</summary>
+<p>$\Lambda$ has $4\times4=16$ entries. Equation (1.23) is symmetric in $\mu\nu$, so it imposes $4\cdot5/2=10$ conditions, leaving $16-10=6$ (3 rotations + 3 boosts). Add 4 translations: $6+4=10$.</p></details>
+<p><b>Noether's theorem:</b> every continuous symmetry gives a conserved quantity, so there are ten.</p>
+<table class="plain"><thead><tr><th>Symmetry</th><th>Parameters</th><th>Conserved quantity</th></tr></thead><tbody>
+<tr><td>Time translation</td><td>1</td><td>Energy</td></tr>
+<tr><td>Space translations</td><td>3</td><td>Linear momentum $\vb p$</td></tr>
+<tr><td>Rotations</td><td>3</td><td>Angular momentum $\vb L$</td></tr>
+<tr><td>Lorentz boosts</td><td>3</td><td>"Boost momentum": the centre of energy moves uniformly</td></tr></tbody></table>
+
+<h3 id="s1-3-1">1.3.1 Four-vectors</h3>
+<p>A <b>four-vector</b> is a four-component object whose components transform like the displacement $\d x^\mu$ between two events under the Poincaré group. The Minkowski scalar product of two four-vectors, $V\cdot W=\eta_{\mu\nu}V^\mu W^\nu$, is invariant.</p>
+<h4>Four-velocity</h4>
+$$@Four-velocity@ U^\mu=\frac{\d x^\mu}{\d\tau}=(\gamma,\gamma v_x,\gamma v_y,\gamma v_z),\qquad U\cdot U=\eta_{\mu\nu}U^\mu U^\nu=-c^2$$
+<details class="deriv" open><summary>Step by step</summary>
+<p>Since $\d t=\gamma\,\d\tau$: $U^0=\d t/\d\tau=\gamma$ and $U^i=(\d x^i/\d t)(\d t/\d\tau)=\gamma v^i$. Then $U\cdot U=-c^2\gamma^2+\gamma^2v^2=-\gamma^2c^2(1-v^2/c^2)=-c^2$.</p></details>
+<h4>Four-acceleration</h4>
+$$@Four-acceleration@ A^\mu=\frac{\d U^\mu}{\d\tau},\qquad A\cdot U=0$$
+<details class="deriv" open><summary>Step by step: 4-velocity and 4-acceleration are orthogonal</summary>
+<p>Differentiate the constant $U\cdot U=-c^2$ with respect to $\tau$. Since $\eta_{\mu\nu}$ is constant and symmetric: $\eta_{\mu\nu}(A^\mu U^\nu+U^\mu A^\nu)=2\,\eta_{\mu\nu}A^\mu U^\nu=2A\cdot U=0$. They are "orthogonal" in the Minkowski sense.</p></details>
+<div class="box margin"><p class="bt">Handwritten note (p. 8)</p><p>$A^\mu=\d U^\mu/\d\tau$, circled next to $U^\mu=\d x^\mu/\d\tau$: remember that both derivatives are taken with respect to <b>proper</b> time, which is why the results are four-vectors.</p></div>
+<h4>Four-momentum</h4>
+$$@Four-momentum@ P^\mu=mU^\mu=(E/c^2,\,p_x,p_y,p_z),\qquad E=\gamma mc^2,\quad \vb p=\gamma m\vb v$$
+<details class="deriv" open><summary>Step by step: the energy–momentum relation</summary>
+<p><b>1.</b> Squared norm from the definition: $P\cdot P=m^2U\cdot U=-m^2c^2$.</p>
+<p><b>2.</b> Squared norm from components: $P\cdot P=-c^2(E/c^2)^2+p^2=-E^2/c^2+p^2$.</p>
+<p><b>3.</b> Equate:</p>
+$$@Energy–momentum relation@ E^2=p^2c^2+m^2c^4$$
+<p>In the rest frame ($p=0$): $E=mc^2$. For a massless particle: $E=pc$.</p></details>
+<details class="deriv"><summary>Step by step: low-speed expansion of the energy</summary>
+<p>Use $(1-\beta^2)^{-1/2}=1+\tfrac12\beta^2+\tfrac38\beta^4+\ldots$:</p>
+$$E=\gamma mc^2\simeq mc^2+\frac12mv^2+\frac38\,m\frac{v^4}{c^2}\qquad(v\ll c)$$
+<p>Rest energy, Newtonian kinetic energy, first relativistic correction.</p></details>
+<p>The kinetic energy $E_{\rm kin}=(\gamma-1)mc^2$ diverges as $v\to c$: no massive particle can reach light speed. In a collision of a closed system, conservation of energy and momentum is one statement:</p>
+$$\sum_iP^\mu_{\,i}={\rm constant}\qquad(i \text{ labels the particles})$$
+<nota>
+$m$ :: rest (invariant) mass :: same for all observers
+$E$ :: relativistic energy :: time component of $P^\mu$, so it mixes with momentum under boosts
+$\vb p$ :: relativistic three-momentum :: space part of $P^\mu$
+$U\cdot U$ :: Minkowski scalar product $\eta_{\mu\nu}U^\mu U^\nu$ :: invariant "squared length", can be negative
+</nota>
+<h4>Timelike, null, spacelike</h4>
+<table class="plain"><thead><tr><th>Type of $V$</th><th>$V\cdot V=\eta_{\mu\nu}V^\mu V^\nu$</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Timelike</b></td><td>negative</td><td>four-velocity of a massive particle</td></tr>
+<tr><td><b>Lightlike (null)</b></td><td>zero</td><td>tangent to a light ray</td></tr>
+<tr><td><b>Spacelike</b></td><td>positive</td><td>separation of two simultaneous events</td></tr></tbody></table>
+<h4>Using $ct$ as the time coordinate</h4>
+<p>It is often convenient to give all coordinates the same dimension: $(ct,x,y,z)$. Time is then measured in metres, the metric becomes $\eta_{\mu\nu}={\rm diag}(-1,1,1,1)$, and the four-vectors read</p>
+$$@Four-vectors with x⁰ = ct@ U^\mu=(\gamma c,\gamma\vb v),\qquad P^\mu=(E/c,\vb p)$$
+
+<h3 id="s1-3-2">1.3.2 The lightcone</h3>
+<p>Every event carries a <b>lightcone</b>, which encodes the causal structure of the theory. Light rays through the event lie on a double cone $\d\tau^2=0$, that is $\d r^2=c^2\d t^2$, with its vertex at the event.</p>
+<fig name="lightcone">The lightcone of an event (compare Fig. 1.1 of the notes), with the causal regions labelled. Right: a two-dimensional cut showing a massive worldline, which stays inside the cone.</fig>
+<table class="plain"><thead><tr><th>Region</th><th>Separation from the event</th><th>Causal relation</th></tr></thead><tbody>
+<tr><td>Causal future (inside + on upper cone)</td><td>timelike or null</td><td>can be influenced by the event</td></tr>
+<tr><td>Causal past (inside + on lower cone)</td><td>timelike or null</td><td>can have influenced the event</td></tr>
+<tr><td>"Elsewhere" (outside)</td><td>spacelike</td><td>no causal contact in either direction</td></tr></tbody></table>
+<p>Only massless particles travel <i>on</i> the cone; massive worldlines stay <i>inside</i> it. Galaxies we see lie on our past lightcone, because we detect their light. Everyone who will ever receive photons scattered off an observer’s body here and now lies on that observer’s future lightcone.</p>
+
+
+<flow title="Classify the separation between two events">
+a?: Compute $\Delta s^2=-c^2\Delta t^2+|\Delta\vb x|^2$
+b*: Timelike. A massive body can be present at both; all observers agree on the order
+c*: Null. Only a light signal can link them
+d*: Spacelike. No causal link; the time order depends on the observer
+a > b : if negative
+a > c : if zero
+a > d : if positive
+</flow>
+
+<h2 id="s1-4">1.4 Electromagnetism in special relativity</h2>
+<p>In SR, $\vb E$ and $\vb B$ are two faces of one object, the <b>electromagnetic field tensor</b> $F_{\mu\nu}$. The scalar and vector potentials combine into a four-potential:</p>
+$$A^\mu=\left(\frac{\phi}{c},\vb A\right)$$
+$$@Field tensor@ F_{\mu\nu}=\pd_\mu A_\nu-\pd_\nu A_\mu,\qquad F_{\mu\nu}=-F_{\nu\mu}$$
+<p>With $x^\mu=(ct,x,y,z)$:</p>
+$$@Components of F@ F^{\mu\nu}=\begin{pmatrix}0&E_x/c&E_y/c&E_z/c\\-E_x/c&0&B_z&-B_y\\-E_y/c&-B_z&0&B_x\\-E_z/c&B_y&-B_x&0\end{pmatrix}$$
+<nota>
+$\phi,\;\vb A$ :: scalar and vector potential, $\vb E=-\nabla\phi-\pd_t\vb A$, $\vb B=\nabla\times\vb A$ :: together form the four-potential
+$\pd_\mu$ :: shorthand for $\pd/\pd x^\mu$ :: the four-gradient
+$A_\mu=\eta_{\mu\nu}A^\nu=(-\phi/c,\vb A)$ :: potential with the index lowered :: lowering the time index flips its sign
+$F_{\mu\nu}$ :: antisymmetric rank-2 tensor, 6 independent components :: exactly 3 for $\vb E$ plus 3 for $\vb B$
+$J^\mu=(c\rho,\vb j)$ :: four-current :: charge density and current as one source
+</nota>
+<details class="deriv"><summary>Step by step: computing two components</summary>
+<p>With $\pd_0=\frac1c\pd_t$: $F_{0x}=\pd_0A_x-\pd_xA_0=\frac1c(\pd_tA_x+\pd_x\phi)=-E_x/c$. Raising one time and one space index gives a minus sign, so $F^{0x}=+E_x/c$.</p>
+<p>$F_{xy}=\pd_xA_y-\pd_yA_x=(\nabla\times\vb A)_z=B_z$.</p></details>
+<p>Being a rank-2 tensor, $F$ picks up one Lorentz matrix per index:</p>
+$$F'_{\mu\nu}=\Lambda_\mu{}^\rho\,\Lambda_\nu{}^\sigma\,F_{\rho\sigma}$$
+<p>(here $\Lambda_\mu{}^\rho$ is the inverse transformation, which acts on lower indices). So <b>electric and magnetic fields mix</b> when the inertial frame is changed. A charge at rest has only $\vb E$; seen from a moving frame it is a current and has $\vb B$ too.</p>
+<h4>Maxwell's equations in covariant form</h4>
+$$@Inhomogeneous Maxwell@ \pd_\nu F^{\mu\nu}=\mu_0J^\mu\tag{1.24}$$
+$$@Bianchi identity (EM)@ \pd_\alpha F_{\beta\gamma}+\pd_\beta F_{\gamma\alpha}+\pd_\gamma F_{\alpha\beta}=0\tag{1.25}$$
+<details class="deriv" open><summary>Step by step: recovering the familiar equations</summary>
+<p><b>$\mu=0$ in (1.24):</b> $\pd_iF^{0i}=\nabla\cdot\vb E/c=\mu_0c\rho$, so $\nabla\cdot\vb E=\mu_0c^2\rho=\rho/\epsilon_0$. Gauss.</p>
+<p><b>$\mu=x$:</b> $\pd_0F^{x0}+\pd_yF^{xy}+\pd_zF^{xz}=-\frac{1}{c^2}\pd_tE_x+\pd_yB_z-\pd_zB_y=\mu_0j_x$. Ampère–Maxwell.</p>
+<p><b>(1.25) with $(x,y,z)$:</b> $\pd_xB_x+\pd_yB_y+\pd_zB_z=0$. No monopoles. With one time index it gives Faraday's law.</p>
+<p>(1.25) holds automatically once $F$ is written with a potential, because partial derivatives commute. Hence "identity".</p></details>
+<div class="box key"><p class="bt">Covariance (form-invariance)</p><p>The <i>components</i> of fields, potential and current are not invariant: each transforms as a tensor or four-vector. Because both sides of (1.24) and (1.25) transform the same way, the equations keep their <b>form</b> in every inertial frame. GR demands the same thing for <i>arbitrary</i> coordinates.</p></div>
+<div class="box history"><p class="bt">Historical note: the East–West Coast metric rivalry</p>
+<table class="plain"><thead><tr><th></th><th>East Coast ("mostly plus", Pauli)</th><th>West Coast ("mostly minus", Feynman)</th></tr></thead><tbody>
+<tr><td>Signature</td><td>$(-,+,+,+)$</td><td>$(+,-,-,-)$</td></tr>
+<tr><td>Interval</td><td>$\d s^2=-c^2\d\tau^2$</td><td>$\d s^2=+c^2\d\tau^2$</td></tr>
+<tr><td>Popularised by</td><td>Schwinger; Misner, Thorne &amp; Wheeler, <i>Gravitation</i> (1973)</td><td>Bjorken &amp; Drell (1964); $P\cdot P=E^2/c^2-\vb p^2$</td></tr>
+<tr><td>Common in</td><td>GR, string theory, supersymmetry, formal field theory</td><td>particle phenomenology, quantum field theory</td></tr></tbody></table>
+<p>The slang arose among American physicists in the 1960s–70s (Harvard, MIT, Princeton against Caltech, Stanford, Berkeley). The choice is pure convention. <b>This course uses mostly plus</b>, so spacelike intervals are positive.</p></div>
+
+<h2 id="s1-sum">Chapter 1 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>Newtonian mechanics: absolute space, universal time, Galilean transformations.</li>
+<li>Maxwell predicts waves at $c=1/\sqrt{\mu_0\epsilon_0}$, incompatible with Galilean velocity addition.</li>
+<li>Einstein: relativity principle + invariant $c$ ⇒ Lorentz transformations, time dilation, length contraction, relative simultaneity.</li>
+<li>The invariant is $\d s^2=\eta_{\mu\nu}\d x^\mu\d x^\nu$; its sign classifies separations as timelike, null or spacelike.</li>
+<li>$U\cdot U=-c^2$, $A\cdot U=0$, $E^2=p^2c^2+m^2c^4$.</li>
+<li>Electromagnetism: $F_{\mu\nu}$ with $\pd_\nu F^{\mu\nu}=\mu_0J^\mu$ and the Bianchi identity.</li></ul></div>
+<quiz>
+? Which quantity is the same in all inertial frames in SR?
++ $\d s^2=-c^2\d t^2+\d x^2+\d y^2+\d z^2$
+- the time interval $\d t$
+- the spatial distance $\d r$
+- the electric field $\vb E$
+> Only the spacetime interval is invariant; $\d t$, $\d r$ and $\vb E$ all depend on the observer.
+? A spaceship moving at $0.5c$ fires a light pulse forwards. What speed does a ground observer measure for the pulse?
++ $c$
+- $1.5c$
+- $0.5c$
+- $0.8c$
+> Inserting $w=c$ in the composition law returns $c$ for any $v$.
+? For a massive particle, $U\cdot U$ equals
++ $-c^2$
+- $0$
+- $+c^2$
+- $\gamma^2c^2$
+> With signature $(-+++)$ the four-velocity is timelike with norm $-c^2$.
+? How many independent parameters does the Poincaré group have?
++ 10
+- 6
+- 4
+- 16
+> 3 rotations, 3 boosts, 4 translations.
+? Why did Maxwell add $\epsilon_0\pd_t\vb E$ to Ampère's law?
++ Without it, charge conservation is violated when currents are not steady
+- To forbid magnetic monopoles
+- To make the equations Galilean invariant
+- To explain Faraday induction
+> The divergence of the old law forces $\nabla\cdot\vb J=0$.
+</quiz>
+<cards>
+Event || A phenomenon with a definite place and time: a point of spacetime.
+Inertial frame (SR) || A frame in which force-free bodies move in straight lines at constant velocity.
+Lorentz factor $\gamma$ || $(1-v^2/c^2)^{-1/2}\ge1$.
+Proper time $\tau$ || Time read by a clock carried along the worldline; $\d\tau=\d t/\gamma$.
+Interval $\d s^2$ || $\eta_{\mu\nu}\d x^\mu\d x^\nu=-c^2\d\tau^2$.
+Lightcone || The set of null directions at an event; separates causal past, causal future and elsewhere.
+Energy–momentum relation || $E^2=p^2c^2+m^2c^4$.
+Covariance || Equations keep their form under transformations although components change.
+East Coast signature || $(-,+,+,+)$, used in this course.
+</cards>

@@ -1,0 +1,380 @@
+<h3 id="s5-5-1b">Does anything really stop at $r_s$? A falling observer</h3>
+<p>All timelike and null worldlines inside the light cone for $r<r_s$ inevitably end at $r=0$, a genuine physical singularity. Decreasing radius has become an unavoidable future‑directed process. This signals a <b>causally trapped region</b>: no future‑directed causal influence from it can reach larger $r$.</p>
+<p>The Droste–Hilbert picture of the <i>exterior</i> might suggest that $r_s$ is a barrier that cannot be crossed from outside. Test that with a freely falling observer: a particle released <b>from rest</b> at $r_i>r_s$, with $L=0$.</p>
+<details class="deriv" open><summary>Step by step: proper time to reach r_s</summary>
+<p><b>1.</b> The radial first integral:</p>
+$$\left(\frac{dr}{d\tau}\right)^2+c^2\left(1-\frac{r_s}r\right)=\frac{E^2}{c^2}\tag{5.136}$$
+<p><b>2.</b> At release all spatial components of the four‑velocity vanish:</p>
+$$u^r=u^\theta=u^\varphi=0\tag{5.137}$$
+<p><b>3.</b> The normalisation $u^\mu u_\mu=-c^2$ then gives</p>
+$$g_{tt}(u^t)^2=-c^2\quad\Rightarrow\quad\left(\frac{dt}{d\tau}\right)^2=\frac1{1-r_s/r_i}\tag{5.138}$$
+<p><b>4.</b> Insert into the definition of $E$:</p>
+$$E=c^2\sqrt{1-\frac{r_s}{r_i}}\tag{5.139}$$
+<p><b>5.</b> Substitute back into (5.136); the minus sign means infall:</p>
+$$\frac{dr}{d\tau}=-c\sqrt{r_s\left(\frac1r-\frac1{r_i}\right)}\tag{5.140}$$
+<p><b>6.</b> Integrate from $r_i$ to $r_s$. The substitution $r=r_i\sin^2\chi$ turns the integral into $\int2\sin^2\chi\,d\chi$:</p>
+$$\Delta\tau=\frac1c\sqrt{\frac{r_i^3}{r_s}}\left[\arctan\sqrt{\frac{r_i-r_s}{r_s}}+\sqrt{\frac{r_s}{r_i}\left(1-\frac{r_s}{r_i}\right)}\right]\tag{5.141}$$</details>
+$$@★ Free-fall proper time, rest at r_i to the singularity@ \tau_{r_i\to0}=\frac{\pi}{2c}\sqrt{\frac{r_i^3}{r_s}}$$
+<div class="box margin"><p class="bt">Handwritten note (p. 171)</p><p>$ds^2=-c^2d\tau^2$ and $ds^2=g_{\mu\nu}dx^\mu dx^\nu$. Divide by $d\tau^2$: $-c^2=g_{\mu\nu}u^\mu u^\nu$. That is where the normalisation in step 3 comes from.</p></div>
+<div class="box check"><p class="bt">Check this in the notes (eq. 5.141)</p><p>The printed result is $\frac1c\sqrt{r_i^3/4r_s}\,\big(\frac\pi2+\arctan\sqrt{(r_i-r_s)/r_s}\big)$. Test it with $r_i\to r_s$: the trip has zero length, so $\Delta\tau$ must vanish, but the printed formula does not. The expression above does, and gives the textbook value $\frac\pi{2c}\sqrt{r_i^3/r_s}$ when integrated down to $r=0$.</p></div>
+<p>$\Delta\tau$ is <b>finite</b> for every $r_i>r_s$. The observer reaches and crosses $r_s$ in finite time on their own watch, although the coordinate time $t$ diverges as $r\to r_s^+$. <mark>The apparent impossibility of crossing the Schwarzschild radius in finite coordinate time is not a physical effect, but a manifestation of the coordinate singularity of the Droste–Hilbert chart.</mark></p>
+<widget name="infall">Free fall from rest. Compare the radius against the faller's own clock (finite) and against the distant observer's clock (never arrives).</widget>
+
+<h3 id="s5-5-2">5.5.2 Tortoise coordinate and null coordinates</h3>
+<p>The form of the light rays suggests a new radial label, the <b>tortoise coordinate</b>:</p>
+$$@Tortoise coordinate@ r_*=r+r_s\ln\left|\frac r{r_s}-1\right|,\qquad\frac{dr_*}{dr}=\left(1-\frac{r_s}r\right)^{-1}\tag{5.142}$$
+<p>(Introduced by Regge and Wheeler in 1957. The name recalls Zeno's Achilles and the tortoise: an infaller is never seen to arrive.)</p>
+<table class="plain"><thead><tr><th>Region</th><th>Behaviour of $r_*(r)$</th></tr></thead><tbody>
+<tr><td>exterior $r>r_s$</td><td>increasing: $r_*\to-\infty$ as $r\to r_s^+$, $r_*\to+\infty$ as $r\to\infty$</td></tr>
+<tr><td>interior $0<r<r_s$</td><td>decreasing: $r_*\to-\infty$ as $r\to r_s^-$, $r_*\to0$ as $r\to0$</td></tr></tbody></table>
+<fig name="tortoise">Fig. 5.6: the tortoise coordinate. Each negative value of $r_*$ corresponds to two radii, one inside and one outside $r_s$.</fig>
+<p>So $r_*$ is invertible in each region separately but not globally. In terms of it radial light is simply $ct=\pm r_*+{\rm const}$ (5.143), which motivates</p>
+$$@★ Retarded and advanced null coordinates@ u=ct-r_*,\qquad v=ct+r_*\tag{5.144}$$
+<p>Outgoing radial light has $u={\rm const}$, ingoing light $v={\rm const}$. Restoring the angles, each constant value labels a null hypersurface: an expanding or contracting spherical wavefront.</p>
+<details class="deriv" open><summary>Step by step: the double-null form</summary>
+<p><b>1.</b> Using $dr=(1-r_s/r)\,dr_*$, the radial part of the metric becomes</p>
+$$-\left(1-\frac{r_s}r\right)c^2dt^2+\left(1-\frac{r_s}r\right)^{-1}dr^2=-\left(1-\frac{r_s}r\right)\big(c^2dt^2-dr_*^2\big)\tag{5.145}$$
+$$ds^2=-\left(1-\frac{r_s}r\right)\big(c^2dt^2-dr_*^2\big)+r^2d\Omega^2\tag{5.146}$$
+<p><b>2.</b> Differentiate (5.144): $du=c\,dt-dr_*$, $dv=c\,dt+dr_*$ (5.147), hence</p>
+$$du\,dv=c^2dt^2-dr_*^2\tag{5.148}$$
+<p><b>3.</b> Substitute:</p>
+$$ds^2=-\left(1-\frac{r_s}r\right)du\,dv+r^2d\Omega^2\tag{5.149}$$</details>
+<p>Here $r(u,v)$ is defined implicitly by $v-u=2r_*(r)$. Since $g_{uu}=g_{vv}=0$, light cones keep a constant ±45° opening, as in flat spacetime. But $(u,v)$ are <b>not global coordinates</b>: for $r_*<0$ one pair $(u,v)$ labels two different events (one inside, one outside). The radius $r_s$ itself is pushed to $u\to+\infty$ or $v\to-\infty$.</p>
+
+<h3 id="s5-5-3">5.5.3 ★ Ingoing Eddington–Finkelstein coordinates</h3>
+<p>Replace only the time coordinate $t$ by the advanced null coordinate $v$: coordinates $(v,r,\theta,\varphi)$, called <b>IEF</b>.</p>
+<details class="deriv" open><summary>Step by step: the IEF metric</summary>
+<p><b>1.</b></p>
+$$dv=c\,dt+dr_*=c\,dt+\left(1-\frac{r_s}r\right)^{-1}dr\tag{5.150}$$
+<p><b>2.</b> Write $f=1-r_s/r$ and eliminate $c\,dt$:</p>
+$$ds^2=-f\left(dv-f^{-1}dr\right)^2+f^{-1}dr^2+r^2d\Omega^2\tag{5.151}$$
+<p><b>3.</b> Expand: $-f\,dv^2+2\,dv\,dr-f^{-1}dr^2+f^{-1}dr^2$. The $dr^2$ terms cancel.</p></details>
+$$@★ Ingoing Eddington–Finkelstein metric@ ds^2=-\left(1-\frac{r_s}r\right)dv^2+2\,dv\,dr+r^2d\Omega^2\tag{5.152}$$
+<p>The components $g_{vv}=-(1-r_s/r)$, $g_{vr}=g_{rv}=1$, $g_{rr}=0$ are finite at $r=r_s$, and the $(v,r)$ block has determinant $-1$, so the metric is invertible for all $r>0$. The singular behaviour at $r_s$ has disappeared: it was a <b>coordinate singularity</b> caused by $t$, which is ill‑suited to follow infalling light.</p>
+<p><b>Radial light</b> ($d\Omega=0$, $ds^2=0$):</p>
+$$-\left(1-\frac{r_s}r\right)dv^2+2\,dv\,dr=0\tag{5.153}$$
+<ul><li><b>Ingoing:</b> $dv=0$, so $v={\rm const}$ (5.154). Straight lines that cross $r_s$ smoothly.</li>
+<li><b>Outgoing:</b></li></ul>
+$$\frac{dr}{dv}=\frac12\left(1-\frac{r_s}r\right)\tag{5.155}$$
+<p>As $r\to r_s$ the slope $dr/dv\to0$: outgoing light becomes tangent to $r=r_s$. A hypersurface everywhere tangent to null curves in this way is a <b>null hypersurface</b>, so $r=r_s$ is null. For $r<r_s$ even "outgoing" light has $dr/dv<0$.</p>
+<p>To draw a diagram comparable with flat spacetime, shift the time coordinate:</p>
+$$t'\equiv v-r\tag{5.156}$$
+<p>Far away $t'$ becomes ordinary inertial time. In $(t',r)$, ingoing light has slope $-45^\circ$ everywhere, while outgoing light has $dt'/dr=(r+r_s)/(r-r_s)$ (added: it follows from (5.155)), which is +1 far away, vertical at $r_s$ and negative inside.</p>
+<fig name="finkelstein">Fig. 5.7, redrawn: the Finkelstein diagram. Straight diagonal lines are ingoing light; curves are "outgoing" light. The thick vertical line is $r=r_s$. Cones stay open there, but their outer edge becomes vertical.</fig>
+<div class="box key"><p class="bt">★ What EF coordinates show</p><p><mark>The Schwarzschild radius is not a physical singularity but a regular null surface of the spacetime.</mark> <mark>Ingoing Eddington–Finkelstein coordinates are regular at $r=r_s$ and cover both the exterior and the interior in a single chart.</mark> It is a <b>one‑way</b> causal boundary, not a barrier: once inside, every future‑directed worldline moves to smaller $r$ and ends at the singularity. (Eddington introduced the transformation in 1924; Finkelstein showed its significance in 1958.)</p></div>
+<details class="adv"><summary>Null coordinates versus null vectors</summary>
+<p>$v$ is called a <b>null coordinate</b> because the surfaces $v={\rm const}$ are null: their normal covector $\pd_\mu v$ satisfies</p>
+$$g^{\mu\nu}\,\pd_\mu v\,\pd_\nu v=0$$
+<p>This involves the <i>inverse</i> metric. The component $g_{vv}=\vb g(\pd_v,\pd_v)$ is instead the norm of the <b>basis vector</b> $\pd_v$:</p>
+$$g_{vv}=-\left(1-\frac{r_s}r\right)\neq0\quad\text{in general}$$
+<p>So $\pd_v$ is timelike outside, null at $r_s$ and spacelike inside. A coordinate can define null hypersurfaces while its coordinate lines are not null.</p></details>
+
+<h2 id="s5-6">5.6 ★ Kruskal–Szekeres coordinates</h2>
+
+<flow title="The chain of coordinate changes">
+a: Schwarzschild $(t,r)$: breaks down at $r_s$ @@ s5-5-1
+b: Tortoise $r_*$ and null coordinates $u,v$ @@ s5-5-2
+c: Eddington–Finkelstein: crosses the future horizon @@ s5-5-3
+d: Kruskal–Szekeres: covers the maximal extension @@ s5-6-4
+e*: Penrose: infinity brought to a finite distance @@ s5-6-5
+a > b
+b > c
+c > d
+d > e
+</flow>
+
+<p>EF coordinates remove the singularity at $r=r_s$ by <mark>adapting the time coordinate to either ingoing or outgoing null geodesics</mark>. They treat the two directions asymmetrically and do not reveal the global causal structure. The <mark><b>Kruskal–Szekeres (KS)</b> coordinates</mark> do, in three steps: (i) regularise the exterior, (ii) regularise the interior, (iii) extend to one maximal manifold.</p>
+
+<h3 id="s5-6-1">5.6.1 Exterior region ($r>r_s$)</h3>
+<p>Start from $u=ct-r_*$ and $v=ct+r_*$ and exponentiate:</p>
+$$@Kruskal–Szekeres null coordinates (exterior)@ U=-\exp\left(-\frac{u}{2r_s}\right),\qquad V=\exp\left(\frac v{2r_s}\right)\tag{5.157}$$
+<p>The exponential absorbs the logarithmic divergence of $r_*$, so the new coordinates stay finite at $r_s$. Outside, $U<0$ and $V>0$.</p>
+$$UV=-\exp\left(\frac{v-u}{2r_s}\right)=-\exp\left(\frac{r_*}{r_s}\right)=-\left(\frac r{r_s}-1\right)e^{r/r_s}\tag{5.158}$$
+<p>which defines $r$ implicitly through the product $UV$. The ratio gives the time:</p>
+$$\frac VU=-\exp\left(\frac{v+u}{2r_s}\right)=-\exp\left(\frac{ct}{r_s}\right)\tag{5.159}$$
+$$ct=r_s\ln\left(-\frac VU\right)\tag{5.160}$$
+<p>$t$ diverges as $U\to0$ or $V\to0$: that is exactly why $t$ fails at the Schwarzschild radius.</p>
+<div class="box check"><p class="bt">Check this in the notes (eq. 5.159)</p><p>A minus sign is missing in the printed $V/U=\exp(ct/r_s)$: with $U<0<V$ the ratio is negative. Eq. (5.160) is correct.</p></div>
+<details class="deriv" open><summary>Step by step: the KS metric</summary>
+<p><b>1.</b> $dU=-\dfrac{U}{2r_s}du$ and $dV=\dfrac V{2r_s}dv$, so $du\,dv=-\dfrac{4r_s^2}{UV}dU\,dV$.</p>
+<p><b>2.</b> Insert $UV$ from (5.158) and $1-r_s/r=(r-r_s)/r$ into (5.149). The factor $(r-r_s)$ cancels, which is the whole point.</p></details>
+$$@★ Kruskal–Szekeres metric@ ds^2=-\frac{4r_s^3}{r}\,e^{-r/r_s}\,dU\,dV+r^2d\Omega^2\tag{5.161}$$
+<p>The prefactor is finite and non‑zero at $r_s$: the metric is manifestly regular there. The only true singularity is $r=0$, where curvature invariants diverge. Radial light obeys $dU\,dV=0$, i.e. $U={\rm const}$ or $V={\rm const}$: cones open at 45°, exactly as in Minkowski spacetime.</p>
+<p>It is often convenient to use a time‑like and space‑like pair</p>
+$$T=\tfrac12(V+U),\qquad X=\tfrac12(V-U),\qquad T^2-X^2=UV\tag{5.162}$$
+<h4>How to read the KS diagram</h4>
+<table class="plain"><thead><tr><th>Object</th><th>In the diagram</th></tr></thead><tbody>
+<tr><td>$U$ axis / $V$ axis</td><td>diagonals; $U$ increases toward top left, $V$ toward top right</td></tr>
+<tr><td>radial light rays</td><td>straight lines at ±45°</td></tr>
+<tr><td>static observers, $r={\rm const}$</td><td>hyperbolae</td></tr>
+<tr><td>$t={\rm const}$</td><td>straight lines through the origin, $T/X=\tanh(ct/2r_s)$ outside; $t$ increases counter‑clockwise</td></tr>
+<tr><td>$r=r_s$</td><td>the null lines $U=0$ and $V=0$ ($t\to+\infty$ and $t\to-\infty$ for the exterior)</td></tr>
+<tr><td>$r=0$</td><td>the hyperbolae $UV=1$, i.e. $T^2-X^2=1$</td></tr></tbody></table>
+
+<h3 id="s5-6-2">5.6.2 Interior region ($0<r<r_s$)</h3>
+<p>Here $u,v$ are still fine, but to keep one coordinate pair per event choose the <b>opposite sign</b> for $U$:</p>
+$$U=\exp\left(-\frac{u}{2r_s}\right),\qquad V=\exp\left(\frac v{2r_s}\right)\tag{5.163}$$
+<p>so $U>0$, $V>0$, both increasing toward the future. Then</p>
+$$UV=\exp\left(\frac{r_*}{r_s}\right)=\left(1-\frac r{r_s}\right)e^{r/r_s}>0\tag{5.164}$$
+<p>and the metric takes <b>exactly the same form</b>:</p>
+$$ds^2=-\frac{4r_s^3}r\,e^{-r/r_s}\,dU\,dV+r^2d\Omega^2\tag{5.165}$$
+<p>We now have two regular charts, exterior ($U<0,V>0$) and interior ($U>0,V>0$), which turn out to be open subsets of one spacetime.</p>
+
+<h3 id="s5-6-3">5.6.3 Extension of the manifold</h3>
+<p>In Droste–Hilbert coordinates the spacetime splits into two disjoint pieces,</p>
+$$\mathcal M_{\rm ext}=\{r>r_s\},\qquad\mathcal M_{\rm int}=\{0<r<r_s\}\tag{5.166}$$
+<p>But timelike and null geodesics reach $r_s$ at a <b>finite</b> value of their affine parameter (proper time for matter). Nothing pathological happens to the freely falling observer, so the geometry <i>must</i> continue beyond: a chart in which geodesics simply stop at $r_s$ is incomplete although the geometry is regular. In KS form,</p>
+$$ds^2=-\frac{4r_s^3}r\,e^{-r/r_s}\,dU\,dV+r^2d\Omega^2\tag{5.167}$$
+<p>$U=0$ and $V=0$ are ordinary null hypersurfaces, and there is one chart on a larger manifold $\mathcal M$ with</p>
+$$\mathcal M_{\rm ext}\subset\mathcal M,\qquad\mathcal M_{\rm int}\subset\mathcal M\tag{5.168}$$
+<p>$r=r_s$ is not an edge of $\mathcal M$ but an interior null hypersurface separating causal regions. The "removal" of the singularity is therefore more than a change of labels: the old coordinates covered only part of the spacetime. The interior is not "beyond" the spacetime; geodesics run smoothly into it until they hit the curvature singularity at $r=0$.</p>
+
+<h3 id="s5-6-4">5.6.4 ★ Maximal analytic extension: four regions</h3>
+<p>Nothing local stops $U$ and $V$ from taking any real values, $(U,V)\in\mathbb R^2$, subject only to $r>0$. The result still solves the vacuum Einstein equations everywhere except at the singularity.</p>
+<fig name="kruskal">Fig. 5.8, redrawn: the Kruskal–Szekeres diagram. Thin hyperbolae are $r={\rm const}$, straight lines through the origin $t={\rm const}$, jagged curves the singularities. The thick path is an infalling particle with small light cones along it.</fig>
+<table class="plain"><thead><tr><th>Region</th><th>Signs</th><th>What it is</th></tr></thead><tbody>
+<tr><td><b>I</b></td><td>$U<0,\ V>0$</td><td>our asymptotically flat exterior</td></tr>
+<tr><td><b>II</b></td><td>$U>0,\ V>0$</td><td>black‑hole interior: every future causal curve ends at $r=0$</td></tr>
+<tr><td><b>III</b></td><td>$U>0,\ V<0$</td><td>a second asymptotically flat exterior</td></tr>
+<tr><td><b>IV</b></td><td>$U<0,\ V<0$</td><td>time‑reversed interior (white hole): causal curves emerge from $r=0$</td></tr></tbody></table>
+<p><mark>Radial null geodesics are simply $U={\rm const}$ or $V={\rm const}$</mark>, <mark class="b">exactly as in Minkowski spacetime</mark>. $U=0$ and $V=0$ are regular null hypersurfaces at the same areal radius $r_s$, but they are <i>different</i> boundaries.</p>
+<h4>Local, quasi-local, global</h4>
+<div class="cards3">
+<div class="box def"><p class="bt">Local</p><p>Depends only on an arbitrarily small neighbourhood of an event (e.g. the opening of light cones).</p></div>
+<div class="box def"><p class="bt">Quasi-local</p><p>Attached to a finite region or closed 2‑surface, without reference to infinity.</p></div>
+<div class="box def"><p class="bt">Global</p><p>Depends on causal curves over the whole spacetime, including their relation to infinity.</p></div></div>
+<p>The notions needed are global. In an asymptotically flat spacetime, <b>future null infinity</b> $\mathscr I^+$ is where outgoing light "ends", and <b>past null infinity</b> $\mathscr I^-$ is where ingoing light starts.</p>
+<div class="box law"><p class="bt">Black hole and white hole</p><p><mark>The black‑hole region is the set of events that cannot send any future‑directed null signal to $\mathscr I^+$</mark> (region II). Its boundary is the <b>future event horizon</b> $\mathcal H^+:\ U=0,\ V>0$.</p>
+<p>The white‑hole region (region IV) is its time reverse: events that no signal from $\mathscr I^-$ can ever enter. Its boundary is the <b>past event horizon</b> $\mathcal H^-:\ V=0,\ U<0$ (older name: antihorizon).</p></div>
+<p>$\mathcal H^+$ is generated by outgoing light that never reaches $\mathscr I^+$ and can only be crossed inward; $\mathcal H^-$ is generated by ingoing light from the past and can only be crossed outward. ("Black hole" was popularised by Wheeler in 1967; "event horizon" is due to Rindler, 1956.)</p>
+
+<h3 id="s5-6-5">5.6.5 ★ From Kruskal to Penrose diagrams</h3>
+<table class="plain"><thead><tr><th>Symbol</th><th>Name</th><th>Where curves end or begin</th></tr></thead><tbody>
+<tr><td>$\mathscr I^+$</td><td>future null infinity</td><td>escaping light and gravitational radiation are received here</td></tr>
+<tr><td>$\mathscr I^-$</td><td>past null infinity</td><td>light coming in from infinitely far away</td></tr>
+<tr><td>$i^+$</td><td>future timelike infinity</td><td>observers who live forever</td></tr>
+<tr><td>$i^-$</td><td>past timelike infinity</td><td>origin of eternal timelike worldlines</td></tr>
+<tr><td>$i^0$</td><td>spatial infinity</td><td>infinitely long spacelike curves</td></tr></tbody></table>
+<p>In the KS diagram all of these lie infinitely far away, which hides who can communicate with whom. A <b>Penrose (Carter–Penrose) diagram</b> performs a <b>conformal compactification</b>: a coordinate change bringing infinity to finite distance, plus a rescaling</p>
+$$@Conformal rescaling@ g_{\mu\nu}\longrightarrow\Omega^2g_{\mu\nu}\tag{5.169}$$
+<p>$\Omega$ (the conformal factor) is regular and non‑zero inside the spacetime and degenerates only at the boundary. Because rescaling preserves $ds^2=0$, <b>the causal structure is unchanged</b>: null curves stay at 45°, timelike curves stay inside cones, spacelike curves outside. (Penrose 1964; applied systematically by Carter in the late 1960s.)</p>
+<p>For Schwarzschild it is a <mark>compactified version of the Kruskal–Szekeres diagram</mark>: set for example $U=\tan\tilde U$, $V=\tan\tilde V$, so $\pm\infty$ maps to $\pm\pi/2$. (Added: the singularity $UV=1$ then becomes $\tilde U+\tilde V=\pm\pi/2$, a straight horizontal line.)</p>
+<fig name="penrose">Fig. 5.9 (starred in the annotated notes), redrawn: Penrose diagram of the maximally extended Schwarzschild spacetime, with the future and past singularities, the horizon and antihorizon, and all the infinities.</fig>
+<p>Observers who stay outside can reach $i^+$; every future‑directed timelike curve inside the black hole ends on the spacelike singularity. The diagram makes clear that <b>a black hole is not defined by having a singularity, but by a global causal boundary relative to $\mathscr I^+$</b>.</p>
+<h4>Precise, coordinate-independent definitions</h4>
+<p>For a set $S$ in a spacetime $(\mathcal M,\vb g)$:</p>
+<nota>
+$I^-(S)$ :: chronological past of $S$ :: events from which a future timelike curve reaches $S$
+$J^-(S)$ :: causal past of $S$ :: same, with timelike or null curves; $I^-(S)\subset J^-(S)$ (5.170)
+$I^+(S)$ :: chronological future :: events reachable from $S$ by a future timelike curve
+$J^+(S)$ :: causal future :: reachable by a future causal curve; $I^+(S)\subset J^+(S)$ (5.171)
+$\mathcal B,\ \mathcal W$ :: black-hole and white-hole regions :: defined purely from causal relations
+$\partial$ :: boundary of a set :: horizons are such boundaries
+</nota>
+$$@★ Black-hole region and future event horizon@ \mathcal B\equiv\mathcal M\setminus J^-(\mathscr I^+),\qquad\mathcal H^+\equiv\partial J^-(\mathscr I^+)\tag{5.172–5.173}$$
+$$@White-hole region and past event horizon@ \mathcal W\equiv\mathcal M\setminus J^+(\mathscr I^-),\qquad\mathcal H^-\equiv\partial J^+(\mathscr I^-)\tag{5.174–5.175}$$
+<p>Both horizons are null hypersurfaces. Outside $\mathcal H^+$ at least one future null ray can escape to $\mathscr I^+$; inside, none can. Inside the white hole, every past‑directed causal curve ends on the singularity.</p>
+
+<h2 id="s5-7">5.7 Eternal versus physical black holes</h2>
+<h3 id="s5-7-1">5.7.1 Eternal black holes</h3>
+<p>The maximally extended solution is an <b>eternal black hole</b>: exact, vacuum, defined for all KS coordinates. It is time‑symmetric, has both a black‑hole and a white‑hole region, two exterior universes, and horizons present at all times $T$. The white hole ejects matter and the black hole absorbs it; the white hole exists only because of time‑reversal symmetry and the absence of any matter source. There is no known way to form a white hole and no observational evidence for one, so <b>real objects are not eternal black holes</b>.</p>
+<h3 id="s5-7-2">5.7.2 Physical black holes and gravitational collapse</h3>
+<p>A physical black hole forms from collapsing matter, such as the core of a massive star:</p>
+<ul><li>spacetime starts out regular and nearly flat;</li>
+<li>a horizon forms when a region becomes causally disconnected from $\mathscr I^+$, although <b>nothing locally detectable happens</b> at that moment;</li>
+<li>there is no white‑hole region;</li>
+<li>there is only one asymptotically flat exterior.</li></ul>
+<p>The classic model is <b>Oppenheimer–Snyder</b> collapse of a uniform dust ball. The event horizon forms <i>before</i> the singularity, which is therefore hidden from distant observers: parts of the horizon lie outside the causal future of the singularity, where spacetime is still regular. At late times the exterior is the Schwarzschild geometry, an example of the no‑hair conjecture.</p>
+<fig name="collapse">Added illustration: Penrose diagram of a collapsing star. The shaded area is matter; only regions I and II of the eternal diagram survive. The horizon starts inside the star before any singularity exists.</fig>
+
+
+<flow title="From star to black hole">
+a: Massive star in pressure balance
+b: Fuel runs out and support fails
+c: Gravitational collapse
+d*: An event horizon forms
+e: Inside: matter continues to a singularity
+f: Outside: radiates and settles down (no-hair)
+a > b
+b > c
+c > d
+d > e
+d > f
+</flow>
+
+<h3 id="s5-7-3">5.7.3 ★ The no-hair conjecture</h3>
+<div class="box law"><p class="bt">★ No-hair (theorems and conjectures under specific assumptions)</p><p>For <mark>distant observers, stationary black holes in general relativity are completely characterised by a small number of global parameters</mark>: <mark>mass $M$</mark>, <mark>angular momentum $J$</mark>, <mark>electric charge $Q$</mark> (5.176).</p></div>
+<p>Everything else about the collapsing matter (composition, multipole moments, internal structure) is radiated away, mainly as gravitational waves, or hidden behind the horizon. Very different collapses give the same final geometry. (Origin: uniqueness theorems of Israel 1967–68, Carter 1971, Robinson 1975; the slogan is Wheeler's.)</p>
+<table class="plain"><thead><tr><th></th><th>uncharged</th><th>charged</th></tr></thead><tbody>
+<tr><th>non‑rotating</th><td>Schwarzschild $(M)$</td><td>Reissner–Nordström $(M,Q)$</td></tr>
+<tr><th>rotating</th><td><mark class="b">Kerr</mark> $(M,J)$</td><td>Kerr–Newman $(M,J,Q)$</td></tr></tbody></table>
+<p>Real black holes are expected to rotate, sometimes fast; Kerr geometry has <b>frame dragging</b>, an <b>ergoregion</b> and richer horizons. Net charge is expected to be neutralised quickly, so charged holes are mainly of theoretical interest.</p>
+
+<h3 id="s5-7-4">5.7.4 Event horizons are global</h3>
+<p>An event horizon is the boundary of the causal past of $\mathscr I^+$. Deciding whether an event is inside needs the entire future of the spacetime, so no local or quasi‑local measurement can find it. During collapse the horizon is in general not at $r=r_s$; it approaches the Schwarzschild radius of the final black hole only at late times.</p>
+
+<h3 id="s5-7-5">5.7.5 ★ Geodesic completeness and singularities</h3>
+<div class="box def"><p class="bt">★ Definition</p><p>A spacetime is <b>geodesically complete</b> <mark>if all timelike and null geodesics can be extended to arbitrary values of their affine parameter without encountering a boundary of the manifold</mark>.</p></div>
+<p><mark class="y">The Schwarzschild spacetime is geodesically incomplete</mark>: some geodesics end at $r=0$ in finite proper time. Singularities are not points of the manifold; they signal that the classical theory breaks down. The <b>Penrose–Hawking singularity theorems</b> (1965 to early 1970s) show that under very general conditions collapse leads to geodesic incompleteness.</p>
+
+<h3 id="s5-7-6">5.7.6 ★ Cosmic censorship</h3>
+<div class="box law"><p class="bt">★ Weak cosmic censorship (Penrose, 1969)</p><p><mark>Singularities produced by gravitational collapse are always hidden behind event horizons and cannot be observed from infinity.</mark></p></div>
+<p>Consistent with all observations and simulations, but unproven. A violation would give "naked" singularities and undermine predictability.</p>
+<p><b>Strong cosmic censorship</b> concerns determinism: classical gravity should fix the evolution uniquely from generic initial data. Some exact solutions contain <b>Cauchy horizons</b>, beyond which evolution is no longer unique. The conjecture says this is non‑generic: for realistic data a would‑be Cauchy horizon is unstable and becomes a true singularity, so GR remains predictive even for someone falling into a rotating or charged black hole.</p>
+
+<h3 id="s5-7-7">5.7.7 Beyond classical general relativity</h3>
+<p>Singularities suggest GR is incomplete. <mark class="b">Near $r=0$ curvature invariants diverge, so the length scale on which spacetime varies becomes very small and quantum effects are expected to matter.</mark> A theory of quantum gravity might replace the singularity by a regular region or a new phase of spacetime, or change causal structure at tiny scales. Proposals include loop quantum gravity, string theory and regular‑black‑hole models; they share the expectation that the classical singularity is not a physical endpoint.</p>
+<div class="box example"><p class="bt">Added: an invariant that tells the two "singularities" apart</p><p>For Schwarzschild the Kretschmann scalar is</p>
+$$R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}=\frac{12\,r_s^2}{r^6}$$
+<p>It is the same in every coordinate system, finite at $r=r_s$ (value $12/r_s^4$) and divergent at $r=0$.</p></div>
+<div class="box key"><p class="bt">Summary of 5.7</p><p>The eternal black hole is a powerful model that exposes global structure. Physical black holes form by collapse and lack the white hole and the second infinity. Together they illuminate causality, singularities and the limits of classical GR.</p></div>
+
+<h2 id="s5-8">5.8 Conceptual issues and physical interpretation</h2>
+<details class="deriv" open><summary>Why treat a black hole as an "object"?</summary>
+<p>Fundamentally it is a region of spacetime. But after formation and emission of gravitational waves, the exterior settles into a stationary solution fixed by a few parameters (the <mark>no‑hair conjecture</mark>). Far away one can assign it a mass, position and momentum, like a particle. Still, it has no surface and no observable internal structure.</p></details>
+<div class="box margin"><p class="bt">Handwritten note (p. 190)</p><p>No‑hair → <b>mass, charge and angular momentum</b> are the observables.</p></div>
+<details class="deriv"><summary>What does it mean that a black hole moves?</summary>
+<p>"Velocity" and "acceleration" are meant in an effective, asymptotic sense. In asymptotically flat spacetimes total energy and momentum at infinity are conserved quantities that track the strongly curved region relative to distant observers, e.g. in binaries or after mergers. Locally the horizon is a null surface with no meaningful proper acceleration.</p></details>
+<details class="deriv"><summary>Where do infalling matter and radiation go?</summary>
+<p>It depends on the observer. The infaller crosses the horizon in finite proper time and continues to the spacelike singularity, where classical spacetime ends. A distant observer using Schwarzschild time sees matter approach the horizon ever more slowly and ever more redshifted. After crossing, it lies outside the causal past of $\mathscr I^+$: its information is lost to external observers, though it remains part of the interior geometry.</p></details>
+<details class="deriv"><summary>Wormholes</summary>
+<p>The extended spacetime has two exteriors joined by a throat, the <b>Einstein–Rosen bridge</b>, informally a wormhole. It is <b>not traversable</b>: any causal curve trying to cross hits the spacelike singularity. It is also unstable, exists only instantaneously, and tiny perturbations make it collapse. Traversable wormholes would need exotic matter that is effectively repelled by gravity; there is no observational evidence for them.</p>
+<p class="small">History: Flamm found the throat geometry of a constant‑time slice already in 1916; Einstein and Rosen rediscovered it in 1935 while trying to model particles without singularities. The bridge is a feature of the spatial geometry of particular slices, which KS diagrams (with angles suppressed) are not designed to show. Wheeler coined "wormhole" in the late 1950s. Statements like these can be made precise with <i>energy conditions</i>, not covered in the course.</p></details>
+<details class="deriv" open><summary>Black-hole thermodynamics</summary>
+<p>Classically the horizon area $A$ never decreases (<b>Hawking's area theorem</b>), like entropy in the second law. With quantum theory the analogy becomes exact:</p>
+$$@Bekenstein–Hawking entropy@ S_{\rm BH}=\frac{k_{\rm B}c^3}{4G\hbar}\,A\tag{5.177}$$
+<nota>
+$S_{\rm BH}$ :: black-hole entropy :: proportional to area, not volume
+$k_{\rm B}$ :: Boltzmann constant :: converts to thermodynamic entropy units
+$\hbar$ :: reduced Planck constant :: its presence shows this is a quantum result
+$A$ :: horizon area, $4\pi r_s^2$ for Schwarzschild :: never decreases classically
+</nota></details>
+<details class="deriv" open><summary>Hawking radiation</summary>
+<p>Classically a black hole only absorbs. Hawking showed in 1974 that quantum fields in curved spacetime make it emit <b>thermal radiation</b> with temperature proportional to its surface gravity, so it can slowly lose mass. This does not contradict the causal structure: nothing is emitted from a surface or sent through the horizon; the effect arises in the exterior near the horizon and is defined relative to observers at infinity. A full understanding needs quantum field theory in curved spacetime. <b>It is negligible for astrophysical black holes.</b></p>
+<p class="small">Added for scale: $T_{\rm H}=\hbar c^3/(8\pi GMk_{\rm B})\approx6\times10^{-8}\,{\rm K}\,(M_\odot/M)$, far colder than the cosmic microwave background.</p></details>
+<details class="deriv"><summary>Is the Big Bang a white hole?</summary>
+<p><b>No.</b> Both have a spacelike singularity from which causal curves emerge, but a white hole is the time reverse of a black hole inside an asymptotically flat spacetime, with a past horizon. The Big Bang lies in the past of the entire spacetime, is not localised or hidden behind a horizon, and has no exterior. White holes are unstable vacuum solutions; the Big Bang occurs in matter‑filled cosmologies and is supported by observation.</p></details>
+<div class="box key"><p class="bt">Dual nature</p><p>Black holes are global geometric regions defined by causal structure <i>and</i> effective physical entities with a few observable parameters. Both views underlie modern research, from gravitational‑wave astronomy to quantum gravity.</p></div>
+
+<h3 id="s5-8-1">Event horizon versus apparent horizon</h3>
+<div class="cols">
+<div class="box def"><p class="bt">Event horizon (global)</p><p><mark>Defined as the boundary of the causal past of future null infinity.</mark> Equivalently, <mark class="b">the surface separating events that can send signals to arbitrarily distant observers from those that cannot</mark>. Locating it needs the complete future.</p></div>
+<div class="box def"><p class="bt">Apparent horizon (quasi-local)</p><p>Roughly, a surface where the expansion of outgoing light rays vanishes: the boundary between regions where "outward" light initially moves outward and where even it is dragged inward. It can be located from local geometry on a given spacelike slice.</p></div></div>
+<table class="plain"><thead><tr><th>Event horizon</th><th>Apparent horizon</th></tr></thead><tbody>
+<tr><td>depends on the entire future</td><td>depends on local geometry at a given time</td></tr>
+<tr><td>once formed, persists globally</td><td>may form, move or disappear</td></tr></tbody></table>
+<p>In stationary solutions like Schwarzschild the two coincide at $r=r_s$; this is special, not generic. Because the event horizon is defined by the future, it can only be located in retrospect: in collapse it may pass through regions that are locally regular and weakly curved, as if it reached back in time. The event horizon is not "where the black hole forms"; it is where escape becomes impossible, and that is known only once the future is known.</p>
+
+<h2 id="s5-9">5.9 Observational evidence for black holes</h2>
+<p>Black holes emit no light of their own, so their existence is inferred from their influence on matter, radiation and spacetime. Several independent lines of evidence agree.</p>
+<h3 id="s5-9-1">5.9.1 Compact dark objects</h3>
+<p>Masses of unseen companions follow from Kepler's laws (or their relativistic versions). In several X‑ray binaries $M\gtrsim3M_\odot$ ($M_\odot$ = solar mass), above the maximum neutron‑star mass from nuclear physics. At the centre of the Milky Way, stellar orbits around <b>Sagittarius A*</b> give $M\simeq4\times10^6M_\odot$ within a region no larger than the Solar System.</p>
+<h3 id="s5-9-2">5.9.2 Accretion and X-rays</h3>
+<p>Infalling matter forms a disc; viscous dissipation heats it until it shines, especially in X‑rays. Signatures: very high luminosity from compact regions, rapid variability (so the emitting region is small), and relativistically broadened spectral lines.</p>
+<h3 id="s5-9-3">5.9.3 Relativistic jets</h3>
+<p>Many candidates launch narrow jets over vast distances, believed to tap rotational energy via magnetic fields and frame dragging. Jets alone do not prove a black hole, but their energetics fit black‑hole models naturally.</p>
+<h3 id="s5-9-4">5.9.4 Gravitational waves from mergers</h3>
+<p>LIGO and Virgo observe compact‑binary mergers: the inspiral matches GR, merger and ringdown fit the formation of a single distorted black hole settling down, and no material surface appears in the waveform. Ringdown frequencies agree remarkably well with perturbed Kerr black holes.</p>
+<h3 id="s5-9-5">5.9.5 Black-hole shadows</h3>
+<p>The <b>Event Horizon Telescope (EHT)</b> imaged the centre of the galaxy M87 and later Sgr A*: a dark centre inside a bright ring, with size and shape consistent with light bending in Schwarzschild or Kerr geometry. The images do not show the horizon itself, but they probe strong fields and constrain horizonless alternatives.</p>
+<h3 id="s5-9-6">5.9.6 What is and is not established</h3>
+<ul><li>Established: extremely compact, massive, dark objects exist.</li>
+<li>Their behaviour is consistent with GR black holes.</li>
+<li>No horizonless alternative explains the full data equally well.</li>
+<li>Not established: the event horizon itself. It is a global structure that no local measurement in finite time can verify. The evidence is indirect but compelling.</li></ul>
+
+<h2 id="s5-sum">Chapter 5 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>Static, spherical vacuum ⇒ Schwarzschild, with $r_s=2GM/c^2$; by Jebsen–Birkhoff staticity is automatic.</li>
+<li>$r$ is the areal radius, not the proper distance; static clocks run as $d\tau=\sqrt{1-r_s/r}\,dt$.</li>
+<li>Constants of motion $E=(1-r_s/r)c^2\dot t$ and $L=r^2\dot\varphi$ give $\dot r^2+V_{\rm eff}=E^2/c^2$.</li>
+<li>Massive: ISCO at $3r_s$. Light: unstable photon sphere at $1.5r_s$, capture for $b<\tfrac{3\sqrt3}2r_s$.</li>
+<li>$r=r_s$ is a coordinate singularity and a one‑way null surface; $r=0$ is a true curvature singularity.</li>
+<li>EF coordinates cross the horizon; KS coordinates give the maximal extension; Penrose diagrams show global causality.</li>
+<li>Black hole $=\mathcal M\setminus J^-(\mathscr I^+)$. Physical black holes form by collapse.</li></ul></div>
+<quiz>
+? Which radius is the innermost stable circular orbit for a massive test particle?
++ $3r_s=6GM/c^2$
+- $1.5r_s$
+- $r_s$
+- $2r_s$
+> Below $3r_s$ circular timelike orbits are maxima of $V_{\rm eff}$.
+? The Schwarzschild radial coordinate $r$ is defined so that
++ a sphere of constant $r$ and $t$ has area $4\pi r^2$
+- $r$ is the proper distance from the centre
+- $r$ is the proper time of a falling observer
+- light always has $dr/dt=\pm c$
+> It is the areal radius; proper radial distance is $\int dr/\sqrt{1-r_s/r}$.
+? Jebsen–Birkhoff implies that a radially pulsating spherical star
++ emits no gravitational waves, and its exterior stays Schwarzschild
+- emits monopole gravitational waves
+- has a time-dependent exterior mass
+- has a Kerr exterior
+> The spherically symmetric vacuum solution is necessarily static.
+? Light emitted at radius $r_e$ and received far away has frequency
++ $\nu_\infty=\nu_e\sqrt{1-r_s/r_e}$
+- $\nu_e/\sqrt{1-r_s/r_e}$
+- $\nu_e(1-r_s/r_e)$
+- $\nu_e$
+> Climbing out of the potential well redshifts it.
+? A photon with impact parameter slightly below $\tfrac{3\sqrt3}{2}r_s$ will
++ be captured
+- escape after a small deflection
+- settle into a stable circular orbit
+- stop at the photon sphere forever
+> Its energy exceeds the top of the potential barrier.
+? What happens to a freely falling observer at $r=r_s$?
++ Nothing locally special; they cross in finite proper time
+- They hit a curvature singularity
+- Their proper time diverges
+- They stop
+> Only the coordinate time $t$ diverges.
+? Inside the horizon the surfaces $r={\rm const}$ are
++ spacelike
+- timelike
+- null
+- undefined
+> Their normal is timelike because $g^{rr}<0$, so decreasing $r$ is unavoidable.
+? In Kruskal–Szekeres coordinates radial light rays are
++ lines of constant $U$ or constant $V$
+- hyperbolae
+- circles
+- lines of constant $r$
+> The metric is proportional to $dU\,dV$.
+? The event horizon is
++ a global concept: the boundary of the causal past of $\mathscr I^+$
+- where outgoing light has zero expansion at one instant
+- where curvature diverges
+- detectable with a local experiment
+> The second option describes the apparent horizon.
+? A conformal rescaling $g\to\Omega^2g$ preserves
++ null directions, hence causal structure
+- proper distances
+- proper times
+- curvature
+> That is why Penrose diagrams are useful.
+? Which is NOT one of the no-hair parameters?
++ chemical composition
+- mass
+- angular momentum
+- electric charge
+> Only $M$, $J$, $Q$ survive for distant observers.
+</quiz>
+<cards>
+Schwarzschild radius || $r_s=2GM/c^2$, about 3 km per solar mass.
+Jebsen–Birkhoff theorem || Spherical vacuum solutions are static and locally Schwarzschild.
+$d\tau$ for a static clock || $\sqrt{1-r_s/r}\,dt$
+Conserved quantities || $E=(1-r_s/r)c^2\,dt/d\lambda$, $L=r^2\,d\varphi/d\lambda$.
+Timelike $V_{\rm eff}$ || $(1-r_s/r)(c^2+L^2/r^2)$
+Null $V_{\rm eff}$ || $(1-r_s/r)L^2/r^2$
+ISCO || $3r_s=6GM/c^2$
+Photon sphere || $1.5r_s=3GM/c^2$, unstable.
+Critical impact parameter || $\tfrac{3\sqrt3}{2}r_s\approx2.6\,r_s$
+Tortoise coordinate || $r_*=r+r_s\ln|r/r_s-1|$
+IEF line element || $-(1-r_s/r)dv^2+2dv\,dr+r^2d\Omega^2$
+KS relation || $UV=(1-r/r_s)e^{r/r_s}$
+Black-hole region || $\mathcal M\setminus J^-(\mathscr I^+)$
+Weak cosmic censorship || Collapse singularities are hidden behind horizons.
+Geodesic completeness || All causal geodesics extend to any affine parameter value.
+Bekenstein–Hawking entropy || $S=k_Bc^3A/(4G\hbar)$
+</cards>

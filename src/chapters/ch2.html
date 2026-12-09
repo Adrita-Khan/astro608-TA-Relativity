@@ -1,0 +1,359 @@
+<chapter title="From special to general relativity" pages="13–34">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>SR covers inertial observers only and has no gravity. Einstein found that fixing one problem fixes the other. The link is an experimental fact: everything falls the same way.</p>
+<ol class="flow"><li>Universality of free fall</li><li>Equivalence principle</li><li>Thought experiments: redshift, light bending, rotating disk</li><li>Road to the field equations</li></ol></div>
+<p><mark>Special relativity applies to physical systems described from inertial reference frames</mark>, frames moving at constant velocity relative to one another. There the laws, Maxwell's in particular, keep their form under Lorentz transformations. Accelerated motion and gravity are excluded.</p>
+<p>Einstein's next goal was a <mark><i>general</i> theory</mark> in which the laws keep their form for <i>any</i> observer, whatever their motion. He also needed a relativistic theory of gravity: Newton's gravity acts instantaneously across absolute space, while relativity forbids any influence faster than $c$. Abraham, Mie, Nordström and others tried alternatives, none successful. Einstein gradually saw that the two problems were one, and that solving it meant rethinking inertia, gravity and the operational meaning of space and time.</p>
+
+<h2 id="s2-map">Chapter 2 mind map</h2>
+<p>The whole chapter on one page. Select any entry to go to where it is explained. Use <b>recall mode</b> to hide the details so that each branch can be self-tested.</p>
+<mindmap>
+= From special to general relativity :: Because everything falls alike, gravity can be read as the geometry of spacetime
+# Universality of free fall @@ s2-1
+- Inertial mass equals gravitational mass @@ s2-1
+- Fall is independent of composition @@ s2-1
+- Tested to about $10^{-15}$ @@ s2-1
+# Equivalence principle @@ s2-2
+- Falling cabin: gravity vanishes locally @@ s2-2-1
+- Tides cannot be removed @@ s2-2-1
+- Weak ⊂ Einstein ⊂ Strong @@ s2-2-2
+- Local Lorentz and position invariance @@ s2-2-2
+# Predictions from thought experiments @@ s2-3
+- Redshift $\Delta\nu/\nu=-\Delta\Phi/c^2$ @@ s2-3-1
+- Light bends @@ s2-3-2
+- Full value $4GM/(c^2b)$ needs GR @@ s2-3-2
+- Energy conservation demands redshift @@ s2-3-3
+# Non-Euclidean geometry @@ s2-4
+- Rotating disk: $C/R>2\pi$ for rim rods @@ s2-4
+- Rim clocks run slow, no global synchrony @@ s2-4
+# Building the theory @@ s2-5
+- Equivalence, general covariance, correspondence @@ s2-5-1
+- Law of motion plus field equation @@ s2-5-1
+- 1919 eclipse and acceptance @@ s2-5-2
+- What is curved spacetime? @@ s2-5-3
+# Tools needed next @@ s2-6
+- Manifolds, vectors, tensors @@ s2-6
+- Metric, connection, curvature @@ s2-6
+* Gravity is special among interactions: locally it can be switched off by falling.
+* What survives free fall, the tides, is the real gravitational field: curvature.
+* Principles, more than data, led Einstein to the theory.
+</mindmap>
+<flow title="How the argument runs">
+a: Special relativity: no gravity, inertial frames only
+b: Experiment: all bodies fall alike @@ s2-1
+c*: Equivalence principle: free fall is locally inertial @@ s2-2
+d: Redshift and light bending @@ s2-3
+e: Tides remain over extended regions @@ s2-2-1
+f: Accelerated frames need non-Euclidean geometry @@ s2-4
+g*: Gravity is the curvature of spacetime @@ s2-5
+a > c
+b > c
+c > d
+c > e
+c > f
+d > g
+e > g
+f > g
+</flow>
+
+<h2 id="s2-1">2.1 The universality of free fall (UFF)</h2>
+<h4>Compare with electricity first</h4>
+<p>The Coulomb force between charges is $\vb F_e=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}\hat{\vb r}$, and a particle of charge $q$ and mass $m$ in a field $\vb E$ accelerates as</p>
+$$\vb a=\frac{q}{m}\,\vb E .$$
+<p>Different particles have different <b>charge-to-mass ratios</b> $q/m$, so they accelerate differently in the same field.</p>
+<h4>Two kinds of mass</h4>
+<p>In Newtonian mechanics "mass" plays two logically separate roles.</p>
+<div class="cols"><div class="box tip"><p class="bt">Inertial mass $m_{\rm i}$</p><p>$\vb F=m_{\rm i}\,\vb a$. <mark>It quantifies the resistance of a body to acceleration under an applied force.</mark></p></div>
+<div class="box tip"><p class="bt">(Passive) gravitational mass $m_{\rm g}$</p><p>$\vb F_{\rm g}=-G\dfrac{m_{\rm g}M_{\rm g}}{r^2}\hat{\vb r}=m_{\rm g}\vb g$. <mark>It measures the strength of a body's interaction with the gravitational field</mark>: its "gravitational charge".</p></div></div>
+<details class="deriv" open><summary>Step by step: combine the two laws</summary>
+<p>Set the gravitational force equal to $m_{\rm i}\vb a$:</p>
+$$m_{\rm i}\vb a=-G\frac{m_{\rm g}M_{\rm g}}{r^2}\hat{\vb r}$$
+<p>Divide by $m_{\rm i}$:</p>
+$$@Free fall with two masses@ \vb a=-\frac{GM_{\rm g}}{r^2}\,\frac{m_{\rm g}}{m_{\rm i}}\,\hat{\vb r}=\frac{m_{\rm g}}{m_{\rm i}}\,\vb g$$
+<p>In analogy with $q/m$, the ratio $m_{\rm g}/m_{\rm i}$ could in principle differ from body to body.</p></details>
+<nota>
+$m_{\rm i}$ :: inertial mass :: the $m$ in $F=ma$
+$m_{\rm g}$ :: passive gravitational mass :: how strongly a body is pulled
+$M_{\rm g}$ :: gravitational mass of the source (e.g. Earth) :: generates the field
+$\vb g$ :: gravitational field, force per unit $m_{\rm g}$ :: equals the free-fall acceleration if $m_{\rm g}=m_{\rm i}$
+$G\approx6.674\times10^{-11}\ {\rm m^3kg^{-1}s^{-2}}$ :: Newton's constant :: strength of gravity
+</nota>
+<p><mark>Experiments show that all bodies experience the same acceleration in a given gravitational field, independent of mass or composition.</mark> This is the <b><mark>universality of free fall (UFF)</mark></b>. It means $m_{\rm g}\propto m_{\rm i}$ to extraordinary precision, and we choose units so that the ratio is 1.</p>
+<p>Galileo established UFF empirically and Newton built it in, but regarded $m_{\rm i}=m_{\rm g}$ as a coincidence. Einstein took the coincidence as a deep clue that inertia and gravitation are one thing.</p>
+<fig name="uffbounds">How tightly UFF has been tested over time. Lower is stronger: each point is the upper bound on a fractional difference in acceleration.</fig>
+<div class="box history"><p class="bt">Historical note: experimental evidence for UFF</p><ul class="timeline">
+<li><b>17th century, Newton's pendulums.</b> The period obeys $T\propto\sqrt{m_{\rm i}/m_{\rm g}}$, so different materials would swing differently if the ratio varied. No difference seen.</li>
+<li><b>1909, Eötvös.</b> A torsion balance comparing materials found $\dfrac{|(m_{\rm g}/m_{\rm i})_1-(m_{\rm g}/m_{\rm i})_2|}{(m_{\rm g}/m_{\rm i})_{\rm average}}<10^{-9}$.</li>
+<li><b>1972, Braginsky and Panov.</b> Improved torsion balance: $10^{-12}$.</li>
+<li><b>Lunar laser ranging (Apollo reflectors).</b> Earth and Moon falling toward the Sun: $\Delta a/a<10^{-13}$.</li>
+<li><b>2017–2022, MICROSCOPE satellite.</b> Platinum–rhodium against titanium–aluminium–vanadium: $\Delta a/a<10^{-15}$.</li></ul></div>
+
+<h2 id="s2-2">2.2 The equivalence principle</h2>
+<div class="box margin"><p class="bt">Marking in the notes (p. 15)</p><p>This section title is circled in red with an arrow: the equivalence principle is the hinge of the whole course.</p></div>
+<p>In 1907, while writing a review of SR, Einstein had what he later called "the happiest thought of my life": someone falling freely from a roof experiences, during the fall and in their immediate surroundings, no gravitational field. The <b>falling elevator</b> thought experiment turns this into an operational definition of free fall as local weightlessness.</p>
+<fig name="elevator">Fig. 2.1 of the notes. In the elevator's own (falling) frame, the fictitious force $-m\vb a$ cancels the weight $m\vb g$ when $a=g$. Seen from the ground, cabin and passenger accelerate together, so the floor never pushes on the passenger.</fig>
+
+<h3 id="s2-2-1">2.2.1 The falling elevator</h3>
+<p>Inside a small cabin falling near the Earth, it cannot be determined without looking outside whether the cabin is falling or floating in deep space. In both cases objects are weightless.</p>
+<details class="deriv" open><summary>Step by step: gravity as a non-inertial effect</summary>
+<p>Let $S$ be inertial in empty space and $S'$ accelerate uniformly with $\vb a$ relative to $S$. A test particle at rest (or in uniform motion) in $S$ has, in $S'$,</p>
+$$\ddot{\vb x}'=-\vb a .$$
+<p>Now reinterpret $S'$ as <i>stationary</i> in a uniform gravitational field $\vb g=-\vb a$. The apparent acceleration reproduces gravity exactly, for every body, whatever its mass: precisely UFF. So the "force of gravity" can be read as the consequence of describing physics from an accelerated frame.</p></details>
+<p>A freely falling observer feels no gravity. An observer standing on the Earth is accelerating <i>upward</i> relative to free fall and therefore feels a force. That force is fictitious in the same sense as centrifugal or Coriolis forces.</p>
+<div class="box law"><p class="bt">Redefinition of "inertial"</p><p>The true inertial frames are those in <b>free fall</b>, or any frame in uniform motion relative to them.</p></div>
+<fig name="rockets">Fig. 2.2 of the notes. (a) Rocket accelerating in empty space. (b) Observer standing on Earth: indistinguishable from (a). (c) Rocket in free fall toward Earth: the occupant floats.</fig>
+
+<h4>Is gravity really gone? Tidal forces</h4>
+<p>Take two nearby particles $A$ and $B$, at rest relative to the cabin at $t=0$, separated <b>vertically</b> by $\Delta r_0$ around radius $r_0$.</p>
+<details class="deriv" open><summary>Step by step: vertical stretching</summary>
+<p><b>1. Accelerations</b> (negative = toward Earth's centre), $A$ above and $B$ below:</p>
+$$a_A=-\frac{GM}{(r_0+\frac12\Delta r_0)^2},\qquad a_B=-\frac{GM}{(r_0-\frac12\Delta r_0)^2}$$
+<p><b>2. Expand</b> for $\Delta r_0/r_0\ll1$ using $(1+\epsilon)^{-2}\simeq1-2\epsilon$:</p>
+$$a_A\simeq-\frac{GM}{r_0^2}\left(1-\frac{\Delta r_0}{r_0}\right),\qquad a_B\simeq-\frac{GM}{r_0^2}\left(1+\frac{\Delta r_0}{r_0}\right)$$
+<p><b>3. Subtract:</b> $a_A-a_B\simeq \dfrac{2GM}{r_0^3}\Delta r_0$.</p>
+<p><b>4. Equation for the separation:</b></p>
+$$@Radial tidal stretching@ \frac{\d^2\Delta r}{\d t^2}=\frac{2GM}{r_0^3}\,\Delta r$$
+<p><b>5. Solve at short times</b> with $\Delta r(0)=\Delta r_0$, $\dot{\Delta r}(0)=0$ (hold the right side at its initial value and integrate twice):</p>
+$$\Delta r(t)\simeq\Delta r_0\left(1+\frac12\,\frac{2GM}{r_0^3}t^2\right)$$</details>
+<p>Although both are in free fall, they do not stay at rest relative to each other. This reflects the <mark><i>non-uniformity</i> of the gravitational field</mark>: <mark>the two particles separate, since the lower one accelerates slightly faster toward Earth</mark>. This is <b><mark>tidal stretching</mark></b>.</p>
+<p>Now place them side by side, separated <b>horizontally</b> by $\Delta x_0$ at height $r_0$.</p>
+<details class="deriv" open><summary>Step by step: horizontal squeezing</summary>
+<p>Both feel $a=GM/r_0^2$, but along radial lines that differ by an angle $\Delta\theta\simeq\Delta x_0/r_0$. The horizontal components differ by</p>
+$$\delta a_x\simeq-a\,\frac{\Delta x_0}{r_0}=-\frac{GM}{r_0^3}\Delta x_0$$
+<p>so that</p>
+$$@Transverse tidal compression@ \frac{\d^2\Delta x}{\d t^2}=-\frac{GM}{r_0^3}\Delta x,\qquad \Delta x(t)\simeq\Delta x_0\left(1-\frac12\frac{GM}{r_0^3}t^2\right)$$</details>
+<p><mark>The two particles slowly approach each other, because the field lines converge toward the Earth's centre</mark>: <b><mark>tidal compression</mark></b>.</p>
+<fig name="tides">Fig. 2.3 of the notes with the force directions made explicit: side-by-side particles converge, stacked particles separate.</fig>
+<widget name="tidal">A ring of free particles falling toward a mass. Drag the time slider: the circle becomes an ellipse, stretched radially twice as strongly as it is squeezed sideways.</widget>
+<div class="box key"><p class="bt">Takeaway</p><p>In a small enough region of space <i>and time</i>, free fall is an inertial frame. Over larger separations or longer times, tidal forces show up. Tides are the part of gravity that no change of frame removes. In Chapter 3 they become <b>curvature</b>.</p></div>
+<p>Einstein recognised that $m_{\rm g}=m_{\rm i}$ is no accident. If all bodies fall alike, then in a suitable freely falling frame gravity <i>disappears locally</i> and the laws reduce to those of SR.</p>
+<div class="box law"><p class="bt">Equivalence principle (EP)</p><p><mark>Locally, a gravitational field is indistinguishable from acceleration.</mark></p></div>
+<div class="box margin"><p class="bt">Handwritten note (p. 18)</p><p>"Because inertia isn't distinguishable from gravity."</p></div>
+<p class="small">The EP is often used without being named: treating the Earth–Moon system while ignoring the Sun silently adopts the frame that falls with the Earth in the Sun's field. The dominant solar acceleration is transformed away.</p>
+
+<h3 id="s2-2-2">2.2.2 Modern formulations of the equivalence principle</h3>
+<p>Einstein's 1907–1911 form: <mark>no local experiment can distinguish a uniform gravitational field from a uniformly accelerated frame.</mark> Today three nested versions are distinguished.</p>
+<fig name="epnest">The three equivalence principles are nested: each one includes the previous and adds more.</fig>
+<div class="box law"><p class="bt">Weak equivalence principle (WEP)</p><p><mark>The trajectory of a freely falling test body in a gravitational field is independent of its composition and structure</mark>; it depends only on initial position and velocity. Equivalent to <mark>$m_{\rm i}=m_{\rm g}$</mark>.</p><p class="small">A <i>test body</i> is small enough that tidal forces can be neglected, and has negligible self-gravitational binding energy compared with $mc^2$, so it does not distort the external field.</p></div>
+<div class="box law"><p class="bt">★ Einstein equivalence principle (EEP)</p><ol>
+<li><b>Universality of free fall (WEP).</b></li>
+<li><b>Local Lorentz invariance (LLI):</b> the outcome of any local non-gravitational experiment (electromagnetic, weak, strong) is independent of the velocity and orientation of the freely falling laboratory.</li>
+<li><b>Local position invariance (LPI):</b> the outcome is independent of where and when it is performed.</li></ol></div>
+<p><b>LLI</b> says there is a class of local inertial frames, related by Lorentz transformations (rotations and boosts: the homogeneous Lorentz group), in which non-gravitational laws take the same form. <b>LPI</b> adds spacetime translations: atomic transition frequencies and fundamental constants do not depend on the gravitational potential or on the location in the Universe. Together they give <b>local Poincaré invariance</b>: in any small enough freely falling region, non-gravitational physics is SR.</p>
+<p><b>Tests:</b> no deviation from the EEP has been seen. LLI holds to better than 1 part in $10^{18}$ (no anisotropy in the speed of light), LPI to parts in $10^9$ from atomic clock comparisons; variation of constants with gravitational potential is limited to between $10^{-7}$ and $10^{-9}$.</p>
+<p>If the EEP holds, gravity can be transformed away locally. The EEP is the cornerstone of all <b>metric theories of gravity</b>, in which gravity is the curvature of a spacetime described by a metric $g_{\mu\nu}$. At any point $P$ one can then choose coordinates $x^{\mu'}$ with</p>
+$$@Local inertial coordinates@ g_{\mu'\nu'}(P)=\eta_{\mu'\nu'},\qquad \pd_{\rho'}g_{\mu'\nu'}(P)=0$$
+<p>These are <mark><i>local inertial coordinates</i></mark>: <mark>SR holds there, and gravity shows up only through curvature</mark>, i.e. through the second derivatives $\pd^2g_{\mu\nu}$, which encode tides.</p>
+<div class="box law"><p class="bt">Strong equivalence principle (SEP)</p><p>The outcome of any local experiment, <b>gravitational or not</b>, is independent of (1) the velocity and orientation of the freely falling laboratory, (2) its location and time, and (3) the internal structure or self-gravitational binding energy of the bodies involved.</p></div>
+<p>So LLI and LPI apply to gravity too, and UFF extends to planets and stars, whose own gravitational binding energy is not negligible. SEP also requires Newton's constant $G$ to be the same everywhere and always: gravity acts identically on all mass-energy, including gravitational binding energy. Pulsar timing and lunar laser ranging confirm gravitational LLI and LPI at the $10^{-9}$–$10^{-11}$ level in weak and strong fields.</p>
+<p>SEP holds in GR but fails in many other metric theories (e.g. Brans–Dicke). A violation would make the mass ratio depend on the (negative) self-gravity:</p>
+$$@Nordtvedt effect@ \frac{m_{\rm g}}{m_{\rm i}}=1+\eta\,\frac{U_{\rm self}}{mc^2}$$
+<nota>
+$\eta$ (here) :: Nordtvedt parameter, $\eta=0$ in GR :: measures SEP violation. Not the Minkowski metric $\eta_{\mu\nu}$
+$U_{\rm self}$ :: gravitational self-energy of the body, negative :: large for compact stars
+LLR :: lunar laser ranging :: times laser pulses bounced off mirrors on the Moon
+PSR :: pulsar (here a catalogue prefix) :: a spinning neutron star used as a clock
+</nota>
+<p>Bodies with different $U_{\rm self}$ would then fall differently (the <b>Nordtvedt effect</b>). Earth and Moon have different self-energy fractions; LLR limits the differential acceleration to parts in $10^{13}$, giving $|\eta|<4.4\times10^{-4}$. Pulsar binaries are better still: neutron stars have $|U_{\rm self}|/mc^2\sim0.1$, white dwarfs $\sim10^{-4}$. A violation would pull the two differently in the Galaxy's field, distort the orbit and leave a signature in pulse arrival times. PSR J0337+1715 shows none: $|\Delta a/a|<2\times10^{-6}$, $|\eta|\lesssim10^{-4}$.</p>
+<div class="box history"><p class="bt">The epistemological role of the equivalence principles</p><p>Clifford Will (1993) called the principle the foundation stone of all metric theories. The principles are not theorems derived from deeper laws; they are <b>empirical principles</b> distilled from observation. They have three roles: they summarise observed regularities, they guide theory building, and they define what makes a theory geometric. They are testable hypotheses, confirmed to great precision but open to falsification: "provisional symmetries of nature".</p></div>
+
+
+<flow title="Gravity or acceleration: can an experiment inside the cabin tell?">
+a?: Is the lab small, and the experiment short, compared with how the field varies?
+b: Yes: no local experiment tells them apart
+c: No: tidal effects become measurable
+d*: Locally, free fall is an inertial frame
+e*: Tides reveal real gravity: spacetime curvature
+a > b : yes
+a > c : no
+b > d
+c > e
+</flow>
+
+<h2 id="s2-3">2.3 The EP as a guiding clue</h2>
+<p>Before he had the mathematics, Einstein used thought experiments (<i>Gedankenexperimente</i>) to extract physics from the EP. They predicted light deflection and gravitational redshift years before the 1915 field equations.</p>
+<h3 id="s2-3-1">2.3.1 Light in an accelerated rocket</h3>
+<p>A rocket in deep space accelerates upward at $g$. A pulse leaves the ceiling and is received at the floor, a height $h$ below.</p>
+<fig name="redshift">Light falling from ceiling to floor in an accelerating cabin. By the time it arrives, the floor is moving toward it at $v\simeq gh/c$, so the receiver sees a Doppler blueshift.</fig>
+<details class="deriv" open><summary>Step by step: the frequency shift</summary>
+<p><b>1.</b> Work in the inertial frame momentarily comoving with the rocket at emission. The light travels $h$ in a time $t\simeq h/c$.</p>
+<p><b>2.</b> <i>Assumption check:</i> the floor moves during the flight, shortening it by a relative amount of order $gh/c^2$, about $10^{-15}$ for $h\sim10$ m. Neglect it.</p>
+<p><b>3.</b> When the light arrives, the floor has gained speed $v=gt\simeq gh/c$ toward it.</p>
+<p><b>4.</b> Non-relativistic Doppler effect ($v\ll c$):</p>
+$$\frac{\Delta\nu}{\nu}\approx\frac{v}{c}\approx\frac{gh}{c^2}$$
+<p>In the rocket frame this is a <b>blueshift</b> of light travelling down.</p>
+<p><b>5.</b> <mark>By the EP the same laws hold in a frame accelerating upward at $g$ as in a laboratory at rest in a uniform field $g$ pointing down.</mark> So light sent <i>upward</i> in a gravitational field arrives with a <i>lower</i> frequency: it is <b>redshifted</b>. Writing $\Delta\Phi=gh$:</p>
+$$@Weak-field gravitational redshift@ \frac{\Delta\nu}{\nu}=-\frac{\Delta\Phi}{c^2}$$</details>
+<nota>
+$\nu$ :: frequency of the light :: energy of a photon is $h_{\rm P}\nu$
+$\Delta\nu=\nu_{\rm received}-\nu_{\rm emitted}$ :: frequency shift :: negative means redshift
+$\Phi$ :: Newtonian gravitational potential, $\Phi=-GM/r$ outside a sphere :: $\Delta\Phi>0$ when climbing
+$h$ :: height difference (in this section) :: not Planck's constant
+</nota>
+<p>Einstein outlined this in 1907 and developed it in 1911. The <b>gravitational redshift</b> was confirmed by the Pound–Rebka experiment (1959).</p>
+<widget name="redshiftcalc">How large is the shift? Choose a height. Pound and Rebka used about 22.5 m.</widget>
+
+<h3 id="s2-3-2">2.3.2 Deflection of light in an accelerated frame</h3>
+<p>Now send a beam horizontally from one wall to the other. In the comoving inertial frame it goes straight at $c$. During the crossing the rocket accelerates upward, so the far wall has moved up when the light arrives. An observer inside, regarding the cabin as at rest, sees the ray follow a <b>curved path bending downward</b>.</p>
+<fig name="bending">The same light ray seen from outside (straight line, wall moves) and from inside the accelerating cabin (parabola).</fig>
+<details class="deriv"><summary>The curve, explicitly</summary>
+<p>Light crosses width $L$ in $t=x/c$. The cabin has risen $\frac12gt^2$, so in cabin coordinates $y(x)=-\dfrac{g\,x^2}{2c^2}$. For $L=3$ m and $g=9.8\ {\rm m\,s^{-2}}$ the drop is about $5\times10^{-16}$ m.</p></details>
+<p>By the EP, light moving horizontally in a gravitational field must bend downward, so light passing a massive body is deflected. The EP gives this qualitative result only. The number needs the full theory: for a ray passing a spherical mass $M$ at <b>impact parameter</b> $b$ (closest approach of the undeflected line),</p>
+$$@Light deflection in GR@ \Delta\phi_{\rm GR}=\frac{4GM}{c^2b}$$
+<p>For a ray grazing the Sun this is about $1.75''$ (arcseconds).</p>
+
+<h3 id="s2-3-3">2.3.3 Perpetual motion and gravitational redshift</h3>
+<p>In 1911 Einstein showed that gravity <i>must</i> affect light, or one could build a perpetual motion machine.</p>
+<p><b>Setup.</b> Platforms $A$ (upper) and $B$ (lower), height difference $h$, uniform field $g$.</p>
+<ol><li>A particle of mass $m$ at rest on $A$ is lowered slowly to $B$, releasing energy $mgh$ that can be extracted as work.</li>
+<li>At $B$ it is annihilated into a photon of energy $E=mc^2$, which is sent upward.</li>
+<li>At $A$ the photon is turned back into a particle of mass $m'$, with $E'=m'c^2$.</li></ol>
+<fig name="perpetual">The cycle: lower a mass, convert it to light, send the light up, convert it back.</fig>
+<p><b>The paradox.</b> If gravity did not act on light, then $E'=E$ and $m'=m$. The system would be back where it started, but $mgh$ of work would have been gained: a perpetual motion machine, violating energy conservation.</p>
+<p><b>Resolution.</b> The notes leave this as homework, so try it before opening the hint.</p>
+<details class="hint"><summary>Hint (no spoiler)</summary><p>Which of the three steps made an assumption about energy that has not been justified? Demand that the cycle yield zero net work and solve for $E'$.</p></details>
+<details class="hint"><summary>Worked solution (open after trying)</summary>
+<p>Energy conservation requires the extra work $mgh$ to be paid for somewhere, so the photon must lose energy on the way up: $m'c^2+mgh=mc^2$ to first order (the mass raised back at $A$ must be smaller by the work extracted).</p>
+$$E'=E\left(1-\frac{gh}{c^2}\right)$$
+<p>Since $E=h_{\rm P}\nu$, this is $\Delta\nu/\nu=-gh/c^2$: exactly the redshift of §2.3.1, now obtained from energy conservation alone.</p></details>
+
+<h2 id="s2-4">2.4 The relativistic merry-go-round</h2>
+<p>A rigid disk of radius $R$ spins with constant angular velocity $\omega$. An observer at the centre is momentarily at rest in an inertial frame; a point on the rim moves tangentially at $v=\omega R$.</p>
+<fig name="disk">Tangential rods on the rim are Lorentz-contracted, radial rods are not, so more rods fit around the edge.</fig>
+<details class="deriv" open><summary>Step by step: counting rods</summary>
+<p><b>1.</b> For the inertial observer, space is Euclidean and at fixed $t$ the circumference is $C=2\pi R$ (as measured with rods lying outside the disk).</p>
+<p><b>2.</b> A rod of proper length $L_0$ riding tangentially on the rim is contracted to $L_0\sqrt{1-\omega^2R^2/c^2}$. Radial rods move perpendicular to their length and are unaffected.</p>
+<p><b>3.</b> The number of rods needed to go round is</p>
+$$N=\frac{C}{L_0\sqrt{1-\omega^2R^2/c^2}}>\frac{2\pi R}{L_0}$$</details>
+<p>There is no contradiction (this line of reasoning is called the <b>Ehrenfest paradox</b>): $C$ is a length measured simultaneously in the inertial frame, while $N L_0$ combines measurements made in many comoving frames, one at each rim point, each with its own simultaneity.</p>
+<p><b>Clocks</b> on the rim move at $v$ and <mark class="no">tick more slowly</mark> than the central clock by $\gamma$. They cannot be globally synchronised: Einstein's light-signal procedure leaves a jump after a full circuit. So simultaneity and distance cannot be defined globally in the rotating frame, only locally.</p>
+<p>A rider on the disk regards their own rods as uncontracted. Projecting the spacetime metric onto their local rest space gives the spatial line element</p>
+$$@Spatial metric on a rotating disk@ \d\ell^2=\d r^2+\frac{r^2\,\d\phi'^2}{1-\omega^2r^2/c^2}$$
+<details class="deriv"><summary>Step by step: how this line element is obtained (technique used later in the course)</summary>
+<p><b>1.</b> Start from Minkowski space in cylindrical coordinates and rotate: $\phi=\phi'+\omega t$.</p>
+$$\d s^2=-(c^2-\omega^2r^2)\d t^2+2\omega r^2\,\d t\,\d\phi'+\d r^2+r^2\d\phi'^2+\d z^2$$
+<p><b>2.</b> The spatial metric orthogonal to the observer's worldline is $\gamma_{ij}=g_{ij}-g_{0i}g_{0j}/g_{00}$.</p>
+<p><b>3.</b> For the angular part: $r^2+\dfrac{\omega^2r^4}{c^2-\omega^2r^2}=\dfrac{r^2}{1-\omega^2r^2/c^2}$.</p></details>
+<p>This is not Euclidean: it describes a surface of <b>negative curvature</b>, with measured circumference over radius $C'/R>2\pi$.</p>
+<widget name="disk">Spin the disk faster and compare the rider's measured circumference with $2\pi R$.</widget>
+<div class="box key"><p class="bt">Why this mattered</p><p>Acceleration alone changes the metric relations of space and time. By the EP a real gravitational field has the same status. So the geometry of space and time cannot be fixed in advance: it depends on the distribution of mass and energy. This insight (May 1912; Stachel 1989) was a decisive step to a geometric theory of gravity.</p></div>
+
+<h2 id="s2-5">2.5 Towards the final theory</h2>
+<ul class="timeline">
+<li><b>February 1912.</b> Einstein encodes the Newtonian potential in a position-dependent speed of light $c(\vb x)$. This scalar theory reproduces the redshift but cannot ensure energy–momentum conservation or <b>gravitational self-interaction</b> (the gravitational field carries energy, so it is itself a source of gravity).</li>
+<li><b>August 1912.</b> He returns to the Zurich Polytechnic as professor and starts to reformulate gravity with Riemannian geometry, making peace with Minkowski's geometric viewpoint, which he had dismissed as overly mathematical. (Minkowski had died in 1909, aged 44.)</li>
+<li><b>October 1912.</b> With his friend, the mathematician <b>Marcel Grossmann</b> (whose help he is said to have begged for, fearing that he would otherwise go crazy), he writes the <i>Entwurf</i> ("outline") paper: the scalar potential is replaced by the <b>metric tensor</b> $g_{\mu\nu}$.</li>
+<li><b>1913.</b> The <i>Entwurf</i> field equations predict only about $18''$ per century of Mercury's perihelion advance, against an observed residual of $43''$.</li>
+<li><b>Late 1915.</b> Returning to the tensor calculus of Ricci and Levi-Civita, Einstein reaches the generally covariant equations.</li></ul>
+<p>The <i>Entwurf</i> equations were also not generally covariant: Einstein restricted them to "adapted" coordinates, believing full covariance would clash with energy–momentum conservation and leave the field undetermined (the <b>hole argument</b>). As a result they did not even give the correct Newtonian limit. The fix came with</p>
+$$@Einstein field equations@ R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\frac{8\pi G}{c^4}\,T_{\mu\nu}$$
+<nota>
+$g_{\mu\nu}$ :: metric tensor of curved spacetime :: the gravitational field itself
+$R_{\mu\nu}$ :: Ricci curvature tensor :: built from first and second derivatives of $g$ (Ch. 3)
+$R=g^{\mu\nu}R_{\mu\nu}$ :: Ricci scalar :: average curvature at a point
+$T_{\mu\nu}$ :: energy–momentum (stress–energy) tensor :: the source: density, flux and stress of matter (Ch. 4)
+$8\pi G/c^4\approx2.1\times10^{-43}\ {\rm N^{-1}}$ :: coupling constant :: tiny: spacetime is very stiff
+</nota>
+<div class="box history"><p class="bt">Historical note: attempts at a relativistic theory of gravitation</p><ul>
+<li><b>Max Abraham (1907–1912):</b> scalar potential in flat spacetime, with variable clock rates and ruler lengths. Violated energy–momentum conservation and the EP.</li>
+<li><b>Max Planck (1907–1908):</b> among the first to see that <i>all forms of energy</i> must gravitate.</li>
+<li><b>Gustav Mie (1912–1913):</b> nonlinear electromagnetic theory of matter with a variational formalism that influenced Einstein, but still in flat spacetime.</li>
+<li><b>Max von Laue (1911):</b> introduced the energy–momentum tensor ("world tensor") and its conservation laws for continuous systems.</li>
+<li><b>Arnold Sommerfeld:</b> proposed no gravity theory but spread Minkowski's formalism and tensor methods through his teaching and students (Laue, Debye), so that the community was ready to think tensorially.</li></ul></div>
+<div class="box history"><p class="bt">The anomalous advance of Mercury's perihelion</p>
+<p>The perihelion (closest point to the Sun) of Mercury's ellipse slowly rotates. The observed total is about $5600''$ per century; about $5557''$ is accounted for by known effects, leaving $43''$ unexplained.</p>
+<p>Le Verrier, famous for predicting Neptune in 1846 from anomalies in Uranus's orbit, was asked by François Arago, director of the Paris Observatory, to reanalyse Mercury. In 1859 (by then director himself) he reported a residual of $38''$, later corrected to $43''$ by Simon Newcomb. He proposed an unseen inner planet, "Vulcan", or a ring of small bodies; searches, especially during eclipses, found nothing. A flattened Sun was considered, but its measured quadrupole contributes only about $0.03''$ per century. GR predicts exactly the missing $43''$.</p></div>
+<div class="box check"><p class="bt">Check this in the notes</p><p>Page 27 says the $5557''$ comes from planetary perturbations. In the standard accounting most of it (about $5025''$) is the precession of the Earth's equinoxes, which shifts our reference direction, and only about $532''$ is due to the other planets. The residual of $43''$ is unchanged.</p></div>
+<fig name="tangent">Fig. 2.4 of the notes. Left: curved spacetime with a flat tangent space at an event, where SR holds locally. Right: like flat maps of a curved Earth, each local frame is accurate only nearby.</fig>
+
+<h3 id="s2-5-1">2.5.1 Guiding principles in the development of GR</h3>
+<p>Einstein was guided mainly by principles rather than data.</p>
+<div class="cards3">
+<div class="box law"><p class="bt">Equivalence</p><p><mark>Locally, a freely falling frame is indistinguishable from an inertial frame of SR.</mark> Gravity is not a force but a property of spacetime geometry.</p></div>
+<div class="box law"><p class="bt">General covariance</p><p><mark>The laws of physics must retain their form in all coordinate systems.</mark> So they must be written with tensors, geometric objects independent of coordinates.</p></div>
+<div class="box law"><p class="bt">Correspondence</p><p><mark>The new theory must reproduce Newtonian gravity for weak, static fields and low velocities.</mark></p></div></div>
+<h4>The field-theory template</h4>
+<p>Maxwell, Hertz and Lorentz had unified electricity and magnetism in one covariant field theory. (Einstein kept a portrait of Faraday, who introduced the field concept, beside those of Newton and Maxwell.) As electromagnetism uses the antisymmetric $F_{\mu\nu}$, Einstein sought a <b>symmetric</b> tensor field $g_{\mu\nu}$ for gravity. Any field theory needs two laws:</p>
+<table class="plain"><thead><tr><th></th><th>Equation of motion<br><span class="small">how matter moves in a given field</span></th><th>Field equation<br><span class="small">how sources create the field</span></th></tr></thead><tbody>
+<tr><td>Newtonian gravity</td><td>$\dfrac{\d\vb p}{\d t}=-\nabla\Phi$ (2.1)</td><td>$\nabla^2\Phi=4\pi G\rho$ (2.3)</td></tr>
+<tr><td>Electromagnetism</td><td>$\dfrac{\d p^\mu}{\d\tau}=q\,F^{\mu\nu}u_\nu$ (2.2)</td><td>Maxwell, (1.24)–(1.25)</td></tr>
+<tr><td>General relativity</td><td><mark>geodesic equation</mark> (Ch. 3–4)</td><td><mark>Einstein field equations: $g_{\mu\nu}$ sourced by $T_{\mu\nu}$</mark> (Ch. 4)</td></tr></tbody></table>
+<div class="box check"><p class="bt">Small point on units</p><p>Equation (2.1) as printed, $\d\vb p/\d t=-\nabla\Phi$, is per unit mass; with momentum $\vb p=m\vb v$ it reads $\d\vb p/\d t=-m\nabla\Phi$.</p></div>
+<p>$\rho$ is the mass density, $q$ the charge, $u_\nu$ the four-velocity and $\Phi$ the gravitational potential.</p>
+<h4>Mach's principle</h4>
+<p>Ernst Mach held that inertia should not be defined relative to absolute space but determined by all the mass and energy in the Universe: no inertia of matter against space, only against other matter. GR does not implement this strictly or quantitatively, but its field equations capture part of the spirit by tying curvature to the matter distribution.</p>
+<h4>The mathematics and the people</h4>
+<ul class="timeline">
+<li><b>19th century:</b> Gauss and Riemann show space need not be flat; a metric tensor fixes distances and angles locally.</li>
+<li><b>1869:</b> Christoffel works out the transformation of quadratic differential forms and a derivative compatible with the metric.</li>
+<li><b>1880s–1901:</b> Ricci-Curbastro and his student Levi-Civita build the "absolute differential calculus" (tensor calculus), summarised in 1901.</li>
+<li><b>1912 on:</b> Grossmann teaches it to Einstein.</li></ul>
+<p>Michele Besso, an engineer and long-time friend, was Einstein's "sounding board" for the meaning of the EP and the behaviour of clocks and rods in gravity.</p>
+<p><b>November 1915.</b> Einstein (Berlin) and David Hilbert (Göttingen) reached the field equations almost simultaneously, corresponding often that autumn. Einstein gave four communications to the Prussian Academy, ending on 25 November with the covariant equations. Hilbert had submitted on 20 November a derivation from a least-action principle with the Ricci scalar and a matter Lagrangian. Archival evidence indicates that his original submission did not yet contain the final equations, so Einstein published them first and Hilbert obtained them independently within a more general Lagrangian framework.</p>
+<p>With the final equations Einstein recomputed Mercury's perihelion and got the observed value. The same problem had exposed the <i>Entwurf</i> theory and then confirmed GR.</p>
+<div class="box history"><p class="bt">The 1919 Eddington–Dyson eclipse expedition</p><p>During the total eclipse of 29 May 1919, two British expeditions, organised by Astronomer Royal Frank Dyson and led by Arthur Eddington, photographed stars near the eclipsed Sun from Sobral (northern Brazil) and Príncipe (off West Africa). GR predicts $1.75''$, <b>twice</b> the value from treating light as fast Newtonian particles with $v\to c$ (in strict Newtonian mechanics massless light is not deflected at all). The plates agreed with GR within errors. Announced in London in November 1919, this was the first confirmation of a new GR prediction and made Einstein world famous.</p></div>
+<fig name="eclipse">Light from a star bends as it passes the Sun, so the star appears displaced outward from the Sun's centre. The angle is exaggerated enormously.</fig>
+
+<h3 id="s2-5-2">2.5.2 From scepticism to triumph</h3>
+<p>Asked whether only three people understood GR, Eddington is said to have replied that he was trying to think who the third was. After 1915 the mathematics and lack of direct tests confined GR to a small circle. The 1919 eclipse changed that, and by the early 1920s it was broadly accepted. After relative neglect from the 1930s to the 1950s, GR revived with quasars, pulsars, the cosmic microwave background and numerical and relativistic astrophysics, and became the foundation of modern cosmology.</p>
+
+<h3 id="s2-5-3">2.5.3 On the ontology of curved spacetime</h3>
+<p>Is curvature a real physical property of the Universe, or a human construction for describing gravity?</p>
+<div class="cols"><div class="box tip"><p class="bt">Einstein's view: relational</p><p>His aim was to <b>unify gravitation and inertia</b>, not to "geometrise" physics. The field is a physical entity; spacetime, he wrote late in life, has no existence on its own, only as "a structural quality of the field". Some summarise it as: geometry is about what bodies do.</p></div>
+<div class="box tip"><p class="bt">Geometric realism (substantivalism)</p><p>Eddington, Weyl, and later Synge and Wheeler stressed that gravity <i>is</i> geometry. Synge: the field is the curvature of spacetime itself. Wheeler: "Matter tells spacetime how to curve; spacetime tells matter how to move." Saying a mass "warps the fabric of spacetime" adopts this view.</p></div></div>
+<p>The difference is philosophical and changes no prediction. Steven Weinberg argued (calling his own view heterodox) that what matters is predicting images, spectral lines and so on, whether one speaks of fields or of curvature.</p>
+
+<h2 id="s2-6">2.6 What comes next</h2>
+<p>To make these ideas quantitative we need <b>differential geometry</b>: manifolds and charts, tangent spaces, vectors and covectors, tensors, the metric, the connection (parallel transport) and curvature. It is the technical part of the journey, and it also opens the door to cosmology and field theory.</p>
+
+<h2 id="s2-sum">Chapter 2 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>UFF: $m_{\rm i}=m_{\rm g}$, tested to $10^{-15}$.</li>
+<li>EP: gravity can be removed locally by free fall; what remains (tides) is curvature.</li>
+<li>WEP ⊂ EEP (adds LLI, LPI) ⊂ SEP (adds gravitational experiments and self-gravitating bodies).</li>
+<li>Predictions from the EP: redshift $\Delta\nu/\nu=-\Delta\Phi/c^2$ and light bending (the full value $4GM/c^2b$ needs GR).</li>
+<li>Rotating frames show non-Euclidean spatial geometry.</li>
+<li>Principles: equivalence, general covariance, correspondence.</li></ul></div>
+<quiz>
+? Two particles side by side fall freely toward the Earth. Their separation
++ slowly decreases
+- slowly increases
+- stays exactly constant
+- oscillates
+> Their accelerations point to the Earth's centre along converging lines: tidal compression.
+? Which principle extends the universality of free fall to bodies with significant gravitational binding energy?
++ Strong equivalence principle
+- Weak equivalence principle
+- Einstein equivalence principle
+- Principle of correspondence
+> Only SEP covers self-gravitating bodies and gravitational experiments.
+? Light climbing out of a gravitational potential well is
++ redshifted
+- blueshifted
+- unaffected
+- sped up
+> $\Delta\Phi>0$ gives $\Delta\nu<0$.
+? On a rotating disk, the rider finds circumference divided by radius to be
++ greater than $2\pi$
+- equal to $2\pi$
+- less than $2\pi$
+- zero
+> Tangential rods contract while radial rods do not.
+? The condition $\pd_\rho g_{\mu\nu}(P)=0$ in suitable coordinates means
++ there is no gravitational "force" at $P$ in that frame
+- spacetime is flat everywhere
+- the curvature at $P$ vanishes
+- $g_{\mu\nu}$ is constant
+> Second derivatives, which carry curvature, generally survive.
+</quiz>
+<cards>
+Universality of free fall || All bodies fall with the same acceleration in a given field, whatever their mass or composition.
+Equivalence principle || Locally, gravity is indistinguishable from acceleration.
+LLI || Local Lorentz invariance: results do not depend on the free-fall lab's velocity or orientation.
+LPI || Local position invariance: results do not depend on where or when.
+Tidal forces || Relative accelerations of nearby free particles; radial stretch $2GM/r^3$, transverse squeeze $GM/r^3$.
+General covariance || Laws keep their form in all coordinate systems.
+Correspondence principle || GR must reduce to Newton for weak static fields and slow motion.
+Light deflection || $4GM/(c^2b)$, $1.75''$ at the solar limb.
+Nordtvedt effect || SEP violation: $m_{\rm g}/m_{\rm i}=1+\eta U_{\rm self}/mc^2$.
+</cards>

@@ -1,0 +1,403 @@
+<h2 id="s3-9">3.9 Affine connection and covariant derivative</h2>
+<p>In Euclidean space, differentiating a vector field is easy because all tangent spaces are the same space ($T_p\mathbb R^n\simeq\mathbb R^n$), so vectors at different points can simply be subtracted:</p>
+$$(\vb u\cdot\nabla)\vb v(\vb x)=\lim_{\epsilon\to0}\frac{\vb v(\vb x+\epsilon\vb u)-\vb v(\vb x)}{\epsilon}$$
+<p>On a general manifold, tangent spaces at different points are <b>different vector spaces</b> with no canonical way to compare them. We must first choose a rule that "connects" neighbouring tangent spaces.</p>
+<fig name="tangentspaces">Fig. 3.6 of the notes. On the plane all tangent spaces are the same $\mathbb R^2$. On the sphere the planes at $P$ and $Q$ are distinct, so subtracting their vectors is meaningless without extra structure.</fig>
+<p>An <mark><b>affine connection</b></mark> is that rule. <mark>It prescribes how tangent vectors at different points are related and thereby defines the covariant derivative of tensor fields.</mark> The covariant derivative generalises the ordinary derivative so that the result is again a tensor.</p>
+<p><b>Name and history.</b> Levi-Civita introduced parallel transport on curved spaces in 1917. In the 1920s Élie Cartan reformulated it without coordinates and coined <i>connexion affine</i>: it generalises translation in an affine space, comparing vectors at different points without reference to lengths or angles. <mark>"Affine" reflects that a connection preserves the affine structure of tangent spaces</mark>; it needs no metric.</p>
+<h4>Scalars</h4>
+<p><mark>The covariant derivative of a function $f$ at $p$ along $\vb v$ is the scalar</mark></p>
+$$@Covariant derivative of a scalar@ \nabla_{\vb v}f:=\vb v(f)=v^i\frac{\pd(f\circ\varphi^{-1})}{\pd x^i}\tag{3.79}$$
+<p>This needs only the smooth structure. For vectors and tensors we need the connection.</p>
+<h4>Vector fields</h4>
+<p>$\nabla_{\vb v}\vb Y$ is a tangent vector measuring how $\vb Y$ changes in direction $\vb v$. It must be linear in $\vb v$ and in $\vb Y$ and obey $\nabla_{\vb v}(f\vb Y)=f(p)\nabla_{\vb v}\vb Y+(\vb vf)\,\vb Y(p)$.</p>
+<div class="box def"><p class="bt">Definition (axiomatic): affine connection</p>
+$$\nabla:\mathfrak X(M)\times\mathfrak X(M)\to\mathfrak X(M),\qquad(\vb X,\vb Y)\mapsto\nabla_{\vb X}\vb Y\tag{3.80}$$
+<ol><li>$\nabla_{f\vb X+g\vb Y}\vb Z=f\nabla_{\vb X}\vb Z+g\nabla_{\vb Y}\vb Z$ ($C^\infty$-linear in the first slot);</li>
+<li>$\nabla_{\vb X}(\vb Y+\vb Z)=\nabla_{\vb X}\vb Y+\nabla_{\vb X}\vb Z$ ($\mathbb R$-linear in the second);</li>
+<li>$\nabla_{\vb X}(f\vb Y)=f\nabla_{\vb X}\vb Y+(\vb Xf)\vb Y$ (Leibniz).</li></ol></div>
+<p>At a point, $\nabla_{\vb X}\vb Y$ depends on $\vb X$ only through $\vb X(p)$. The operator is characterised by its properties, not by an explicit construction.</p>
+<h4>Connection coefficients</h4>
+<p>In a chart with $\vb e_i=\pd_i$:</p>
+$$@Connection coefficients@ \nabla_{\vb e_j}\vb e_i=\Gamma^k{}_{ij}\,\vb e_k\tag{3.81}$$
+<p>A connection on a $D$-manifold is fixed locally by $D^3$ smooth functions $\Gamma^k{}_{ij}$, and any choice of functions defines a local connection. On overlaps they transform by a rule that keeps $\nabla$ globally consistent. <b>$\Gamma$ is not a tensor</b>, despite its index notation.</p>
+<details class="deriv" open><summary>Step by step: components of $\nabla_{\vb v}\vb u$</summary>
+<p>Write $\vb v=v^j\vb e_j$, $\vb u=u^i\vb e_i$. Use axiom 1, then axiom 3, then (3.81):</p>
+$$\nabla_{\vb v}\vb u=v^j\nabla_{\vb e_j}(u^i\vb e_i)=v^j\big(\pd_ju^i\,\vb e_i+u^i\nabla_{\vb e_j}\vb e_i\big)$$
+<p>Rename the dummy index $i\to k$ in the first term:</p>
+$$@Covariant derivative of a vector@ \nabla_{\vb v}\vb u=v^j\big(\pd_ju^k+\Gamma^k{}_{ij}u^i\big)\vb e_k\tag{3.82}$$</details>
+<p>The first term is the change of the <i>components</i>; the second is the change of the <i>basis vectors</i>. The second vanishes in Cartesian coordinates on Euclidean space, where the basis is constant.</p>
+<p><b>Comma and semicolon notation:</b> $u^k{}_{,j}:=\pd_ju^k$ (3.83), $u^k{}_{;j}:=u^k{}_{,j}+\Gamma^k{}_{ij}u^i$ (3.84), so $\nabla_{\vb v}\vb u=v^j u^k{}_{;j}\vb e_k$ (3.85).</p>
+<p><b>Covariant derivatives do not commute:</b> in general $\nabla_i\nabla_j\vb v\neq\nabla_j\nabla_i\vb v$ (3.86). This is the signature of curvature (§3.10).</p>
+<h4>One-forms and general tensors</h4>
+<details class="deriv" open><summary>Step by step: derivative of a one-form</summary>
+<p>Require the product rule with contraction: $\nabla_{\vb v}(\tilde\sigma(\vb u))=(\nabla_{\vb v}\tilde\sigma)(\vb u)+\tilde\sigma(\nabla_{\vb v}\vb u)$ (3.87). Hence define $(\nabla_{\vb v}\tilde\sigma)(\vb u):=\nabla_{\vb v}(\tilde\sigma(\vb u))-\tilde\sigma(\nabla_{\vb v}\vb u)$ (3.88). In components:</p>
+$$(\nabla_{\vb v}\tilde\sigma)_ju^j=v^k\pd_k(\sigma_ju^j)-\sigma_\ell v^m(\pd_mu^\ell+\Gamma^\ell{}_{km}u^k)=v^ku^j(\pd_k\sigma_j-\Gamma^\ell{}_{jk}\sigma_\ell)\tag{3.89}$$
+<p>The terms with derivatives of $u$ cancel. So</p>
+$$@Covariant derivative of a covector@ \sigma_{j;k}:=\sigma_{j,k}-\Gamma^\ell{}_{jk}\sigma_\ell\tag{3.90}$$
+<p>and $(\nabla_{\vb v}\tilde\sigma)(\vb u)=v^ku^j\sigma_{j;k}$ (3.91).</p></details>
+<p>Requiring linearity, compatibility with contraction and the Leibniz rule $\nabla_{\vb X}(\vb T\otimes\vb S)=(\nabla_{\vb X}\vb T)\otimes\vb S+\vb T\otimes(\nabla_{\vb X}\vb S)$ (3.92) fixes $\nabla$ on all tensors. For type $(r,s)$:</p>
+$$T^{i_1\ldots i_r}{}_{j_1\ldots j_s;k}=T^{i_1\ldots i_r}{}_{j_1\ldots j_s,k}+\sum_{p=1}^r\Gamma^{i_p}{}_{km}T^{i_1\ldots m\ldots i_r}{}_{j_1\ldots j_s}-\sum_{q=1}^s\Gamma^m{}_{kj_q}T^{i_1\ldots i_r}{}_{j_1\ldots m\ldots j_s}\tag{3.93}$$
+<div class="box key"><p class="bt">Rule to memorise</p><p>One $+\Gamma$ term for every upper index, one $-\Gamma$ term for every lower index.</p></div>
+<table class="plain"><thead><tr><th>Object</th><th>Covariant derivative</th></tr></thead><tbody>
+<tr><td>Scalar (3.94)</td><td>$\phi_{;i}=\phi_{,i}=\pd_i\phi$</td></tr>
+<tr><td>Vector (3.95)</td><td>$v^i{}_{;j}=v^i{}_{,j}+\Gamma^i{}_{kj}v^k$</td></tr>
+<tr><td>One-form (3.96)</td><td>$\sigma_{i;j}=\sigma_{i,j}-\Gamma^k{}_{ij}\sigma_k$</td></tr>
+<tr><td>(2,0) (3.97)</td><td>$T^{ij}{}_{;k}=T^{ij}{}_{,k}+\Gamma^i{}_{\ell k}T^{\ell j}+\Gamma^j{}_{\ell k}T^{i\ell}$</td></tr>
+<tr><td>(1,1) (3.98)</td><td>$T^i{}_{j;k}=T^i{}_{j,k}+\Gamma^i{}_{\ell k}T^\ell{}_j-\Gamma^\ell{}_{jk}T^i{}_\ell$</td></tr>
+<tr><td>(0,2) (3.99)</td><td>$T_{ij;k}=T_{ij,k}-\Gamma^\ell{}_{ik}T_{\ell j}-\Gamma^\ell{}_{jk}T_{i\ell}$</td></tr></tbody></table>
+
+<h3 id="s3-9-1">3.9.1 ★ Parallel transport</h3>
+<p>In an affine space a vector can be translated from $P$ to $Q=P+\vec d$ unchanged. In Cartesian coordinates that means keeping its components constant. On a general manifold the connection supplies the rule: <b>parallel transport</b> (Levi-Civita 1917; independently Schouten 1918). The goal is to <mark>transport a vector along a curve so that it remains "unchanged" according to the connection. A field $\vb V$ is <i>parallel along</i> $\gamma$ if its covariant derivative along $\gamma$ vanishes:</mark></p>
+$$\nabla_{\dot\gamma}\vb V=0\tag{3.100}$$
+<p>Along a curve $x^\mu(\lambda)$ with tangent $\vb v=\dot\gamma$ define the <b>covariant derivative along the path</b></p>
+$$\frac{D}{\d\lambda}\equiv\frac{\nabla}{\d\lambda}=\dot x^\mu\nabla_\mu=\frac{\d x^\mu}{\d\lambda}\nabla_\mu\tag{3.101}$$
+<p>The curve is fixed; the unknown is a field $\vb A(\lambda)\in T_{\gamma(\lambda)}M$ with $\vb A(0)=\vb u$ and $D\vb A/\d\lambda=0$ (3.102).</p>
+<details class="deriv" open><summary>Step by step: the coordinate equation</summary>
+$$\frac{D\vb A}{\d\lambda}=\dot x^\mu A^k{}_{;\mu}\vb e_k=\frac{\d x^\mu}{\d\lambda}\left(\frac{\pd A^k}{\pd x^\mu}+\Gamma^k{}_{\rho\mu}A^\rho\right)\vb e_k=0\tag{3.103}$$
+<p>The chain rule turns $\dot x^\mu\pd_\mu A^k$ into $\d A^k/\d\lambda$:</p>
+$$@Parallel transport equation@ \frac{\d A^k}{\d\lambda}+\Gamma^k{}_{\rho\mu}A^\rho\frac{\d x^\mu}{\d\lambda}=0\tag{3.104}$$</details>
+<div class="box margin"><p class="bt">Handwritten note (p. 74)</p><p>$\dfrac{\d V^\mu}{\d\lambda}+\Gamma^\mu{}_{\alpha\beta}V^\alpha\dfrac{\d x^\beta}{\d\lambda}=0$, with $x^\mu(\lambda)$ the local coordinates of the curve. The equation (3.104) carries three red stars: learn it.</p></div>
+<p>This is a <mark>first-order linear ODE for the components $A^k(\lambda)$ along the fixed curve</mark>, so there is a unique solution for each initial vector: parallel transport is deterministic and is a linear isomorphism between the tangent spaces at any two points of the curve. If all $\Gamma$ vanish (Cartesian coordinates in flat space), $A^k={\rm const}$. For a small step:</p>
+$$A^\mu(\lambda_0+\Delta\lambda)=A^\mu(\lambda_0)-\left(\Gamma^\mu{}_{\gamma\nu}A^\gamma\frac{\d x^\nu}{\d\lambda}\right)_{\lambda_0}\Delta\lambda+\mathcal O(\Delta\lambda^2)\tag{3.105}$$
+<widget name="transport">Parallel transport on a sphere around a circle of latitude. After one full lap the arrow has turned by an angle equal to the enclosed area divided by $a^2$. Only the equator (a geodesic enclosing a hemisphere) returns it unchanged modulo $2\pi$.</widget>
+
+<h3 id="s3-9-2">3.9.2 Affine geodesics</h3>
+<p>What is a "straight line" on a curved space? <b>★ Affine geodesics</b> (autoparallels) are curves whose tangent vector is parallel transported along the curve itself:</p>
+$$\nabla_{\dot\gamma}\dot\gamma=0\tag{3.106}$$
+<p>"Affine" for two reasons: only the connection is needed, not a metric; and the natural parameter is an <b>affine parameter</b>, preserved under $\lambda\mapsto a\lambda+b$. Unlike parallel transport, here the curve itself is unknown. Put $A^\mu=\dot x^\mu$ into (3.104):</p>
+$$@Geodesic equation@ \frac{\d^2x^k}{\d\lambda^2}+\Gamma^k{}_{\rho\mu}\frac{\d x^\rho}{\d\lambda}\frac{\d x^\mu}{\d\lambda}=0\tag{3.107}$$
+<p><mark>A geodesic is a curve whose tangent vector is parallel transported along itself</mark>: it keeps its direction as constant as the connection allows.</p>
+<ul><li>It is a system of $n$ second-order non-linear ODEs. A starting point and initial tangent give a unique local solution.</li>
+<li>It resembles Newton's second law with $\Gamma$ as a "force", but this is only formal: $\Gamma$ encodes how the basis and affine structure behave.</li>
+<li><mark>If all $\Gamma$ vanish, as in Cartesian coordinates on flat space, it reduces to $\d^2x^k/\d\lambda^2=0$</mark>: straight lines traversed at constant "velocity". $\lambda$ need not be physical time.</li>
+<li>A non-linear change of parameter adds a term proportional to the tangent. Affine parameters are those for which (3.106) holds in its simplest form.</li></ul>
+<div class="box margin"><p class="bt">Handwritten note (p. 75)</p><p>$\d^2x^k/\d\lambda^2=0\ \to$ <b>straight line</b>.</p></div>
+
+<h3 id="s3-9-3">3.9.3 The Levi-Civita connection</h3>
+<p>Before singling out one connection we need tools for moving objects between manifolds.</p>
+<h4>Pushforward</h4>
+<p>For smooth $\Psi:M\to N$, the <b>pushforward</b> (differential, tangent map) $\Psi_{*p}:T_pM\to T_{\Psi(p)}N$ is defined with any curve having $\gamma(0)=p$, $\dot\gamma(0)=\vb v$:</p>
+$$[\Psi_{*p}\vb v](f):=\frac{\d}{\d\lambda}(f\circ\Psi\circ\gamma)(\lambda)\Big|_0\tag{3.108}$$
+<p>With coordinates $x^\nu$ on $M$, $y^\mu=(\rho\circ\Psi\circ\varphi^{-1})^\mu(x)$ on $N$:</p>
+$$@Pushforward@ \Psi_{*p}\left(\frac{\pd}{\pd x^\nu}\right)=\frac{\pd y^\mu}{\pd x^\nu}\frac{\pd}{\pd y^\mu},\qquad\Psi_{*p}\vb v=v^\nu\frac{\pd y^\mu}{\pd x^\nu}\frac{\pd}{\pd y^\mu}\tag{3.109–3.110}$$
+<p>It is the Jacobian: the best linear approximation to $\Psi$ near $p$, generalising the total derivative.</p>
+<h4>Pullback</h4>
+<p>The dual map $\Psi^*_p:T^*_{\Psi(p)}N\to T^*_pM$ is</p>
+$$@Pullback@ [\Psi^*_p\tilde\omega](\vb v):=\tilde\omega(\Psi_{*p}\vb v)\tag{3.111}$$
+<p>that is, $T_pM\xrightarrow{\Psi_{*p}}T_{\Psi(p)}N\xrightarrow{\tilde\omega}\mathbb R$. For $\tilde\omega=\omega_\mu dy^\mu$, evaluating on $\pd/\pd x^\nu$ gives $\omega_\mu\,\pd y^\mu/\pd x^\nu$ (3.112), so</p>
+$$\Psi^*_p\tilde\omega=\omega_\mu\frac{\pd y^\mu}{\pd x^\nu}dx^\nu\tag{3.113}$$
+<p>(the transpose of the Jacobian). Vectors are pushed forward; covectors and covariant tensors are pulled back.</p>
+<div class="box tip"><p class="bt">Active vs passive transformations</p><p><b>Active:</b> a map $\Psi:M\to M$ moves points (e.g. a rotation). Keep the chart; the new coordinates are $x'^\mu=(\varphi\circ\Psi)(p)$; vectors and covectors move by $\Psi_*$ and $\Psi^*$.</p><p><b>Passive:</b> only the chart changes, $\Psi=\varphi'\circ\varphi^{-1}$; points do not move, with $\Psi_*(\pd_\nu)=\dfrac{\pd x'^\mu}{\pd x^\nu}\pd'_\mu$ and $\Psi^*(dx'^\mu)=\dfrac{\pd x'^\mu}{\pd x^\nu}dx^\nu$.</p><p>Same Jacobian, different meaning: active moves points, passive relabels them.</p></div>
+<h4>Flow lines of a vector field</h4>
+<p>An <b>integral curve</b> (flow line) of $\vb u$ is everywhere tangent to it:</p>
+$$\frac{\d\gamma(\lambda)}{\d\lambda}=\vb u(\gamma(\lambda)),\qquad\text{i.e.}\quad\frac{\d x^\mu}{\d\lambda}=u^\mu(x^1(\lambda),\ldots,x^n(\lambda))\tag{3.114–3.115}$$
+<p>Solving for every starting point defines the <b>flow</b> $\Phi_\lambda(p)=\gamma_p(\lambda)$, with $\Phi_0={\rm id}_M$ and $\Phi_{\lambda+s}=\Phi_\lambda\circ\Phi_s$: a one-parameter group of local diffeomorphisms. Taylor expansion:</p>
+$$x^\mu[\Phi^{\vb u}_\epsilon(p)]=x^\mu(p)+\epsilon u^\mu(p)+\frac{\epsilon^2}{2}u^\nu\pd_\nu u^\mu(p)+\mathcal O(\epsilon^3)\tag{3.116}$$
+<p>Flow lines are the paths particles would follow if $\vb u$ were their velocity field. Coordinate lines are the flows of the coordinate basis fields.</p>
+<fig name="polarflow">Fig. 3.7 of the notes: in polar coordinates the flows of $\vec e_r$ are rays and the flows of $\vec e_\theta$ are circles. $|\vec e_\theta|=r$ grows with radius.</fig>
+<p>The flow also gives a pushforward $\Phi_{\lambda*}:T_pM\to T_{\Phi_\lambda(p)}M$, which transports vectors <i>along flow lines only</i>, without any connection. Its Jacobian is $\delta^\mu_\nu+\epsilon\,\pd_\nu u^\mu+\mathcal O(\epsilon^2)$ (3.117), so</p>
+$$(\Phi^{\vb u}_\epsilon)_{*p}\vb v=\big[v^\mu(p)+\epsilon v^\nu\pd_\nu u^\mu+\mathcal O(\epsilon^2)\big]\vb e_\mu\tag{3.118}$$
+<h4>Lie bracket and Lie derivative</h4>
+<p>Flows generally do not commute: following $\vb u$ then $\vb v$ lands elsewhere than the reverse order. Going $+\vb u$, $+\vb v$, $-\vb u$, $-\vb v$ for time $\epsilon$ each:</p>
+$$x^\mu\big(\Phi^{\vb v}_{-\epsilon}\circ\Phi^{\vb u}_{-\epsilon}\circ\Phi^{\vb v}_{\epsilon}\circ\Phi^{\vb u}_{\epsilon}(p)\big)=x^\mu(p)+\epsilon^2[\vb u,\vb v]^\mu(p)+\mathcal O(\epsilon^3)\tag{3.119}$$
+$$@Lie bracket@ [\vb u,\vb v](f)=\vb u[\vb v(f)]-\vb v[\vb u(f)],\qquad[\vb u,\vb v]=(u^\nu\pd_\nu v^\mu-v^\nu\pd_\nu u^\mu)\pd_\mu\tag{3.120, 3.122}$$
+<p>so $[\vb u,\vb v]^\mu=\tfrac12\,\d^2x^\mu(\ldots)/\d\epsilon^2|_0$ (3.121). Second derivatives of $f$ cancel, so this is a genuine vector field built from the smooth structure alone: <i>no connection involved</i>.</p>
+<p><b>Lie derivative</b> (coordinate-free construction): (1) flow from $p$ along $\vb u$; (2) take $\vb v$ there and push it back with $(\Phi^{\vb u}_{-\epsilon})_*$; (3) subtract $\vb v(p)$, divide by $\epsilon$, let $\epsilon\to0$:</p>
+$$@Lie derivative@ \Lie_{\vb u}\vb v(p):=\lim_{\epsilon\to0}\frac{(\Phi^{\vb u}_{-\epsilon})_*\vb v_{\Phi_\epsilon(p)}-\vb v_p}{\epsilon}\tag{3.123}$$
+<details class="deriv"><summary>Step by step: $\Lie_{\vb u}\vb v=[\vb u,\vb v]$</summary>
+<p>Using (3.118), the pushed-back vector has components $v^\mu[\Phi_\epsilon p]-\epsilon v^\nu\pd_\nu u^\mu+\mathcal O(\epsilon^2)$. Expand $v^\mu[\Phi_\epsilon p]=v^\mu+\epsilon u^\nu\pd_\nu v^\mu$. Subtracting $v^\mu(p)$ leaves $\epsilon[u^\nu\pd_\nu v^\mu-v^\nu\pd_\nu u^\mu]+\mathcal O(\epsilon^2)$ (3.124). Divide by $\epsilon$.</p></details>
+<p><b>Holonomic frames.</b> A <i>frame</i> is a set of smooth vector fields forming a basis of $T_pM$ at each point (no metric needed). If $[\vb u,\vb v]=0$ the flows commute and, for independent $\vb u,\vb v$, there is a 2D submanifold with coordinates in which both are coordinate directions: a <b>holonomic</b> (coordinate) frame. If $[\vb u,\vb v]\neq0$ the little parallelogram fails to close and the frame is <b>non-holonomic</b>.</p>
+<p class="small"><i>Origin of the word:</i> Greek <i>holos</i> (whole) + <i>nomos</i> (law). In mechanics a holonomic constraint is an equation $f(x^1,\ldots,x^n,t)=0$ among configuration variables; non-holonomic constraints (e.g. involving velocities) cannot be written so. In geometry, commuting fields satisfy Frobenius' integrability condition.</p>
+<h4>Torsion tensor</h4>
+<p>Now repeat the construction using parallel transport. The covariant derivative can be written as</p>
+$$\nabla_{\dot\gamma}\vb v\big|_{\lambda_0}=\lim_{\epsilon\to0}\frac{{\rm PT}_\gamma^{\lambda_0+\epsilon\to\lambda_0}\,\vb v(\lambda_0+\epsilon)-\vb v(\lambda_0)}{\epsilon}\tag{3.125}$$
+<p>where ${\rm PT}_\gamma^{a\to b}$ is parallel transport along $\gamma$ from parameter $a$ to $b$. Compare $\vb v$ a step along $\vb u$ (gives $\nabla_{\vb u}\vb v$), then $\vb u$ a step along $\vb v$ (gives $\nabla_{\vb v}\vb u$), and subtract the flows' own non-commutativity $[\vb u,\vb v]$. The remainder is the <b>torsion (Cartan) tensor</b>:</p>
+$$@Torsion tensor@ \vb T(\vb u,\vb v)=\nabla_{\vb u}\vb v-\nabla_{\vb v}\vb u-[\vb u,\vb v]\tag{3.126}$$
+<ul><li>The Lie bracket measures the failure of infinitesimal <i>coordinate</i> quadrilaterals (built from flows) to close.</li><li><mark>Torsion measures the failure of infinitesimal <i>parallel-transport</i> quadrilaterals (built from the connection) to close.</mark></li></ul>
+<fig name="torsion">Fig. 3.8 of the notes, redrawn. $\vb u_R^\parallel$ and $\vb v_Q^\parallel$ are the transported vectors; their tips miss each other by the closure defect $\vb T(\vb u,\vb v)$. Schematic only: the points are infinitesimally close and vectors are comparable only after transport.</fig>
+<p>$\vb T$ is a $(1,2)$ tensor. In a coordinate basis ($[\vb e_a,\vb e_b]=0$) it is the antisymmetric part of $\Gamma$:</p>
+$$T^c{}_{ab}=\Gamma^c{}_{ab}-\Gamma^c{}_{ba}\tag{3.127}$$
+<div class="box check"><p class="bt">Convention check (eq. 3.127)</p><p>With the ordering of (3.81), $\nabla_{\vb e_a}\vb e_b=\Gamma^c{}_{ba}\vb e_c$, so $\vb T(\vb e_a,\vb e_b)$ has components $\Gamma^c{}_{ba}-\Gamma^c{}_{ab}$, the opposite sign to (3.127). The conclusion is unaffected: zero torsion means symmetric $\Gamma$.</p></div>
+<p>A connection with $\vb T=0$ is <b>★ torsion-free</b>: $\nabla_{\vb u}\vb v-\nabla_{\vb v}\vb u=[\vb u,\vb v]$ (3.128), and for coordinate bases $\nabla_{\vb e_j}\vb e_i-\nabla_{\vb e_i}\vb e_j=0$ (3.129), so $\Gamma^k{}_{ij}=\Gamma^k{}_{ji}$. Then there are $D\times D(D+1)/2$ independent functions (40 in 4D).</p>
+<h4>Metric compatibility</h4>
+<p>With both a metric and a connection, <mark>it is <i>not</i> automatic that parallel transport preserves scalar products</mark>. Physically, <mark>lengths and angles should not change when vectors are carried without rotation or stretching</mark>, so we demand it.</p>
+<details class="deriv" open><summary>Step by step: $\nabla\vb g=0$</summary>
+<p>Let $\nabla_{\dot\gamma}\vb u=\nabla_{\dot\gamma}\vb v=0$ and require $\dfrac{\d}{\d\lambda}\vb g(\vb u,\vb v)=0$ (3.130). By Leibniz:</p>
+$$\frac{\d}{\d\lambda}\vb g(\vb u,\vb v)=(\nabla_{\dot\gamma}\vb g)(\vb u,\vb v)+\vb g(\nabla_{\dot\gamma}\vb u,\vb v)+\vb g(\vb u,\nabla_{\dot\gamma}\vb v)\tag{3.131}$$
+<p>The last two vanish. Since $(\nabla_{\dot\gamma}\vb g)(\vb u,\vb v)=0$ must hold on every curve for all vectors:</p>
+$$@Metric compatibility@ \nabla_{\vb X}\vb g=0\quad\forall\vb X\tag{3.132}$$
+$$\nabla_kg_{ij}=\pd_kg_{ij}-\Gamma^m{}_{ki}g_{mj}-\Gamma^m{}_{kj}g_{im}=0\tag{3.133}$$</details>
+<p>The metric is <b>★ covariantly constant</b>. The tensor $\vb Q=\nabla\vb g$, $Q_{\alpha\mu\nu}=\nabla_\alpha g_{\mu\nu}$ (3.134), is the <b>non-metricity tensor</b>; compatibility means $\vb Q=0$.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 84)</p><p>$\nabla_kg_{\mu\nu}=0$.</p></div>
+<div class="box law"><p class="bt">★ Fundamental theorem of (pseudo-)Riemannian geometry</p><p><mark>A (pseudo-)Riemannian manifold $(M,\vb g)$ admits one and only one affine connection that is both torsion-free and compatible with the metric.</mark> It is the <b>Levi-Civita connection</b>.</p></div>
+$$@Christoffel symbols@ \Gamma^\ell{}_{ji}=\frac12g^{\ell k}\big(g_{jk,i}+g_{ik,j}-g_{ij,k}\big)\tag{3.135}$$
+<p>These are the <b>Christoffel symbols of the second kind</b>.</p>
+<details class="deriv" open><summary>Step by step: derivation of the Levi-Civita connection</summary>
+<p><b>Assumptions:</b> (1) torsion-free, $\Gamma^k{}_{ij}=\Gamma^k{}_{ji}$; (2) metric compatible. Define $\Gamma_{ijk}:=g_{im}\Gamma^m{}_{jk}$ (symmetric in $jk$).</p>
+<p><b>Compatibility, written three times</b> with cyclically permuted indices:</p>
+$$\pd_ig_{jk}=\Gamma_{kij}+\Gamma_{jik},\quad\pd_jg_{ki}=\Gamma_{ijk}+\Gamma_{kji},\quad\pd_kg_{ij}=\Gamma_{jki}+\Gamma_{ikj}$$
+<p><b>Solve:</b> add the second and third and subtract the first. Using the symmetry, four terms cancel in pairs:</p>
+$$\pd_jg_{ik}+\pd_kg_{ij}-\pd_ig_{jk}=2\,\Gamma_{ijk}$$
+<p><b>Raise the index</b> with $g^{\ell i}$:</p>
+$$\Gamma^\ell{}_{jk}=\frac12g^{\ell i}\big(g_{ij,k}+g_{ik,j}-g_{jk,i}\big)$$
+<p>Existence and uniqueness follow.</p></details>
+<div class="box check"><p class="bt">Check this in the notes (eqs. 3.137–3.139)</p><p>The final formula on page 86 is right, but the intermediate lines index $\Gamma_{ijk}$ inconsistently with its stated definition $g_{im}\Gamma^m{}_{jk}$. Use the version above.</p></div>
+<p><b>Koszul formula</b> (coordinate-free; determines $\nabla$ from $\vb g$ alone):</p>
+$$@Koszul formula@ \begin{aligned}2\,\vb g(\nabla_{\vb v}\vb w,\vb z)=\;&\vb v[\vb g(\vb w,\vb z)]+\vb w[\vb g(\vb z,\vb v)]-\vb z[\vb g(\vb v,\vb w)]\\&+\vb g([\vb v,\vb w],\vb z)-\vb g([\vb w,\vb z],\vb v)+\vb g([\vb z,\vb v],\vb w)\end{aligned}\tag{3.136}$$
+<div class="box check"><p class="bt">Check this in the notes (eq. 3.136)</p><p>Page 85 prints a minus sign before the last term, $\vb g([\vb z,\vb v],\vb w)$. It should be a plus, as above; with a minus the formula does not give a torsion-free connection.</p></div>
+<p><b>Meaning.</b> Parallel transport preserves lengths and angles, as Euclidean intuition expects. The metric then fixes the whole differential geometry: the rule for transport and the family of geodesics (strong rigidity). In GR, compatibility makes the norm of a geodesic's tangent constant, so geodesics are cleanly timelike, null or spacelike, with a well-defined proper distance or time. The metric "measures itself consistently".</p>
+<p class="small">If torsion is allowed, the symmetric part of the connection is $\Gamma^\ell{}_{(ji)}=\tfrac12g^{\ell k}(g_{jk,i}+g_{ik,j}-g_{ij,k})+\tfrac12(T_j{}^\ell{}_i+T_i{}^\ell{}_j)$ and the antisymmetric part $\Gamma^\ell{}_{[ji]}=\tfrac12T_j{}^\ell{}_i$. The difference from Levi-Civita is the <i>contorsion tensor</i> $K^\ell{}_{ji}$.</p>
+<widget name="christoffel">Christoffel symbols and curvature for common 2D metrics. Select a surface.</widget>
+<h4>A second look at geodesics: extremal length</h4>
+<p>Why not define straight lines as shortest paths? The two ideas meet. Take</p>
+$$L=\int_{\lambda_A}^{\lambda_B}\sqrt{\left|g_{\mu\nu}\frac{\d x^\mu}{\d\lambda}\frac{\d x^\nu}{\d\lambda}\right|}\,\d\lambda$$
+<p>and demand it be stationary, $\delta L=0$, with fixed endpoints.</p>
+<details class="deriv" open><summary>Step by step: Euler–Lagrange</summary>
+<p>With $\mathcal L=\sqrt{g_{\mu\nu}\dot x^\mu\dot x^\nu}$ (take a spacelike curve), Euler–Lagrange reads</p>
+$$\frac{\d}{\d\lambda}\left(\frac{g_{\sigma\nu}\dot x^\nu}{\mathcal L}\right)-\frac{\pd_\sigma g_{\mu\nu}\,\dot x^\mu\dot x^\nu}{2\mathcal L}=0$$
+<p>Expand the derivative, multiply by $\mathcal L$, symmetrise $\pd_\mu g_{\sigma\nu}\dot x^\mu\dot x^\nu$ and raise the index. The Christoffel symbols appear:</p>
+$$\frac{\d^2x^k}{\d\lambda^2}+\Gamma^k{}_{\rho\mu}\frac{\d x^\rho}{\d\lambda}\frac{\d x^\mu}{\d\lambda}=a(\lambda)\frac{\d x^k}{\d\lambda},\qquad a(\lambda)=\frac{\d}{\d\lambda}\ln\mathcal L\tag{3.140}$$
+<p><b>Remove the right side:</b> pick $\sigma(\lambda)$ with $\d^2\sigma/\d\lambda^2=a(\lambda)\,\d\sigma/\d\lambda$, i.e. $\d\sigma/\d\lambda\propto\mathcal L$. Then</p>
+$$\frac{\d^2x^k}{\d\sigma^2}+\Gamma^k{}_{\rho\mu}\frac{\d x^\rho}{\d\sigma}\frac{\d x^\mu}{\d\sigma}=0\tag{3.141}$$</details>
+<div class="box check"><p class="bt">Check this in the notes (sign of $a(\lambda)$)</p><p>Page 87 prints $a(\lambda)=-\d\ln\mathcal L/\d\lambda$. The sign should be plus: only then does $\sigma''=a\sigma'$ give $\sigma'\propto\mathcal L$, so that $\sigma$ is arc length.</p></div>
+<p>Equation (3.107) holds for <i>any</i> connection. "Extremal length" needs a metric and picks Levi-Civita; for it the two notions coincide, with affine parametrisation. With torsion, autoparallels and extremal curves differ. An <b>affine parameter</b> increases uniformly with arc length: $\d\ell/\d\lambda={\rm const}\Rightarrow\lambda=a\ell+b$, with $\ell(\lambda)=\int_{\lambda_A}^\lambda\mathcal L\,\d\lambda'$.</p>
+
+<h2 id="s3-10">3.10 Curvature</h2>
+<p>Euclid (c. 300 BC) built geometry on a few axioms. The fifth, the <b>parallel postulate</b>, is the odd one out: if a line crossing two lines makes interior angles on one side summing to less than two right angles, the two lines meet on that side. For centuries people tried to prove it from the others. Playfair's equivalent form (used in Hilbert's 1899 axiomatics): through a point not on a line there is at most one parallel. It implies that triangle angles sum to $180^\circ$.</p>
+<p>In the early 19th century Gauss, Lobachevsky, Bolyai, Schweikart and Taurinus showed that geometries violating it are consistent. On a sphere a geodesic triangle has angle sum above $180^\circ$; in hyperbolic geometry below. Gauss coined "non-Euclidean"; Klein (1871) introduced the elliptic / Euclidean / hyperbolic classification.</p>
+<fig name="triangles">Triangles in the three classical geometries.</fig>
+<p><mark><b>Curvature</b> quantifies how much a manifold deviates from being flat, i.e. from Euclidean space of the same dimension.</mark></p>
+<div class="cols"><div class="box tip"><p class="bt">★ Extrinsic curvature</p><p>Seen by embedding the manifold in a higher-dimensional space (a curve in a plane, a sphere in $\mathbb R^3$).</p></div><div class="box tip"><p class="bt">Intrinsic curvature</p><p>Detectable by inhabitants with no access to an embedding space; encoded in the metric and Levi-Civita connection.</p></div></div>
+<p>A cylinder (rolled paper, no stretching) has the same distances and angles as the flat sheet: extrinsically curved, intrinsically <b>flat</b>. This course deals only with intrinsic curvature.</p>
+
+<h3 id="s3-10-1">3.10.1 How can we measure intrinsic curvature?</h3>
+<p><b>Converging geodesics.</b> On a sphere the geodesics are great circles. At a point $P$ on the equator take a unit vector $\vb v$ pointing north; parallel transport it east to $Q$, giving $\vb v'$. Follow the geodesics from $P$ and $Q$ with these initial tangents. They start parallel, yet converge and meet at the north pole. In Euclidean space parallel geodesics keep their separation.</p>
+<p><b>Rotating vectors.</b> In the plane a vector carried round a triangle returns unchanged. On a sphere it comes back rotated, by an amount set by the enclosed area.</p>
+<fig name="sphere">Left: two meridians that start parallel at the equator meet at the pole. Right: carrying a vector round the octant triangle rotates it by $90^\circ$.</fig>
+<div class="box key"><p class="bt">Two diagnostics</p><ul><li>Study <mark>how nearby geodesics converge or diverge</mark>.</li><li>Measure the <mark>failure of a vector to return to its original direction after parallel transport around a closed loop</mark>.</li></ul></div>
+<p>Curvature need not be uniform. On an irregular surface the separation between initially parallel geodesics changes in length and direction in an irregular way; on a surface of revolution it varies in a regular pattern (Fig. 3.9 of the notes, after Wang et al., <i>ACM Trans. Graph.</i> 38, 173, 2019).</p>
+<p>Curvature is probed locally with <i>two</i> directions, a 2-plane $\Pi\subset T_pM$. In 2D there is only one plane, so one number per point suffices. For $n\ge3$ there are infinitely many planes, so we need a multi-directional object: the Riemann tensor.</p>
+
+<h3 id="s3-10-2">3.10.2 The Riemann curvature tensor</h3>
+$$@Riemann tensor@ \vb R(\vb u,\vb v)\vb w=\nabla_{\vb u}\nabla_{\vb v}\vb w-\nabla_{\vb v}\nabla_{\vb u}\vb w-\nabla_{[\vb u,\vb v]}\vb w\tag{3.142}$$
+<p>Read: "$\vb R$ of $\vb u$ and $\vb v$ acting on $\vb w$". It is the curvature operator for the plane spanned by $\vb u,\vb v$. <mark>The Riemann tensor measures the failure of second covariant derivatives to commute.</mark> The bracket term removes the non-commutativity already present in the directions themselves, leaving the part due to the connection. $\vb R$ is a tensor of type $(1,3)$.</p>
+$$R^\alpha{}_{\beta\gamma\delta}=dx^\alpha\big(\vb R(\vb e_\gamma,\vb e_\delta)\vb e_\beta\big),\qquad\vb R(\vb u,\vb v)\vb w=u^iv^jw^kR^\ell{}_{kij}\vb e_\ell\tag{3.143–3.144}$$
+$$@Riemann components@ R^\alpha{}_{\beta\gamma\delta}=\pd_\gamma\Gamma^\alpha{}_{\delta\beta}-\pd_\delta\Gamma^\alpha{}_{\gamma\beta}+\Gamma^\alpha{}_{\gamma\lambda}\Gamma^\lambda{}_{\delta\beta}-\Gamma^\alpha{}_{\delta\lambda}\Gamma^\lambda{}_{\gamma\beta}\tag{3.145}$$
+<p>It contains first and second derivatives of $g_{\mu\nu}$.</p>
+<nota>
+$R^\alpha{}_{\beta\gamma\delta}$ :: Riemann tensor components :: $\beta$ is the vector being rotated, $\gamma\delta$ the plane, $\alpha$ the output
+$R_{\alpha\beta\gamma\delta}=g_{\alpha\rho}R^\rho{}_{\beta\gamma\delta}$ :: all indices down :: shows the symmetries most clearly
+$[\beta\gamma\delta]$, $(\mu\nu)$ :: antisymmetrisation, symmetrisation over the enclosed indices :: compact notation
+$\Gamma_{,\gamma}$, $R_{;\epsilon}$ :: partial and covariant derivative :: comma vs semicolon
+</nota>
+<h4>★ Symmetries and identities</h4>
+<table class="plain"><thead><tr><th>Name</th><th>Geometric form</th><th>Components</th></tr></thead><tbody>
+<tr><td>First skew symmetry</td><td>$\vb R(\vb u,\vb v)=-\vb R(\vb v,\vb u)$</td><td>$R_{\alpha\beta\gamma\delta}=-R_{\alpha\beta\delta\gamma}$ (3.146)</td></tr>
+<tr><td>Second skew symmetry</td><td>$\langle\vb R(\vb u,\vb v)\vb w,\vb z\rangle=-\langle\vb R(\vb u,\vb v)\vb z,\vb w\rangle$</td><td>$R_{\alpha\beta\gamma\delta}=-R_{\beta\alpha\gamma\delta}$ (3.147)</td></tr>
+<tr><td>Pair interchange</td><td>$\langle\vb R(\vb u,\vb v)\vb w,\vb z\rangle=\langle\vb R(\vb w,\vb z)\vb u,\vb v\rangle$</td><td>$R_{\alpha\beta\gamma\delta}=R_{\gamma\delta\alpha\beta}$ (3.148)</td></tr>
+<tr><td>First (algebraic) Bianchi</td><td>$\vb R(\vb u,\vb v)\vb w+\vb R(\vb v,\vb w)\vb u+\vb R(\vb w,\vb u)\vb v=0$</td><td>$R_{\alpha\beta\gamma\delta}+R_{\alpha\gamma\delta\beta}+R_{\alpha\delta\beta\gamma}=0$ (3.149–3.150)</td></tr>
+<tr><td>Second (differential) Bianchi</td><td>$\nabla_{\vb z}\vb R(\vb u,\vb v)\vb w+\nabla_{\vb u}\vb R(\vb v,\vb z)\vb w+\nabla_{\vb v}\vb R(\vb z,\vb u)\vb w=0$</td><td>$R_{\alpha\beta\gamma\delta;\epsilon}+R_{\alpha\beta\delta\epsilon;\gamma}+R_{\alpha\beta\epsilon\gamma;\delta}=0$ (3.151–3.152)</td></tr></tbody></table>
+<p>They cut the number of independent components from $n^4$ to</p>
+$$@Independent Riemann components@ \frac{n^2(n^2-1)}{12}$$
+<details class="deriv" open><summary>Step by step: counting</summary>
+<p><b>1.</b> Antisymmetric pairs: $N=\binom n2=n(n-1)/2$ choices for $(\alpha\beta)$, the same for $(\gamma\delta)$.</p>
+<p><b>2.</b> Pair exchange makes $R$ a symmetric $N\times N$ form: $N(N+1)/2$ entries.</p>
+<p><b>3.</b> The first Bianchi identity adds $\binom n4=\dfrac{n(n-1)(n-2)(n-3)}{24}$ independent constraints.</p>
+<p><b>4.</b> $\dfrac{N(N+1)}{2}-\dbinom n4=\dfrac{n^2(n^2-1)}{12}$. For $n=4$: $21-1=20$.</p></details>
+
+
+<flow title="Recipe: from a metric to its curvature">
+a: Choose coordinates and write $g_{\mu\nu}$ @@ s3-7
+b: Invert it to get $g^{\mu\nu}$ @@ s3-7
+c: Christoffel symbols from first derivatives @@ s3-9-3
+d: Riemann tensor from $\Gamma$ and $\pd\Gamma$ @@ s3-10-2
+e: Contract: Ricci tensor $R_{\mu\nu}$ @@ s3-10-7
+f: Contract again: Ricci scalar $R$ @@ s3-10-7
+g*: Einstein tensor $G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}$ @@ s3-10-8
+a > b
+b > c
+c > d
+d > e
+e > f
+f > g
+</flow>
+
+<h3 id="s3-10-3">3.10.3 Geodesic deviation</h3>
+<p>Take a smooth two-parameter family of geodesics $\gamma(\lambda,s)$: $\lambda$ is an affine parameter along each, $s$ labels which one (a <i>geodesic variation</i>; it exists locally, but globally may fail because of caustics, conjugate points or topology). Define</p>
+$$\vb v=\frac{\pd}{\pd\lambda},\qquad\vb w=\frac{\pd}{\pd s}$$
+<p><b>$\vb v$ is tangent to each geodesic; $\vb w$ is the separation vector</b>, pointing to the neighbouring geodesic at the same $\lambda$.</p>
+<fig name="deviation">A family of geodesics with tangent $\vb v$ and separation $\vb w$.</fig>
+<details class="deriv" open><summary>Step by step: the Jacobi equation</summary>
+<p><b>1.</b> Each curve is a geodesic: $\nabla_{\vb v}\vb v=0$, hence also $\nabla_{\vb w}\nabla_{\vb v}\vb v=0$.</p>
+<p><b>2.</b> Definition (3.142): $\vb R(\vb v,\vb w)\vb v=\nabla_{\vb v}\nabla_{\vb w}\vb v-\nabla_{\vb w}\nabla_{\vb v}\vb v-\nabla_{[\vb v,\vb w]}\vb v=\nabla_{\vb v}\nabla_{\vb w}\vb v-\nabla_{[\vb v,\vb w]}\vb v$ (3.153).</p>
+<p><b>3.</b> Coordinate fields commute: $[\vb v,\vb w]=0$.</p>
+<p><b>4.</b> Torsion-free: $\nabla_{\vb v}\vb w-\nabla_{\vb w}\vb v=[\vb v,\vb w]=0$, so $\nabla_{\vb w}\vb v=\nabla_{\vb v}\vb w$.</p>
+<p><b>5.</b> Substitute:</p>
+$$@Geodesic deviation@ \nabla_{\vb v}\nabla_{\vb v}\vb w=\vb R(\vb v,\vb w)\vb v\tag{3.154}$$</details>
+<p>A solution $\vb w$ is a <b>Jacobi field</b>; every Jacobi field comes from a geodesic variation. In components:</p>
+$$@Geodesic deviation (components)@ \frac{D^2w^\mu}{\d\lambda^2}=R^\mu{}_{\nu\rho\sigma}v^\nu v^\rho w^\sigma\tag{3.155}$$
+<p>or, using antisymmetry in the last pair, $\dfrac{D^2w^\mu}{\d\lambda^2}+R^\mu{}_{\nu\rho\sigma}v^\nu w^\rho v^\sigma=0$ (3.156). A linear system of coupled second-order ODEs fixed by $w^\mu(0)$ and $Dw^\mu/\d\lambda(0)$.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 93, boxed and starred)</p><p>$\dfrac{D^2w^\mu}{\d\lambda^2}=R^\mu{}_{\nu\rho\sigma}v^\nu v^\rho w^\sigma\quad$ and $\quad\dfrac{D^2w^\mu}{\d\lambda^2}+R^\mu{}_{\nu\rho\sigma}v^\nu w^\rho v^\sigma=0$.</p></div>
+<p><b>Euclidean check.</b> $R=0$, $D/\d\lambda=\d/\d\lambda$, so $w^\mu=a^\mu\lambda+b^\mu$. <mark>With equal initial tangents ($a^\mu=0$) the separation is constant: no convergence or divergence.</mark> <mark class="b">On a generic manifold the right side is non-zero, and even initially parallel geodesics accelerate toward or away from each other.</mark> This is the tidal effect of §2.2, now in geometric form.</p>
+
+<h3 id="s3-10-4">3.10.4 Parallel transport around a closed loop</h3>
+<p>The net change of a vector carried round a loop is its <b>holonomy</b>. For a small surface $\vb x(\lambda,\eta)$ take the parallelogram</p>
+$$A=(\lambda_0,\eta_0),\ B=(\lambda_0+\Delta\lambda,\eta_0),\ C=(\lambda_0+\Delta\lambda,\eta_0+\Delta\eta),\ D=(\lambda_0,\eta_0+\Delta\eta)$$
+<fig name="loop">The loop $A\to B\to C\to D\to A$.</fig>
+<details class="deriv" open><summary>Step by step: transport round the loop</summary>
+<p><b>Step 1, $A\to B$:</b> $v^\mu_B=v^\mu_A-\Gamma^\mu{}_{\gamma\nu}v^\gamma\dfrac{\d x^\nu}{\d\lambda}\Delta\lambda+\ldots$</p>
+<p><b>Step 2, $B\to C$:</b> $v^\mu_C=v^\mu_B-\Gamma^\mu{}_{\gamma\nu}v^\gamma\dfrac{\d x^\nu}{\d\eta}\Delta\eta+\ldots$ (3.157), with everything on the right evaluated at $B$.</p>
+<p><b>Expand about $A$:</b> $\Gamma^\mu{}_{\gamma\nu}(B)=\Gamma^\mu{}_{\gamma\nu}+\Gamma^\mu{}_{\gamma\nu,\alpha}\dfrac{\d x^\alpha}{\d\lambda}\Delta\lambda$ (3.158), and $\dfrac{\d v^\gamma}{\d\lambda}=-\Gamma^\gamma{}_{\rho\sigma}v^\rho\dfrac{\d x^\sigma}{\d\lambda}$ (3.159).</p>
+<p><b>Combine:</b></p>
+$$\begin{aligned}v^\mu_C-v^\mu_A=&-\Gamma^\mu{}_{\gamma\nu}v^\gamma\Big(\tfrac{\d x^\nu}{\d\lambda}\Delta\lambda+\tfrac{\d x^\nu}{\d\eta}\Delta\eta\Big)\\&-\Big(\Gamma^\mu{}_{\gamma\nu,\alpha}\tfrac{\d x^\alpha}{\d\lambda}v^\gamma\tfrac{\d x^\nu}{\d\eta}-\Gamma^\mu{}_{\gamma\nu}\Gamma^\gamma{}_{\rho\sigma}v^\rho\tfrac{\d x^\sigma}{\d\lambda}\tfrac{\d x^\nu}{\d\eta}+\Gamma^\mu{}_{\gamma\nu}v^\gamma\tfrac{\d^2x^\nu}{\d\lambda\,\d\eta}\Big)\Delta\lambda\,\Delta\eta+\ldots\end{aligned}\tag{3.160}$$
+<p><b>Step 3, return via $D$:</b> the same with $\lambda\leftrightarrow\eta$. Subtracting, first-order terms and second-order terms symmetric in the two directions cancel. What is left is antisymmetric and builds the Riemann tensor:</p>
+$$@Holonomy of a small loop@ \delta v^\mu=-R^\mu{}_{\gamma\alpha\beta}\,v^\gamma\,\frac{\d x^\alpha}{\d\lambda}\frac{\d x^\beta}{\d\eta}\,\Delta\lambda\,\Delta\eta+\mathcal O(\Delta^3)\tag{3.161}$$</details>
+<div class="box check"><p class="bt">Check this in the notes (eq. 3.161)</p><p>Page 95 writes $\delta v^\mu=R^\mu{}_{\alpha\beta\gamma}\,x^\alpha_{,\lambda}x^\beta_{,\eta}v^\gamma$. In the convention (3.145) the transported vector sits in the <i>first</i> lower slot and the loop directions in the last two, as above. The overall sign flips if the loop is traversed the other way.</p></div>
+<p><b>Conclusion:</b> the change round a small loop is fixed by Riemann alone. Parallel transport is path independent (locally) if and only if $R^\mu{}_{\nu\rho\sigma}=0$. "Riemann acts on planes" refers to 2D subspaces of $T_pM$, not finite surfaces: curvature is a property of the infinitesimal plane.</p>
+
+<h3 id="s3-10-5">3.10.5 Sectional curvature</h3>
+<p>For a plane $\Pi$ spanned by independent $\vb u,\vb v$:</p>
+$$@Sectional curvature@ K(\Pi)=\frac{\vb g(\vb R(\vb u,\vb v)\vb v,\vb u)}{\vb g(\vb u,\vb u)\,\vb g(\vb v,\vb v)-\vb g(\vb u,\vb v)^2}\tag{3.162}$$
+<p>The denominator is the squared area of the parallelogram, so $K$ depends only on the plane. It generalises Gaussian curvature.</p>
+<details class="deriv"><summary>Geometric meaning</summary>
+<p>Start a geodesic $\gamma_0$ at $p$ with velocity $\vb v$. Move a distance $\varepsilon$ along $\vb u$ to $q$, parallel transport $\vb v$ there, and start a second geodesic $\gamma_\varepsilon$. Then $\vb w(0)=\varepsilon\vb u$, $\dot{\vb w}(0)=0$. Deviation gives $D^2\vb w/\d\lambda^2=\vb R(\vb v,\vb w)\vb v$ (3.163), so at $\lambda=0$ it equals $\varepsilon\vb R(\vb v,\vb u)\vb v$ (3.164). Its component along $\vb u$ is proportional to $-\vb g(\vb R(\vb u,\vb v)\vb v,\vb u)$; normalising by the area gives $K$.</p></details>
+<table class="plain"><thead><tr><th>Sign</th><th>Nearby initially parallel geodesics</th><th>Model</th></tr></thead><tbody>
+<tr><td><mark class="b">$K>0$</mark></td><td><mark class="b">converge</mark></td><td>sphere</td></tr><tr><td><mark class="b">$K=0$</mark></td><td><mark class="b">keep constant separation</mark></td><td>plane, cylinder</td></tr><tr><td><mark class="b">$K<0$</mark></td><td><mark class="b">diverge</mark></td><td>saddle, hyperbolic plane</td></tr></tbody></table>
+<widget name="jacobi">Separation of two initially parallel geodesics for constant curvature $K$: $w''=-Kw$.</widget>
+<p>Knowing $K$ for all planes at each point is equivalent to knowing the whole Riemann tensor.</p>
+
+<h3 id="s3-10-6">3.10.6 Flat manifolds</h3>
+<p><b>Pullback of covectors and tensors</b> (recap): $(\Psi^*\tilde\sigma)(\vb v)=\tilde\sigma(\Psi_*\vb v)$ (3.165), so $\Psi^*(\d y^i)=\dfrac{\pd y^i}{\pd x^j}\d x^j$ and $(\Psi^*\sigma)_j=\dfrac{\pd y^i}{\pd x^j}\sigma_i$ (3.166). For a $(0,s)$ tensor on $N$: $(\Psi^*\vb T)_p(\vb v_1,\ldots,\vb v_s)=\vb T_{\Psi(p)}(\Psi_*\vb v_1,\ldots,\Psi_*\vb v_s)$ (3.167). For the metric:</p>
+$$@Pullback of the metric@ (\Psi^*\vb g)_{\mu\nu}=g_{\alpha\beta}(y)\frac{\pd y^\alpha}{\pd x^\mu}\frac{\pd y^\beta}{\pd x^\nu}\tag{3.168}$$
+<p><b>Local isometry.</b> $\Phi:M\to M'$ is a local isometry at $q$ if on a neighbourhood $U$ it is a diffeomorphism onto its image with $\Phi^*\vb g'=\vb g$ (3.169), i.e. $\vb g'_{\Phi(p)}(\Phi_*\vb v,\Phi_*\vb w)=\vb g_p(\vb v,\vb w)$ (3.170): lengths and angles are preserved.</p>
+<p><b>Flatness.</b> A Riemannian manifold is flat if locally isometric to $(\mathbb R^n,\delta)$; a Lorentzian one if locally isometric to Minkowski $(\mathbb R^{1,n-1},\eta)$. The cylinder is flat.</p>
+<div class="box law"><p class="bt">Theorem</p><p><mark>A (pseudo-)Riemannian manifold is flat if and only if its Riemann tensor vanishes identically.</mark> Then around every point there are coordinates with $g_{\mu\nu}=\delta_{\mu\nu}$ (Riemannian) or $\eta_{\mu\nu}$ (Lorentzian).</p></div>
+<details class="deriv"><summary>Sketch of proof, both directions</summary>
+<p><b>Flat ⇒ $R=0$.</b> There are coordinates with constant metric, so all $\Gamma$ and their derivatives vanish, hence $R=0$ (and a tensor that vanishes in one chart vanishes in all).</p>
+<p><b>$R=0$ ⇒ flat.</b> (1) Transport round small loops is trivial, so on a simply connected neighbourhood it is path independent. (2) Take an orthonormal basis at $p$ and transport it everywhere: a frame with $\nabla_{\vb X}\vb e_i=0$. (3) Torsion-free gives $[\vb e_i,\vb e_j]=\nabla_{\vb e_i}\vb e_j-\nabla_{\vb e_j}\vb e_i=0$, so the frame is holonomic: there are coordinates with $\vb e_i=\pd_i$. (4) Then all $\Gamma=0$, and $\nabla\vb g=0$ gives $\pd_kg_{ij}=0$: the metric is constant, and equal to $\delta_{ij}$ or $\eta_{ij}$ by the choice at $p$.</p></details>
+
+<h3 id="s3-10-7">3.10.7 Ricci decomposition</h3>
+<p>Contracting indices generalises the trace of a matrix. <mark><b>Ricci tensor</b></mark>: the trace of Riemann over its first and third indices,</p>
+$$@Ricci tensor@ R_{\mu\nu}:=R^\lambda{}_{\mu\lambda\nu}\tag{3.171}$$
+<p>All other traces vanish or equal $\pm R_{\mu\nu}$: $R^\lambda{}_{\mu\nu\lambda}=-R_{\mu\nu}$, $R_\mu{}^\lambda{}_{\lambda\nu}=-R_{\mu\nu}$, $R^\lambda{}_{\lambda\mu\nu}=0=R_{\mu\nu\lambda}{}^\lambda$ (3.172–3.174). It is symmetric:</p>
+$$R_{\mu\nu}=R^\lambda{}_{\mu\lambda\nu}=g^{\lambda\delta}R_{\delta\mu\lambda\nu}=g^{\lambda\delta}R_{\lambda\nu\delta\mu}=R_{\nu\mu}\tag{3.175}$$
+<p><mark>If $R_{\mu\nu}=0$ everywhere the manifold is <b>Ricci flat</b>.</mark> (Not the same as flat: the Schwarzschild vacuum of Ch. 5 is Ricci flat but curved.)</p>
+<p><b>Meaning.</b> For a unit vector $\vb u$ and an orthonormal basis $\{\vb o_i\}$ orthogonal to it:</p>
+$${\rm Ric}(\vb u,\vb u)=R_{ab}u^au^b=\sum_{i=1}^{n-1}K(\vb u,\vb o_i)\tag{3.176}$$
+<p>the sum of sectional curvatures of planes containing $\vb u$.</p>
+<p><b>Scalar curvature:</b></p>
+$$@Ricci scalar@ R:=R^\mu{}_\mu=2\sum_{i<j}K(\vb e_i,\vb e_j)\tag{3.177–3.178}$$
+<p>The sum runs over $n(n-1)/2$ planes, so the average sectional curvature is $\bar K=\dfrac{R}{n(n-1)}$ (3.179), or $R/n=(n-1)\bar K$.</p>
+<p><b>Traceless Ricci tensor:</b></p>
+$$S_{\mu\nu}:=R_{\mu\nu}-\frac Rng_{\mu\nu},\qquad g^{\mu\nu}S_{\mu\nu}=0\tag{3.180}$$
+<p>For unit $\vb u$: $\vb S(\vb u,\vb u)=(n-1)\left[\dfrac{{\rm Ric}(\vb u,\vb u)}{n-1}-\bar K\right]$ (3.181). It measures the <b>anisotropy</b> of the average sectional curvature. A manifold with $S_{\mu\nu}=0$ is an <i>Einstein manifold</i>.</p>
+<h4>The decomposition</h4>
+$$@Ricci decomposition@ \begin{aligned}R_{\lambda\mu\nu\kappa}=\;&\frac{R}{n(n-1)}(g_{\lambda\nu}g_{\mu\kappa}-g_{\lambda\kappa}g_{\mu\nu})\\&+\frac{1}{n-2}(g_{\lambda\nu}S_{\mu\kappa}-g_{\lambda\kappa}S_{\mu\nu}-g_{\mu\nu}S_{\lambda\kappa}+g_{\mu\kappa}S_{\lambda\nu})+C_{\lambda\mu\nu\kappa}\end{aligned}\tag{3.182}$$
+<ul><li><b>Scalar part</b> ($n\ge2$): only $R$ and the metric.</li><li><b>Semi-traceless part</b> ($n\ge3$): only $S_{\mu\nu}$ and the metric.</li><li><b>Trace-free part</b> ($n\ge4$): all traces vanish, $C^\lambda{}_{\mu\lambda\nu}=0$.</li></ul>
+<p><mark>$C_{\lambda\mu\nu\kappa}$ is the <b>Weyl</b> (conformal) tensor</mark>. It has all the algebraic symmetries of Riemann and is exactly the information lost in forming Ricci.</p>
+<fig name="riccisplit">In four dimensions the 20 components of Riemann split into 10 of Ricci (fixed locally by matter) and 10 of Weyl (free gravitational field: tides in vacuum and gravitational waves).</fig>
+$$@Weyl components@ \dim({\rm Weyl})=\frac{n^2(n^2-1)}{12}-\frac{n(n+1)}{2}=\frac{n(n+1)(n+2)(n-3)}{12}\qquad(n\ge3)$$
+<p>(The Weyl tensor obeys Riemann's symmetries and is traceless; the traces form a symmetric 2-tensor, giving $n(n+1)/2$ constraints.)</p>
+<table class="plain num"><thead><tr><th>$n$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Riemann</td><td>0</td><td>1</td><td>6</td><td>20</td><td>50</td><td>105</td></tr><tr><td>Weyl</td><td>0</td><td>0</td><td>0</td><td>10</td><td>35</td><td>84</td></tr></tbody></table>
+<ul><li>1D: curves have no intrinsic curvature ($R_{1111}=-R_{1111}=0$).</li><li>2D: curvature is entirely the scalar $R$.</li><li>3D: Weyl vanishes; the 6 Ricci components fix the curvature.</li><li>4D: $20=10\ ({\rm Ricci})+10\ ({\rm Weyl})$.</li></ul>
+<h4>Conformal transformations</h4>
+<p><mark>A <b>conformal transformation</b> preserves angles but not necessarily lengths.</mark> A diffeomorphism $\Phi:M\to M$ is conformal if</p>
+$$@Conformal transformation@ \Phi^*\vb g=\Omega^2\vb g,\quad\Omega:M\to(0,\infty),\qquad g'_{\mu\nu}(x)=\Omega^2(x)g_{\mu\nu}(x)\tag{3.183–3.184}$$
+<p>$\Omega$ is the conformal factor. Angles are unchanged (it cancels in ratios), lengths scale by $\Omega$, and <b>null directions stay null</b>, so causal structure is preserved (used for Penrose diagrams in Ch. 5). The Weyl tensor (as $C^\alpha{}_{\beta\gamma\delta}$) is conformally invariant.</p>
+<p><b>Conformal flatness:</b> locally $g_{\mu\nu}=\Omega^2(x)\eta_{\mu\nu}$ or $\Omega^2\delta_{\mu\nu}$ (3.185): curvature that can be removed by rescaling lengths point by point. For $n\ge4$ it is equivalent to $C_{\alpha\beta\gamma\delta}=0$ (3.186).</p>
+
+
+<flow title="What kind of curvature is it?">
+a?: Is the Riemann tensor zero everywhere in a region?
+b*: Flat there (locally)
+c?: Is the Ricci tensor zero?
+d*: Only Weyl curvature: shapes distort, volumes hold to leading order
+e*: Ricci curvature present: volumes of free-falling clouds change
+a > b : yes
+a > c : no
+c > d : yes
+c > e : no
+</flow>
+
+<h3 id="s3-10-8">3.10.8 Contracted Bianchi identities</h3>
+<details class="deriv" open><summary>Step by step: from Bianchi to $\nabla_\mu G^{\mu\nu}=0$</summary>
+<p><b>Start:</b> $R_{\alpha\beta\gamma\delta;\epsilon}+R_{\alpha\beta\delta\epsilon;\gamma}+R_{\alpha\beta\epsilon\gamma;\delta}=0$ (3.187).</p>
+<p><b>Contract $\alpha,\gamma$</b> with $g^{\alpha\gamma}$. Metric compatibility ($g_{\mu\nu;\rho}=0$, $g^{\mu\nu}{}_{;\rho}=0$) lets the metric pass through derivatives (3.188). With $g^{\alpha\gamma}R_{\alpha\beta\gamma\delta}=R_{\beta\delta}$ and antisymmetry of the last pair:</p>
+$$R^\gamma{}_{\beta\gamma\delta;\epsilon}+R^\gamma{}_{\beta\delta\epsilon;\gamma}-R^\gamma{}_{\beta\gamma\epsilon;\delta}=0\tag{3.189}$$
+<p><b>First contracted identity:</b></p>
+$$R_{\beta\delta;\epsilon}-R_{\beta\epsilon;\delta}+R^\gamma{}_{\beta\delta\epsilon;\gamma}=0\tag{3.190}$$
+<p><b>Contract $\beta,\delta$</b> with $g^{\beta\delta}$ (3.191): $R_{;\epsilon}-R^\delta{}_{\epsilon;\delta}-R^\gamma{}_{\epsilon;\gamma}=0$ (3.192). The last two terms are identical:</p>
+$$@Second contracted Bianchi identity@ R_{;\epsilon}-2R^\delta{}_{\epsilon;\delta}=0\tag{3.193}$$
+<p><b>Raise $\epsilon$</b> with $g^{\epsilon\nu}$ (3.194–3.195) and rename dummy indices: $\left(R^{\mu\nu}-\tfrac12Rg^{\mu\nu}\right)_{;\mu}=0$ (3.196).</p></details>
+$$@Einstein tensor@ G^{\mu\nu}:=R^{\mu\nu}-\frac12Rg^{\mu\nu},\qquad G^{\mu\nu}{}_{;\mu}=0\tag{3.197}$$
+<p>This identity is purely geometric and is central to Einstein's field equations: it forces the source to be conserved. Although named after Bianchi, these relations were first written by Aurel Voss (1880).</p>
+
+<h2 id="s3-sum">Chapter 3 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>Manifold = locally $\mathbb R^n$ (charts, atlas, smooth transition maps).</li>
+<li>Vectors are derivations ($\pd_\mu$ basis); covectors are linear maps on them ($dx^\mu$ basis).</li>
+<li>Tensors transform with one Jacobian per index.</li>
+<li>The metric gives lengths, angles, causal character, and raises/lowers indices.</li>
+<li>The connection compares tangent spaces; torsion-free + metric-compatible = Levi-Civita (Christoffel symbols).</li>
+<li>Geodesics: $\nabla_{\dot\gamma}\dot\gamma=0$.</li>
+<li>Riemann = non-commutation of $\nabla$ = holonomy = geodesic deviation. Flat ⇔ Riemann = 0.</li>
+<li>Riemann → Ricci + Weyl; $\nabla_\mu G^{\mu\nu}=0$.</li></ul></div>
+<quiz>
+? Which object does <b>not</b> transform as a tensor?
++ The connection coefficients $\Gamma^k{}_{ij}$
+- The metric $g_{\mu\nu}$
+- The torsion $T^c{}_{ab}$
+- The Riemann tensor
+> $\Gamma$ picks up an inhomogeneous term under coordinate changes.
+? The Levi-Civita connection is the unique connection that is
++ torsion-free and metric compatible
+- flat and torsion-free
+- metric compatible with non-zero torsion
+- defined without a metric
+> That is the fundamental theorem of Riemannian geometry.
+? How many independent components does Riemann have in 4 dimensions?
++ 20
+- 10
+- 40
+- 256
+> $n^2(n^2-1)/12=20$.
+? A cylinder embedded in $\mathbb R^3$ is
++ intrinsically flat, extrinsically curved
+- intrinsically curved
+- flat in both senses
+- not a manifold
+> It can be unrolled onto a plane without stretching.
+? Negative sectional curvature means initially parallel geodesics
++ diverge
+- converge
+- stay equidistant
+- are impossible
+> $w''=-Kw$ with $K<0$ grows.
+? Which tensor vanishes identically in 3 dimensions?
++ Weyl
+- Ricci
+- Riemann
+- Metric
+> Riemann has 6 components there, all carried by Ricci.
+? Under a coordinate change, covector components transform with
++ $\pd x^i/\pd y^j$
+- $\pd y^i/\pd x^j$
+- the metric
+- no Jacobian
+> Lower indices use the inverse Jacobian.
+</quiz>
+<cards>
+Chart || A pair $(U,\varphi)$ with $\varphi$ a homeomorphism from $U$ onto an open set of $\mathbb R^n$.
+Diffeomorphism || A smooth bijection with smooth inverse.
+Tangent vector || A linear derivation on smooth functions at $p$; equivalently an equivalence class of curves.
+One-form || A smooth covector field.
+Signature || Numbers of positive and negative eigenvalues of $g$.
+Pushforward / pullback || Vectors move forward with the Jacobian; covectors move back with its transpose.
+Lie bracket || $[\vb u,\vb v]=\vb u\vb v-\vb v\vb u$; measures non-commutation of flows.
+Torsion || $\nabla_{\vb u}\vb v-\nabla_{\vb v}\vb u-[\vb u,\vb v]$.
+Geodesic || Curve that parallel transports its own tangent.
+Holonomy || Net change of a vector after parallel transport round a loop.
+Weyl tensor || Trace-free part of Riemann; conformally invariant.
+Einstein tensor || $G^{\mu\nu}=R^{\mu\nu}-\tfrac12Rg^{\mu\nu}$, divergence free.
+</cards>

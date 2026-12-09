@@ -1,0 +1,359 @@
+<chapter title="Differential geometry" pages="35–104">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>It builds the language of GR layer by layer. Each layer adds one new ability.</p>
+<fig name="ladder">The ladder of structures. Spacetime in GR uses every rung.</fig></div>
+<div class="box margin"><p class="bt">Marking in the notes (p. 35)</p><p>"Differential Geometry" is circled: this is the toolbox chapter.</p></div>
+
+<h2 id="s3-map">Chapter 3 mind map</h2>
+<p>The whole chapter on one page. Select any entry to go to where it is explained. Use <b>recall mode</b> to hide the details so that each branch can be self-tested.</p>
+<mindmap>
+= Differential geometry :: A language for curved spaces that never needs an outside embedding
+# Spaces @@ s3-1
+- Topology: open sets, continuity @@ s3-1
+- Manifold: locally like $\mathbb R^n$ @@ s3-2
+- Smooth atlas and transition maps @@ s3-3
+# Vectors and tensors @@ s3-4
+- Vectors are derivations, basis $\pd_\mu$ @@ s3-4
+- Covectors, basis $\d x^\mu$ @@ s3-5
+- Tensors are multilinear maps @@ s3-6
+- One Jacobian per index @@ s3-6
+# Metric @@ s3-7
+- $\d s^2=g_{ij}\,\d x^i\d x^j$ @@ s3-7
+- Lengths, angles, causal type @@ s3-7
+- Raises and lowers indices @@ s3-7
+- Euclidean space as a special case @@ s3-8
+# Connection @@ s3-9
+- Covariant derivative, $\Gamma^k{}_{ij}$ @@ s3-9
+- Parallel transport @@ s3-9-1
+- Geodesics $\nabla_{\dot\gamma}\dot\gamma=0$ @@ s3-9-2
+- Levi-Civita: no torsion, keeps the metric @@ s3-9-3
+# Curvature @@ s3-10
+- Riemann: derivatives fail to commute @@ s3-10-2
+- Geodesic deviation @@ s3-10-3
+- Vector rotation around loops @@ s3-10-4
+- Flat exactly when Riemann vanishes @@ s3-10-6
+# Parts of the curvature @@ s3-10-7
+- Sectional curvature @@ s3-10-5
+- Ricci tensor and scalar @@ s3-10-7
+- Weyl: the trace-free part @@ s3-10-7
+- Bianchi: $\nabla_\mu G^{\mu\nu}=0$ @@ s3-10-8
+* Structure is added one layer at a time, and each layer allows a new question to be asked.
+* Anything physical must not depend on the coordinates.
+* Curvature is intrinsic: it can be measured from inside the space.
+</mindmap>
+<flow title="How the argument runs">
+a: Smooth manifold: coordinates and calculus @@ s3-3
+b: Tangent and cotangent spaces, tensors @@ s3-4
+c: Metric: measure @@ s3-7
+d: Connection: compare vectors at different points @@ s3-9
+e*: Levi-Civita connection fixed by the metric @@ s3-9-3
+f: Geodesics @@ s3-9-2
+g*: Riemann curvature @@ s3-10-2
+a > b
+b > c
+b > d
+c > e
+d > e
+e > f
+e > g
+</flow>
+
+<h2 id="s3-1">3.1 Topological spaces</h2>
+<p>In calculus, continuity was defined for real functions with limits and $\varepsilon$–$\delta$ arguments. <b>Topology</b> generalises it to spaces with no notion of distance. A topological space has the minimum structure needed to talk about continuity. GR models spacetime as a differentiable manifold, and "differentiable" presupposes "continuous", so topology is the starting point.</p>
+<div class="box def"><p class="bt">Definition: topological space</p><p>A <b>topological space</b> $(X,\tau)$ is a set $X$ with a collection $\tau$ of subsets of $X$, called <b>open sets</b>, such that:</p>
+<ol><li>$\varnothing\in\tau$ and $X\in\tau$;</li>
+<li>any union of open sets is open: $\{O_i\}_{i\in I}\subseteq\tau\Rightarrow\bigcup_{i\in I}O_i\in\tau$;</li>
+<li>any <i>finite</i> intersection of open sets is open: $\{O_i\}_{i=1}^n\subseteq\tau\Rightarrow\bigcap_{i=1}^nO_i\in\tau$.</li></ol>
+<p>$\tau$ is called an (open-set) <b>topology</b> on $X$.</p></div>
+<p><b>★ Neighbourhood.</b> For $x\in X$, a subset $N\subset X$ is a <b>neighbourhood</b> of $x$ if there is an open $O\in\tau$ with $x\in O\subset N$. If $N$ is itself open it is an <i>open neighbourhood</i>.</p>
+<p><b>Closed set.</b> $C\subset X$ is <b>closed</b> if its complement $X\setminus C$ is open. $\varnothing$ and $X$ are both open and closed ("clopen"). Note that "closed" does not mean "not open".</p>
+<nota>
+$\in,\ \subset,\ \subseteq$ :: element of; subset of :: basic set language
+$\varnothing$ :: the empty set :: always open and closed
+$\bigcup,\ \bigcap,\ X\setminus C$ :: union, intersection, complement of $C$ in $X$ :: operations the axioms refer to
+$\mathbb R,\ \mathbb R^n$ :: real numbers; ordered $n$-tuples of reals :: the model space for coordinates
+</nota>
+<p><b>Examples.</b></p>
+<ul><li>$X=\{1,2,3\}$ with $\tau=\{\varnothing,\{1\},\{2,3\},X\}$ is a topological space.</li>
+<li><b>Trivial topology</b> $\tau=\{\varnothing,X\}$: the smallest possible; each point's only neighbourhood is $X$.</li>
+<li><b>Discrete topology</b> $\tau=\mathcal P(X)$ (the power set: all subsets): every set is open and closed, and $\{x\}$ is an open neighbourhood of $x$.</li></ul>
+<p>Every other topology on $X$ lies between these two, ordered by inclusion of open sets.</p>
+<p><b>Proposition.</b> In any topological space, (1) any intersection of closed sets is closed; (2) a finite union of closed sets is closed.</p>
+<details class="deriv"><summary>Proof (De Morgan's laws)</summary><p>$X\setminus\bigcap_iC_i=\bigcup_i(X\setminus C_i)$, a union of open sets, hence open. $X\setminus\bigcup_{i=1}^nC_i=\bigcap_{i=1}^n(X\setminus C_i)$, a finite intersection of open sets, hence open.</p></details>
+<h4>Metric spaces</h4>
+<p>If a distance $d(x,y)$ makes sense, $(X,d)$ is a <b>metric space</b> and elements of $X$ are called points (for example $\mathbb R^n$ with Euclidean distance). Open sets are built from <b>open balls</b> with centre $a$ and radius $r\in\mathbb R_+$:</p>
+$$B_r(a)=\{x\in X\mid d(a,x)<r\}$$
+<p>$N$ is a neighbourhood of $x$ if it contains some $B_r(x)$. The resulting topology is the <b>metric topology</b>; on $\mathbb R^n$ it is the <b>standard topology</b>.</p>
+<fig name="opensets">An open set contains a small ball around each of its points. The boundary points of a closed disk do not have this property.</fig>
+<div class="box def"><p class="bt">Definition: continuity</p><p>$f:X\to Y$ is <b>continuous</b> if for every open $U\subset Y$ the preimage $f^{-1}(U)$ is open in $X$. Equivalently, preimages of closed sets are closed. For metric spaces this reduces to the $\varepsilon$–$\delta$ definition.</p></div>
+<p><b>Equivalent characterisations:</b> (1) $f$ is continuous; (2) preimages of open sets are open; (3) preimages of closed sets are closed; (4) $f$ is continuous at every $x$: for every neighbourhood $V$ of $f(x)$ there is a neighbourhood $U$ of $x$ with $f(U)\subset V$.</p>
+<p><b>Examples.</b> From $\mathbb R$ (discrete) to $\mathbb R$ (standard) <i>every</i> function is continuous. From $\mathbb R$ (standard) to $\mathbb R$ (trivial) the notes state that only constant functions are continuous.</p>
+<div class="box check"><p class="bt">Check this in the notes (p. 37, second example)</p><p>If the <i>target</i> carries the trivial topology, the only open sets are $\varnothing$ and $Y$, whose preimages $\varnothing$ and $X$ are always open, so <b>every</b> function is continuous. "Only constants are continuous" is true for the reverse arrangement with a suitable pair, e.g. from $\mathbb R$ (standard) to $\mathbb R$ (<b>discrete</b>), because $\mathbb R$ is connected.</p></div>
+<details class="adv"><summary>Advanced material: interior, closure, boundary, bases</summary>
+<ul><li><b>Interior</b> ${\rm int}(A)$: the largest open set inside $A$.</li><li><b>Closure</b> $\overline A$: the smallest closed set containing $A$.</li><li><b>Boundary</b> $\pd A=\overline A\setminus{\rm int}(A)$.</li></ul>
+<p>These formalise "inside", "on the edge", "outside".</p>
+<p>A collection $\mathcal B$ is a <b>basis</b> for a topology if (1) every $x$ lies in some $B\in\mathcal B$, and (2) if $x\in B_1\cap B_2$ there is $B_3\in\mathcal B$ with $x\in B_3\subset B_1\cap B_2$. The generated topology consists of all unions of basis elements. Open balls form a basis of the standard topology.</p></details>
+<p><b>Beyond metric spaces.</b> Not every topology comes from a distance: unions of half-open intervals $[a,b)$ give the <i>lower limit topology</i> on $\mathbb R$, which no metric induces. Topology is the most general setting for continuity and convergence.</p>
+
+<h2 id="s3-2">3.2 Topological manifolds</h2>
+<p>The basic objects of differential geometry are <b>manifolds</b>. <mark>One crucial property of manifolds is that they are locally similar to Euclidean space.</mark> We assign coordinates to small regions by <mark>mapping those regions to patches of Euclidean space</mark>, as an atlas of flat maps describes the globe.</p>
+<div class="box def"><p class="bt">Definition: homeomorphism</p><p>$f:X\to Y$ is a <b>homeomorphism</b> if (1) $f$ is a bijection (one-to-one and onto), (2) $f$ is continuous, (3) $f^{-1}$ is continuous. In short: <mark>a bijective map that is continuous with a continuous inverse</mark>. Then $X$ and $Y$ are <i>homeomorphic</i> (topologically equivalent), written $X\simeq Y$. The word comes from Greek for "similar form" (Poincaré, 1895).</p></div>
+<p><b>★ Examples.</b></p>
+<ul><li>Every open interval $(a,b)$ is homeomorphic to $\mathbb R$: $f(x)=\dfrac{x-a}{b-a}$ maps it to $(0,1)$ and $g(x)=\tan(\pi x-\pi/2)$ maps $(0,1)$ to $\mathbb R$, so $g\circ f$ does the job.</li>
+<li><b>Stereographic projection</b> is a homeomorphism between $\mathbb R^2$ and the sphere $S^2$ with one point removed.</li></ul>
+<div class="box margin"><p class="bt">Handwritten example (pp. 38–39)</p><p>$f:\mathbb R\to\mathbb R$, $f(x)=3x+2$ is continuous and bijective, with $f^{-1}(y)=(y-2)/3$ continuous, so it is a homeomorphism. Also $V=(0,1)$, $W=\mathbb R$, $f(x)=\tan\!\big(\pi(x-\tfrac12)\big)$.</p></div>
+<fig name="stereo">Stereographic projection: draw a line from the north pole through a point of the sphere; where it meets the plane is the image. Only the north pole itself has no image.</fig>
+<p><b>Local homeomorphism.</b> $f:X\to Y$ is a local homeomorphism if every $x$ has an open $U$ with $f(U)$ open and $f|_U:U\to f(U)$ a homeomorphism. It preserves local structure, not global: $f(t)=(\cos t,\sin t)$ wraps $\mathbb R$ around the circle $S^1$ and is a local, not global, homeomorphism.</p>
+<h4>★ Locally Euclidean spaces, charts and atlases</h4>
+<p>$X$ is <b>locally $n$-Euclidean</b> <mark>if every point $p\in X$ has a neighbourhood $U$ and a homeomorphism $\varphi:U\to V$ onto an open subset $V\subset\mathbb R^n$</mark> ($n>0$).</p>
+<ul><li>$(U,\varphi)$ is a <b>chart</b>;</li><li>$U$ is a coordinate neighbourhood (patch);</li><li>$\varphi$ is a coordinate map (coordinate system) on $U$;</li><li>the chart is <i>centred</i> at $p$ if $\varphi(p)=(0,\ldots,0)$;</li><li>a collection $\mathcal A=\{(U_\alpha,\varphi_\alpha)\}$ of charts covering $X$ ($\bigcup_\alpha U_\alpha=X$) is an <b>atlas</b>.</li></ul>
+<fig name="atlas">Figs. 3.1 and 3.2 of the notes combined: two overlapping patches of the manifold, their images in $\mathbb R^n$, and the transition map between the two sets of coordinates.</fig>
+<p><b>Transition map.</b> If $U_\alpha\cap U_\beta\neq\varnothing$:</p>
+$$@Transition map@ \tau_{\alpha,\beta}=\varphi_\beta\circ\varphi_\alpha^{-1}:\ \varphi_\alpha(U_\alpha\cap U_\beta)\to\varphi_\beta(U_\alpha\cap U_\beta)$$
+<p>It is itself a homeomorphism and represents a <b>change of coordinates</b>.</p>
+<div class="box margin"><p class="bt">Handwritten summary (p. 39)</p><p><b>Manifold:</b> locally Euclidean; $\varphi:U\to V\subset\mathbb R^n$ a homeomorphism.</p></div>
+<div class="box def"><p class="bt">Definition: topological manifold</p><p>A locally $n$-Euclidean space is a <b>topological $n$-manifold</b> if it is also <b>Hausdorff</b> and <b>second-countable</b>.</p></div>
+<p>These two conditions make the space well-behaved enough for analysis. In particular they guarantee it is <i>metrisable</i>: some distance function reproduces its topology. For physics we simply assume them.</p>
+<details class="adv"><summary>Advanced material: Hausdorff and second-countable</summary>
+<p><b>Hausdorff ($T_2$):</b> any two distinct points have disjoint open neighbourhoods. <b>Second-countable:</b> there is a countable basis $\mathcal B\subset\tau$ (in $\mathbb R^n$: balls with rational centres and radii). <b>Urysohn's theorem:</b> every Hausdorff, second-countable, regular space is metrisable.</p></details>
+<p><b>Dimension.</b> <mark>$M$ has dimension $n$ if each chart $(U,\varphi)$ of an atlas maps $U$ homeomorphically onto an open subset of $\mathbb R^n$.</mark> $n$ is unique on each connected component.</p>
+<p><b>Connected.</b> $M$ is connected if it is not the union of two disjoint non-empty open sets. $\mathbb R^2\sqcup\mathbb R^2$ (two separate planes) is a disconnected 2-manifold.</p>
+<p><b>Manifolds with boundary</b> are locally like open subsets of the half-space $\mathbb R^n_+=\{x\in\mathbb R^n\mid x^n\ge0\}$. They matter for integration and Stokes' theorem.</p>
+<h4>Example: the circle $S^1$</h4>
+<p>With $x^2+y^2=1$, four charts form an atlas: $\varphi_{\rm top}(P)=x$ ($y>0$), $\varphi_{\rm bottom}(P)=x$ ($y<0$), $\varphi_{\rm right}(P)=y$ ($x>0$), $\varphi_{\rm left}(P)=y$ ($x<0$). In the first quadrant:</p>
+$$\tau_{\rm top,right}(x)=\varphi_{\rm right}\big[\varphi_{\rm top}^{-1}(x)\big]=\sqrt{1-x^2},\qquad\tau_{\rm right,top}(y)=\sqrt{1-y^2}$$
+<fig name="circle">Four charts on the circle. Each projects an open half-circle onto an interval; where two overlap, the transition map converts one coordinate to the other.</fig>
+<div class="cols"><div class="box tip"><p class="bt">Manifolds by dimension</p><ul><li>0D: a point</li><li>1D: line, circle, parabola</li><li>2D: plane, sphere, hyperboloid</li><li>3D: $\mathbb R^3$, 3-sphere $S^3$, 3-torus $T^3$, 3-hyperboloid</li></ul></div>
+<div class="box check no-flag"><p class="bt">★ Spaces that are <i>not</i> manifolds</p><ul><li><b>Figure eight:</b> near the crossing it looks like an X, with four directions instead of two.</li><li><b>Cone</b> (as marked in the annotated notes): the notes say the neighbourhood of the tip is not like $\mathbb R^2$.</li><li><b>Mixed dimensions</b> (a disk with a line segment attached).</li><li><b>Two spheres touching</b> at one point.</li></ul></div></div>
+<div class="box check"><p class="bt">Check this in the notes (cone)</p><p>A single cone, tip included, <i>is</i> homeomorphic to the plane (flatten it by projecting straight down), so it is a topological manifold. What fails at the tip is <b>smoothness</b> as a surface embedded in $\mathbb R^3$. A <i>double</i> cone, like a lightcone, is not a manifold at the vertex.</p></div>
+<p>Topological manifolds give continuity, open sets and coordinate changes, but not derivatives. For that, all transition maps must also be differentiable.</p>
+
+<h2 id="s3-3">3.3 Smooth manifolds</h2>
+<p>Mechanics solves differential equations, so physics needs calculus on manifolds. A <b>smooth manifold</b> looks locally like $\mathbb R^n$ and supports calculus: circles, parabolas, spheres, tori, hyperboloids.</p>
+<div class="box def"><p class="bt">★ Definition: diffeomorphism</p><p>For open $U\subset\mathbb R^n$, $V\subset\mathbb R^m$, <mark>$f:U\to V$ is <b>smooth</b> (or $C^\infty$) if all its component functions have continuous partial derivatives of all orders. If in addition $f$ is bijective and $f^{-1}$ is smooth, $f$ is a <b>diffeomorphism</b>.</mark> Every diffeomorphism is a homeomorphism.</p></div>
+<p><b>Smooth compatibility.</b> Charts $(U,\varphi)$, $(V,\psi)$ are smoothly compatible if $U\cap V=\varnothing$ or $\psi\circ\varphi^{-1}:\varphi(U\cap V)\to\psi(U\cap V)$ is a diffeomorphism. Then functions look smooth in one chart exactly when they do in the other.</p>
+<p><b>Smooth atlas and structure.</b> An atlas is smooth if all pairs of charts are compatible. Two smooth atlases are equivalent if their union is smooth. A <b>smooth structure</b> is a maximal smooth atlas; a <b>smooth (differentiable) manifold</b> is a manifold with one.</p>
+<p><b>Smooth map.</b> $F:M\to N$ is smooth if for all charts with $F(U)\subseteq V$ the coordinate representation is smooth:</p>
+$$\psi\circ F\circ\varphi^{-1}:\ \varphi(U)\to\psi(V)$$
+<ul><li>The definition does not depend on the charts chosen, since transition maps are smooth.</li><li>In $\mathbb R^n$ it reduces to the usual one.</li><li>Smooth maps are the structure-preserving maps ("morphisms") of smooth manifolds.</li></ul>
+
+<h2 id="s3-4">3.4 Tangent space</h2>
+<p>In $\mathbb R^n$, the <b>directional derivative</b> of $f$ at $\vb p$ along $\vb v$ is</p>
+$$@Directional derivative@ D_{\vb v}f(\vb p)=\frac{\d}{\d\lambda}f(\vb p+\lambda\vb v)\Big|_{\lambda=0}=\sum_{i=1}^nv^i\frac{\pd f}{\pd x^i}\Big|_{\vb p}=\vb v\cdot\nabla f(\vb p)\tag{3.1}$$
+<p>It measures how $f$ changes for a tiny step along $\vb v$. On a <b>curved</b> manifold the expression $p+\lambda\vb v$ is meaningless: points are not vectors (which is why $p$ is not bold). But "differentiating in a direction" still makes sense. So we <i>define</i> a tangent vector by what it does: a <b>derivation</b>, a linear map on smooth functions obeying the Leibniz rule</p>
+$$@Leibniz rule@ \vb v(fg)=f(p)\,\vb v(g)+g(p)\,\vb v(f)\tag{3.2}$$
+<p><b>Smooth path.</b> A smooth map $\gamma:I\to M$ on an open interval $I\subset\mathbb R$; it passes through $p$ if $\gamma(\lambda_0)=p$. Example: a person’s position on Earth during a day.</p>
+<h4>Tangent vectors from paths</h4>
+<p>Let $f:M\to\mathbb R$ be smooth (say, temperature at each point). Then $f\circ\gamma$ (temperature along the path as a function of time) is an ordinary function with an ordinary derivative.</p>
+<fig name="tangentmap">Fig. 3.3 of the notes redrawn as a commutative diagram: going $I\to M\to\mathbb R$ gives the same number as going through coordinates, $I\to\mathbb R^n\to\mathbb R$.</fig>
+<details class="deriv" open><summary>Step by step: from a path to a differential operator</summary>
+<p><b>1.</b> Insert the identity $\varphi^{-1}\circ\varphi$ for a chart around $p$: $f\circ\gamma=(f\circ\varphi^{-1})\circ(\varphi\circ\gamma)=F\circ G$, where</p>
+$$G=\varphi\circ\gamma:\lambda\mapsto(x^1(\lambda),\ldots,x^n(\lambda))\tag{3.3}$$
+$$F=f\circ\varphi^{-1}:(x^1,\ldots,x^n)\mapsto f(\varphi^{-1}(x))\tag{3.4}$$
+<p>$G$ gives the traveller's latitude and longitude at time $\lambda$; $F$ gives the temperature at given coordinates.</p>
+<p><b>2.</b> Both are ordinary functions, so apply the chain rule:</p>
+$$\frac{\d(f\circ\gamma)}{\d\lambda}\Big|_{\lambda_0}=\sum_{i=1}^n\frac{\pd F}{\pd x^i}\Big|_{\varphi(p)}\frac{\d x^i}{\d\lambda}\Big|_{\lambda_0}=\sum_{i=1}^nv^i\frac{\pd F}{\pd x^i}\Big|_{\varphi(p)}\tag{3.5}$$
+<p><b>3.</b> The coefficients are the <b>coordinate velocity</b> of the curve:</p>
+$$v^i:=\frac{\d x^i}{\d\lambda}\Big|_{\lambda_0}\tag{3.6}$$
+<p><b>4.</b> The left side of (3.5) does not know about coordinates, so the right side cannot either. Define the operator $\vb v$, the <b>tangent vector</b> to $\gamma$ at $p$:</p>
+$$@Tangent vector@ \vb v(f):=\sum_iv^i\frac{\pd F}{\pd x^i}\Big|_{\varphi(p)}=\frac{\d(f\circ\gamma)}{\d\lambda}\Big|_{\lambda_0}\tag{3.7}$$</details>
+<p>$\vb v(f)$ is the rate of change of $f$ along the path: how fast the temperature changes for a walker passing through $p$. Different paths can give the same operator; they represent the same tangent vector, labelled by $v^i=\dot x^i(\lambda_0)$.</p>
+<h4>Tangent vectors as derivations (coordinate-free)</h4>
+<p>Curves $\gamma_1,\gamma_2$ through $p$ at the same $\lambda_0$ are <i>equivalent at $p$</i> if for every smooth $f$</p>
+$$\frac{\d}{\d\lambda}(f\circ\gamma_1)\Big|_{\lambda_0}=\frac{\d}{\d\lambda}(f\circ\gamma_2)\Big|_{\lambda_0}\tag{3.8}$$
+<p>A <b>tangent vector</b> is an equivalence class of such curves. Each class defines a linear map</p>
+$$\vb v:C^\infty(M)\to\mathbb R,\qquad f\mapsto\frac{\d}{\d\lambda}(f\circ\gamma)\Big|_{\lambda_0}\tag{3.9}$$
+<p>satisfying $\vb v(fg)=\vb v(f)g(p)+f(p)\vb v(g)$ (3.10). So a tangent vector is either, equivalently, a <i>direction of curves</i> (geometric) or a <i>derivation</i> (algebraic).</p>
+<div class="box def"><p class="bt">Definition: tangent space $T_pM$</p><p>The set of all first-order linear differential operators at $p$ is a vector space, the <b>tangent space</b> at $p$.</p></div>
+<details class="deriv"><summary>Proof that $T_pM$ is a vector space</summary>
+<p>Define $(a\vb v_1+b\vb v_2)(f)=a\vb v_1(f)+b\vb v_2(f)$.</p>
+<p><b>Linearity:</b> $(a\vb v_1+b\vb v_2)(f+g)=a[\vb v_1f+\vb v_1g]+b[\vb v_2f+\vb v_2g]=(a\vb v_1+b\vb v_2)f+(a\vb v_1+b\vb v_2)g$.</p>
+<p><b>Leibniz:</b> each $\vb v_i$ obeys it, so $(a\vb v_1+b\vb v_2)(fg)=f(p)(a\vb v_1+b\vb v_2)g+g(p)(a\vb v_1+b\vb v_2)f$. Closure under addition and scaling holds, as do the vector-space axioms.</p></details>
+<p>With coordinates $(x^1,\ldots,x^n)$ around $p$, a basis of $T_pM$ is</p>
+$$@Coordinate basis@ \vb e_i=\frac{\pd}{\pd x^i}\qquad\text{and}\qquad\vb v=v^i\vb e_i\tag{3.11, 3.12}$$
+<p>$\{\vb e_i\}$ is the <mark><b>coordinate-induced basis</b></mark> at $p$.</p>
+<nota>
+$p\in M$ :: a point of the manifold :: not a vector
+$C^\infty(M)$ :: all smooth real functions on $M$ :: what tangent vectors act on
+$T_pM$ :: tangent space at $p$, dimension $n$ :: where velocities live
+$\vb e_i=\pd/\pd x^i=\pd_i$ :: coordinate basis vectors :: "move along $x^i$, hold the other coordinates fixed"
+$v^i$ :: components in that basis :: numbers that change with coordinates
+$\circ$ :: composition, $(f\circ g)(x)=f(g(x))$ :: how maps are chained
+</nota>
+<div class="box example"><p class="bt">Example: a tangent vector on the sphere $S^2$</p>
+<p>Chart $(\theta,\phi)$: colatitude $\theta\in[0,\pi]$, longitude $\phi\in[0,2\pi)$. Walk east along the equator: $G(\lambda)=(\theta,\phi)=(\pi/2,\lambda)$, $\lambda\in(0,\pi/3)$. At $\lambda_0=\pi/4$:</p>
+$$\vb v=\frac{\d\theta}{\d\lambda}\pd_\theta+\frac{\d\phi}{\d\lambda}\pd_\phi=\pd_\phi\Big|_{(\pi/2,\pi/4)},\qquad(v^\theta,v^\phi)=(0,1)$$
+<p>Act on the function with $F=\sin\theta\cos\phi$:</p>
+$$\vb v(f)=\frac{\pd F}{\pd\phi}=-\sin\theta\sin\phi\Big|_{(\pi/2,\pi/4)}=-\frac{\sqrt2}{2}$$
+<p>That is the rate of change of $f$ for eastward motion through $p$.</p></div>
+<h4>Tangent bundle and vector fields</h4>
+<p>All tangent spaces together form the <b>tangent bundle</b>:</p>
+$$TM=\bigsqcup_{p\in M}T_pM=\{(p,\vb v)\mid p\in M,\ \vb v\in T_pM\}$$
+<p>A <b>vector field</b> smoothly assigns a vector $\vb v_p\in T_pM$ to each $p\in U\subset M$ (a smooth section of $TM$). The space of smooth vector fields is $\mathfrak X(M)$.</p>
+<h4>Coordinate transformations</h4>
+<p>For overlapping coordinates $y^i=y^i(x)$ and $x^i=x^i(y)$, the two <b>Jacobian matrices</b> $\pd y^i/\pd x^j$ and $\pd x^i/\pd y^j$ are inverses:</p>
+$$\frac{\pd y^i}{\pd x^k}\frac{\pd x^k}{\pd y^j}=\delta^i{}_j\tag{3.13}$$
+<details class="deriv" open><summary>Step by step: how bases and components transform</summary>
+<p><b>1. Chain rule</b> (3.14): $\dfrac{\pd}{\pd y^i}=\dfrac{\pd x^j}{\pd y^i}\dfrac{\pd}{\pd x^j}$ and $\dfrac{\pd}{\pd x^i}=\dfrac{\pd y^j}{\pd x^i}\dfrac{\pd}{\pd y^j}$.</p>
+<p><b>2. Bases</b> (3.15): $\vb e^{(y)}_i=\dfrac{\pd x^j}{\pd y^i}\vb e^{(x)}_j$ ($i$ labels the new basis, $j$ the old).</p>
+<p><b>3. The vector itself is intrinsic</b> (3.16): $\vb v=v^i_{(x)}\vb e^{(x)}_i=v^i_{(y)}\vb e^{(y)}_i$.</p>
+<p><b>4. Substitute</b> (3.17): $\vb v=v^i_{(x)}\dfrac{\pd y^j}{\pd x^i}\vb e^{(y)}_j$.</p>
+<p><b>5. Compare coefficients</b> (3.18–3.19):</p>
+$$@Vector components transformation@ v^i_{(y)}=\frac{\pd y^i}{\pd x^j}v^j_{(x)},\qquad v^i_{(x)}=\frac{\pd x^i}{\pd y^j}v^j_{(y)}\tag{3.19}$$</details>
+<p>Components transform with the Jacobian, basis vectors with its inverse, so that $\vb v$ stays the same.</p>
+<div class="box example"><p class="bt">Example: Cartesian ↔ polar in $\mathbb R^2$</p>
+<p>$x=r\cos\theta$, $y=r\sin\theta$; $r=\sqrt{x^2+y^2}$, $\theta={\rm atan2}(y,x)$.</p>
+$$\frac{\pd(r,\theta)}{\pd(x,y)}=\begin{pmatrix}\cos\theta&\sin\theta\\-\dfrac{\sin\theta}{r}&\dfrac{\cos\theta}{r}\end{pmatrix},\qquad\frac{\pd(x,y)}{\pd(r,\theta)}=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}$$
+<p>Their product is the identity. <b>Basis vectors</b> (transposed matrices, since the basis is written as a column):</p>
+$$\begin{pmatrix}\pd_r\\\pd_\theta\end{pmatrix}=\begin{pmatrix}\cos\theta&\sin\theta\\-r\sin\theta&r\cos\theta\end{pmatrix}\begin{pmatrix}\pd_x\\\pd_y\end{pmatrix},\qquad\begin{pmatrix}\pd_x\\\pd_y\end{pmatrix}=\begin{pmatrix}\cos\theta&-\dfrac{\sin\theta}{r}\\\sin\theta&\dfrac{\cos\theta}{r}\end{pmatrix}\begin{pmatrix}\pd_r\\\pd_\theta\end{pmatrix}$$
+<p><b>Components:</b></p>
+$$\begin{pmatrix}v^r\\v^\theta\end{pmatrix}=\begin{pmatrix}\cos\theta&\sin\theta\\-\dfrac{\sin\theta}{r}&\dfrac{\cos\theta}{r}\end{pmatrix}\begin{pmatrix}v^x\\v^y\end{pmatrix},\qquad\begin{pmatrix}v^x\\v^y\end{pmatrix}=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}\begin{pmatrix}v^r\\v^\theta\end{pmatrix}$$</div>
+<widget name="polar">Drag the point and change the Cartesian vector. Watch the polar basis rotate and stretch, and the components $(v^r,v^\theta)$ change while the arrow stays the same.</widget>
+<div class="box key"><p class="bt">Contravariant and covariant</p><p>Upper-index components transform with $\pd y/\pd x$ and are called <b>contravariant</b> (opposite to the basis). Lower-index components transform with $\pd x/\pd y$, like the basis, and are <b>covariant</b>. Contracting one upper with one lower index, as in $v^i\vb e_i$, gives an invariant; the index is "saturated" or "contracted".</p></div>
+
+<h2 id="s3-5">3.5 Cotangent vectors</h2>
+<p>Near $\vb p\in\mathbb R^n$, a smooth function is approximately linear:</p>
+$$f(\vb p+\vb v)\approx f(\vb p)+\sum_i\frac{\pd f}{\pd x^i}(\vb p)\,v^i\tag{3.20}$$
+<p>The first-order change $df_{\vb p}(\vb v)=\sum_i\dfrac{\pd f}{\pd x^i}(\vb p)v^i$ (3.21) is <i>linear in $\vb v$</i>. So $df_{\vb p}:\mathbb R^n\to\mathbb R$ is a linear map, the <b>differential</b> of $f$ at $\vb p$:</p>
+$$df_{\vb p}=\sum_i\frac{\pd f}{\pd x^i}(\vb p)\,dx^i_{\vb p}\tag{3.22}$$
+<p>where $dx^i_{\vb p}$ simply extracts the $i$-th component: $dx^i_{\vb p}(\vb v)=v^i$.</p>
+<div class="box def"><p class="bt">Definition: dual space</p><p>For a real vector space $V$:</p>
+$$V^*=\{\psi:V\to\mathbb R\mid\psi(a\vb v+b\vb w)=a\psi(\vb v)+b\psi(\vb w)\}$$
+<p>Its elements are <b>linear functionals</b> or <b>covectors</b>. $V^*$ is a vector space with $\dim V^*=\dim V$.</p></div>
+<p><b>Cotangent space.</b> The <mark>dual of the tangent space $T_pM$ is the cotangent space $T_p^*M$</mark>; its elements are cotangent vectors, written with a tilde ($\tilde\omega,\tilde\sigma$).</p>
+<div class="box def"><p class="bt">Lemma: dual basis</p><p>Given a basis $\{\vb e_i\}$ of $T_pM$, there is a unique family $\{\tilde\omega^i\}\subset T_p^*M$ with</p>
+$$@Dual basis@ \tilde\omega^i(\vb e_j)=\delta^i{}_j\tag{3.23}$$</div>
+<details class="deriv"><summary>Proof of existence, independence and uniqueness</summary>
+<p><b>Existence:</b> define $\tilde\omega^i$ on the basis by (3.23) and extend linearly: $\tilde\omega^i(\vb v)=\tilde\omega^i(v^j\vb e_j)=v^j\tilde\omega^i(\vb e_j)=v^i$ (3.24).</p>
+<p><b>Independence:</b> if $a_i\tilde\omega^i=0$, apply to $\vb e_j$: $a_i\delta^i{}_j=a_j=0$. So the $n$ covectors form a basis.</p>
+<p><b>Uniqueness:</b> if $\tilde\eta^i(\vb e_j)=\delta^i{}_j$ too, then $\tilde\eta^i(\vb v)=v^j\delta^i{}_j=v^i=\tilde\omega^i(\vb v)$.</p></details>
+<p>Any covector is $\tilde\sigma=\sigma_i\tilde\omega^i$ (3.25), and the <b>pairing</b> (contraction) is</p>
+$$@Pairing of covector and vector@ \tilde\sigma(\vb v)=\sigma_i\,\tilde\omega^i(\vb v)=\sigma_iv^i\tag{3.26}$$
+<h4>Coordinate basis of the cotangent space</h4>
+<p>For smooth $f:M\to\mathbb R$ define the covector $\widetilde{df}_p$ by</p>
+$$@Differential of a function@ \widetilde{df}_p(\vb v):=\vb v(f)\tag{3.27}$$
+<details class="deriv" open><summary>Step by step: $dx^i$ is the dual basis</summary>
+<p>Take $f=x^i$. By (3.27) and (3.7): $\widetilde{dx}^i_p(\pd_j)=\dfrac{\pd(x^i\circ\varphi^{-1})}{\pd x^j}$ (3.28). But $x^i\circ\varphi^{-1}$ just picks out the $i$-th coordinate (3.29), so</p>
+$$\widetilde{dx}^i_p\!\left(\frac{\pd}{\pd x^j}\right)=\frac{\pd x^i}{\pd x^j}=\delta^i{}_j\tag{3.30}$$
+<p>This is the duality relation, and the dual basis is unique. So the coordinate differentials <i>are</i> the dual basis (3.31). From now on drop the tilde: $dx^i_p$.</p></details>
+<p>Then $\widetilde{df}_p(\vb v)=v^i\,\pd F/\pd x^i$ (3.32), so</p>
+$$\widetilde{df}_p=\frac{\pd F}{\pd x^i}\Big|_{\varphi(p)}dx^i_p\tag{3.33}$$
+<p>This is the geometric, coordinate-independent version of $df=\frac{\pd f}{\pd x^i}dx^i$ (3.34).</p>
+<h4>Transformation of covectors</h4>
+$$dy^i=\frac{\pd y^i}{\pd x^j}dx^j,\qquad dx^i=\frac{\pd x^i}{\pd y^j}dy^j\tag{3.35}$$
+<p>The dual bases transform this way (3.36), opposite to the vector bases, and the components must compensate:</p>
+$$@Covector components transformation@ \sigma^{(y)}_j=\frac{\pd x^i}{\pd y^j}\sigma^{(x)}_i\tag{3.37}$$
+<p>so that $\sigma^{(x)}_i\tilde\omega^i_{(x)}=\sigma^{(y)}_j\tilde\omega^j_{(y)}$.</p>
+<div class="box tip"><p class="bt">A word on words</p><p>"Contravariant" and "covariant" describe <i>components</i>, not the objects. "Covariant vector" is old language: tangent and cotangent vectors are elements of $T_pM$ and $T_p^*M$ and are invariant.</p></div>
+<p><b>Cotangent bundle and one-forms.</b> $T^*M=\bigsqcup_pT_p^*M$. A <b>differential one-form</b> smoothly assigns a covector to each point: <mark>a one-form is a smooth covector field</mark>.</p>
+<h4>Analogy: the hiker and the differential</h4>
+<p>A hiker walks on a spherical Earth. All velocities possible at $p$ form the tangent plane $T_pS^2$. Let $f$ be elevation. Walking with velocity $\vb v$, the hiker climbs at the rate $\widetilde{df}_p(\vb v)=\vb v(f)$.</p>
+<ul><li><mark>At each point the differential assigns a real number to each tangent vector</mark>: it is a linear functional, an element of $T^*_pS^2$. It <mark>captures how steeply $f$ rises in different directions</mark>: a slope detector.</li>
+<li>Level sets $f={\rm const}$ are contour lines. Along them $\widetilde{df}(\vb v)=0$. The direction of steepest ascent is orthogonal (using the metric) to the contour.</li>
+<li>Picture $\widetilde{df}_p$ as equally spaced parallel lines (in $n$ dimensions, parallel hyperplanes) in the tangent plane. $\widetilde{df}_p(\vb v)$ counts how many lines the arrow crosses: negative if it points toward decreasing $f$.</li></ul>
+<p>In short: the tangent vector says <mark>which way the motion is heading and how fast</mark>; the covector says <mark>how the elevation changes there</mark>; the pairing is <mark>how rapidly height is gained or lost</mark>.</p>
+<widget name="covector">Rotate and stretch the vector $\vb v$. The value $\tilde\sigma(\vb v)=\sigma_iv^i$ equals the number of level lines the arrow crosses.</widget>
+
+<h2 id="s3-6">3.6 Tensors</h2>
+<p>A <b>tensor of type $(m,n)$</b> at $p$ is a map, linear in every argument,</p>
+$$@Tensor as a multilinear map@ \vb T:\underbrace{T_p^*M\times\cdots\times T_p^*M}_{m}\times\underbrace{T_pM\times\cdots\times T_pM}_{n}\to\mathbb R$$
+<p>It <mark>takes $m$ cotangent vectors and $n$ tangent vectors and returns a real number</mark>.</p>
+<fig name="tensorbox">Fig. 3.5 of the notes: a tensor as a machine with $m+n$ input slots and one numerical output.</fig>
+<p>Vectors are tensors of type $(1,0)$, covectors of type $(0,1)$. Equivalently $\vb T$ is an element of the tensor product space $(T_pM)^{\otimes m}\otimes(T_p^*M)^{\otimes n}$. Its components are its values on basis elements, and it is rebuilt from them:</p>
+$$T^{i_1\cdots i_m}{}_{j_1\cdots j_n}=\vb T(\tilde\omega^{i_1},\ldots,\tilde\omega^{i_m},\vb e_{j_1},\ldots,\vb e_{j_n})\tag{3.38}$$
+$$\vb T=T^{i_1\cdots i_m}{}_{j_1\cdots j_n}\,\vb e_{i_1}\otimes\cdots\otimes\vb e_{i_m}\otimes\tilde\omega^{j_1}\otimes\cdots\otimes\tilde\omega^{j_n}\tag{3.39}$$
+<div class="box check"><p class="bt">Check this in the notes (eq. 3.38)</p><p>The printed right-hand side has the index letters swapped ($\tilde\omega^{j}$ and $\vb e_i$). Upper indices of $T$ must go with the covector slots, as written above.</p></div>
+<nota>
+$\otimes$ :: tensor product, $(\vb a\otimes\vb b)(\tilde\alpha,\tilde\beta)=\tilde\alpha(\vb a)\,\tilde\beta(\vb b)$ :: builds higher-rank objects from vectors and covectors
+$(m,n)$ :: number of upper and lower indices :: fixes how components transform
+$\delta^i{}_j$ :: Kronecker delta :: components of the identity (1,1) tensor
+</nota>
+$$@Tensor transformation law@ T^{i_1\cdots i_m}{}_{j_1\cdots j_n}(y)=\frac{\pd y^{i_1}}{\pd x^{k_1}}\cdots\frac{\pd y^{i_m}}{\pd x^{k_m}}\frac{\pd x^{\ell_1}}{\pd y^{j_1}}\cdots\frac{\pd x^{\ell_n}}{\pd y^{j_n}}\,T^{k_1\cdots k_m}{}_{\ell_1\cdots\ell_n}(x)\tag{3.40}$$
+<p>For type $(1,1)$: $T^i{}_j(y)=\dfrac{\pd y^i}{\pd x^k}\dfrac{\pd x^\ell}{\pd y^j}T^k{}_\ell(x)$ (3.41). One Jacobian per upper index, one inverse Jacobian per lower index.</p>
+<p><b>Tensor fields</b> assign a tensor smoothly to each point. <b>Contraction</b> pairs one upper slot with one lower slot and sums, turning type $(m,n)$ into $(m-1,n-1)$.</p>
+<div class="box example"><p class="bt">Example: transforming a (0,2) tensor to polar coordinates</p>
+<p>In Cartesian coordinates $T_{ij}=\delta_{ij}$. Both indices are lower, so use $\pd(x,y)/\pd(r,\theta)$ twice:</p>
+$$T_{rr}=\cos^2\theta+\sin^2\theta=1,\qquad T_{r\theta}=-r\sin\theta\cos\theta+r\sin\theta\cos\theta=0,\qquad T_{\theta\theta}=r^2$$
+$$T^{(r,\theta)}_{ij}=\begin{pmatrix}1&0\\0&r^2\end{pmatrix}$$</div>
+
+<h2 id="s3-7">3.7 Metric tensor field</h2>
+<p><b>Review.</b> A <i>topological space</i> says which points are "close" using neighbourhoods, with no lengths or angles; stretching, bending and twisting without tearing or gluing change nothing (homeomorphisms). A <i>smooth manifold</i> adds smooth charts, so calculus, vectors and differentials exist; its structure-preserving maps are diffeomorphisms. It has <b>shape without geometry</b>: no way to measure.</p>
+<p>A <b>metric tensor field</b> $\vb g$ changes this. It puts an inner product on every tangent space, giving lengths, angles and distances. It adds <b>rigidity</b>: only deformations preserving $\vb g$ (<i>isometries</i>) leave measurements unchanged. The metric is the manifold's built-in ruler and protractor.</p>
+<div class="box def"><p class="bt">Definition: metric tensor field</p><p>A smooth, symmetric, non-degenerate $(0,2)$ tensor field:</p>
+<ol><li><b>Bilinear:</b> $\vb g(a\vb u+b\vb w,\vb v)=a\,\vb g(\vb u,\vb v)+b\,\vb g(\vb w,\vb v)$, and likewise in the second slot (3.42–3.43);</li>
+<li><b>Symmetric:</b> $\vb g(\vb u,\vb v)=\vb g(\vb v,\vb u)$ (3.44);</li>
+<li><b>Non-degenerate:</b> $\vb g(\vb u,\vb v)=0\ \forall\vb v\Rightarrow\vb u=0$ (3.45).</li></ol></div>
+$$g_{\mu\nu}=\vb g(\vb e_\mu,\vb e_\nu),\qquad\vb g=g_{\mu\nu}\,dx^\mu\otimes dx^\nu\tag{3.46}$$
+$$@Metric inner product@ \vb g(\vb u,\vb v)=g_{\mu\nu}u^\mu v^\nu\tag{3.47}$$
+<p>$g_{\mu\nu}=g_{\nu\mu}$ is a symmetric $n\times n$ matrix varying smoothly with position; (3.47) is coordinate invariant.</p>
+<div class="box example"><p class="bt">Example: different metrics on $\mathbb R^2$</p>
+<p>The same manifold can carry infinitely many geometries. In the basis $\{\pd_x,\pd_y\}$:</p>
+<table class="plain"><thead><tr><th>Name</th><th>$g_{ij}$</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Euclidean</td><td>$\begin{pmatrix}1&0\\0&1\end{pmatrix}$</td><td>ordinary plane, orthonormal Cartesian basis</td></tr>
+<tr><td>Sheared, $|\alpha|<1$</td><td>$\begin{pmatrix}1&\alpha\\\alpha&1\end{pmatrix}$</td><td>still flat; coordinate lines meet at $\arccos\alpha$ instead of $90^\circ$</td></tr>
+<tr><td>Anisotropic</td><td>$\begin{pmatrix}1&0\\0&1+x^2\end{pmatrix}$</td><td>the ruler in $y$ depends on $x$</td></tr>
+<tr><td>Stereographic</td><td>$\dfrac{4}{(1+x^2+y^2)^2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$</td><td>the geometry of the unit sphere; infinity is the missing north pole; genuinely non-Euclidean</td></tr></tbody></table></div>
+<div class="box check"><p class="bt">Check this in the notes (anisotropic metric, p. 60)</p><p>The notes call $\d s^2=\d x^2+(1+x^2)\d y^2$ still Euclidean. It is not flat. For $\d s^2=\d x^2+G(x)\d y^2$ the Gaussian curvature is $K=-\dfrac{1}{\sqrt G}\dfrac{\d^2\sqrt G}{\d x^2}$, which here gives $K=-\dfrac{1}{(1+x^2)^2}\neq0$: a negatively curved surface.</p></div>
+<widget name="metric">Pick a metric. The ellipses show which small displacements have the same true length at each point (a unit "circle" of the metric).</widget>
+<h4>Inner product, norm, angle</h4>
+$$\langle\vb u,\vb v\rangle:=\vb g(\vb u,\vb v)\tag{3.48}$$
+<p>If $\vb g$ is <b>positive definite</b> ($\langle\vb v,\vb v\rangle>0$ for $\vb v\neq0$) it is a <b>Riemannian metric</b>, with norm $\|\vb v\|=\sqrt{\vb g(\vb v,\vb v)}$ and angle</p>
+$$@Angle between vectors@ \cos\theta=\frac{\vb g(\vb u,\vb v)}{\sqrt{\vb g(\vb u,\vb u)}\sqrt{\vb g(\vb v,\vb v)}}=\frac{\vb g(\vb u,\vb v)}{\|\vb u\|\,\|\vb v\|}\tag{3.49}$$
+<p>Vectors are orthogonal if $\vb g(\vb u,\vb v)=0$. If $\vb g$ is non-degenerate but not positive definite it is <b>pseudo-Riemannian</b>: $\vb g(\vb v,\vb v)$ can have either sign or vanish, encoding causal character.</p>
+<p><b>Signature</b> $(p,q)$: numbers of positive and negative eigenvalues. Euclidean $\mathbb R^3$: $(3,0)$. Minkowski: $(3,1)$ in the spacelike convention, $(1,3)$ in the timelike one. Signature $(1,n-1)$ or $(n-1,1)$ makes a <b>Lorentzian manifold</b>, the arena of SR and GR.</p>
+<div class="box check"><p class="bt">Check this in the notes (p. 61)</p><p>Page 61 calls $(1,3)$, the timelike convention, "adopted here". The rest of the course uses mostly plus $(-+++)$, which is $(3,1)$.</p></div>
+<p><b>Time orientation.</b> The timelike vectors at $p$ form two disjoint cones. The metric does not say which is the future. A time orientation is a continuous choice of cone; vectors in it are <i>future-directed</i>. In Minkowski space one picks the cone containing $\pd_t$ (so $v^t>0$). This statement is independent of signature, although the condition for "timelike" is not.</p>
+<p><b>Hyperbolic angle (rapidity difference)</b> between two future-directed timelike vectors:</p>
+$$@Rapidity@ \cosh\Delta\eta:=\frac{|\vb g(\vb u,\vb v)|}{\sqrt{|\vb g(\vb u,\vb u)|}\sqrt{|\vb g(\vb v,\vb v)|}}\tag{3.50}$$
+<p>$\cosh\Delta\eta$ equals the Lorentz factor $\gamma$ of the relative velocity of observers with four-velocities $\vb u,\vb v$. For two spacelike vectors:</p>
+$$\cos\theta:=\frac{S\,\vb g(\vb u,\vb v)}{\sqrt{|\vb g(\vb u,\vb u)\,\vb g(\vb v,\vb v)|}},\qquad S={\rm sign}[\vb g(\vb u,\vb u)]={\rm sign}[\vb g(\vb v,\vb v)]\tag{3.51}$$
+<p>so $\theta=0$ for $\vb u=\vb v$ in either signature convention.</p>
+<details class="adv"><summary>Advanced material: chart-free tangent to a curve</summary>
+<p>$$\dot\gamma(\lambda_0):=d(\varphi^{-1})_{\varphi(p)}\left(\frac{\d(\varphi\circ\gamma)}{\d\lambda}\Big|_{\lambda_0}\right)\in T_pM\tag{3.52}$$</p><p>$d(\varphi^{-1})$ carries velocities in coordinate space back to the manifold. The result is independent of the chart; one writes simply $\dot\gamma=\d\gamma/\d\lambda$.</p></details>
+<h4>★ Arc length</h4>
+$$\ell=\int_a^b\sqrt{|\vb g(\dot\gamma,\dot\gamma)|}\,\d\lambda\tag{3.53}$$
+$$@Arc length@ \ell=\int_a^b\sqrt{\left|g_{\mu\nu}\frac{\d x^\mu}{\d\lambda}\frac{\d x^\nu}{\d\lambda}\right|}\,\d\lambda\tag{3.54}$$
+<p>It is invariant under coordinate changes and under <b>reparameterisation</b> (describing the same curve with a different parameter). In the pseudo-Riemannian case apply it separately to pieces of definite causal type; if the sign changes along a path there is no single arc length. Using arc length $s(\lambda)=\int_a^\lambda\sqrt{|g_{\mu\nu}\dot x^\mu\dot x^\nu|}\d\lambda'$ (3.55) as parameter gives a unit tangent:</p>
+$$g_{\mu\nu}\frac{\d x^\mu}{\d s}\frac{\d x^\nu}{\d s}=g_{\mu\nu}\frac{\d x^\mu}{\d\lambda}\frac{\d x^\nu}{\d\lambda}\left(\frac{\d\lambda}{\d s}\right)^2={\rm sign}\,\vb g(\dot\gamma,\dot\gamma)\tag{3.56}$$
+<h4>Line element</h4>
+$$@Line element@ ds^2=g_{ij}\,dx^i\,dx^j\tag{3.58}$$
+<p>$ds^2$ is not literally the square of a number. The $dx^i$ are covectors, $dx^idx^j$ is shorthand for $dx^i\otimes dx^j$, and $ds^2$ is the bilinear form $\vb g$ (3.57). It encodes how the metric measures squared lengths of tangent vectors.</p>
+<div class="box example"><p class="bt">★ Example: length of the Archimedean spiral</p>
+<p><b>Cartesian:</b> $x=\lambda\cos\lambda$, $y=\lambda\sin\lambda$, $\lambda\in[0,2\pi]$. Then $\dot x=\cos\lambda-\lambda\sin\lambda$, $\dot y=\sin\lambda+\lambda\cos\lambda$, so $\dot x^2+\dot y^2=1+\lambda^2$ and</p>
+$$L=\int_0^{2\pi}\sqrt{1+\lambda^2}\,\d\lambda=\frac12\Big[\lambda\sqrt{1+\lambda^2}+{\rm arsinh}\,\lambda\Big]_0^{2\pi}=\pi\sqrt{1+4\pi^2}+\tfrac12{\rm arsinh}(2\pi)\approx21.2563$$
+<p><b>Polar:</b> $ds^2=dr^2+r^2d\theta^2$ and $r=\lambda$, $\theta=\lambda$, so $\dfrac{\d s}{\d\lambda}=\sqrt{\dot r^2+r^2\dot\theta^2}=\sqrt{1+\lambda^2}$. Same integral, same answer.</p></div>
+<div class="box margin"><p class="bt">Handwritten note (p. 64)</p><p>$ds^2=dr^2+r^2d\theta^2\ \Rightarrow\ \left(\dfrac{ds}{d\lambda}\right)^2=\left(\dfrac{dr}{d\lambda}\right)^2+\big(r(\lambda)\big)^2\left(\dfrac{d\theta}{d\lambda}\right)^2$. This is the recipe: divide the line element by $d\lambda^2$.</p></div>
+<fig name="spiral">The Archimedean spiral $r=\theta$ for $\theta\in[0,2\pi]$, length $\approx21.26$.</fig>
+<h4>The musical isomorphisms: lowering and raising indices</h4>
+<p>The metric gives a natural map from vectors to covectors, the <b>flat</b>:</p>
+$$\vb u^\flat=\vb g(\vb u,\cdot),\qquad\vb u^\flat(\vb v)=\vb g(\vb u,\vb v)\tag{3.59}$$
+$$@Lowering an index@ u_\mu=g_{\mu\nu}u^\nu\tag{3.60}$$
+<p>Since $\vb g$ is non-degenerate there is a unique <b>inverse metric</b> $\vb g^{-1}$, a $(2,0)$ tensor with $\vb g^{-1}(\vb u^\flat,\vb v^\flat)=\vb g(\vb u,\vb v)$ (3.61). In components this requires</p>
+$$@Inverse metric@ g^{\lambda\rho}g_{\rho\nu}=\delta^\lambda{}_\nu\tag{3.62}$$
+<p>It gives an inner product on covectors, $\langle\tilde\rho,\tilde\sigma\rangle=g^{\mu\nu}\rho_\mu\sigma_\nu$ (3.63), and the inverse map, the <b>sharp</b>:</p>
+$$@Raising an index@ \tilde\sigma^\sharp=g^{\mu\nu}\sigma_\nu\,\vb e_\mu=\sigma^\mu\vb e_\mu\tag{3.64}$$
+<p>$(\vb u^\flat)^\sharp=\vb u$ and $(\tilde\sigma^\sharp)^\flat=\tilde\sigma$. Once $\vb g$ is fixed these maps depend on no basis: they are <b>canonical identifications</b> of $T_pM$ and $T_p^*M$.</p>
+<div class="box tip"><p class="bt">Isomorphism vs identification</p><p>An <i>isomorphism</i> is a structure-preserving bijection: the objects are equivalent but still distinct sets. An <i>identification</i> goes further: one particular (canonical, choice-free) isomorphism is picked and the two spaces are treated as the same object by convention.</p></div>
+
+<h2 id="s3-8">3.8 Canonical structures of Euclidean space</h2>
+<p>Euclidean space $\mathbb E^n$ is the simplest manifold with a metric, where all these structures take their most transparent form. We can now say how it differs from $\mathbb R^n$.</p>
+<p>$\mathbb E^n$ is an <b>affine space</b> $A$: points cannot be added, but they can be subtracted. The displacement $\overrightarrow{PQ}$ lies in a vector space $V$ of translations (the <i>model vector space</i>; arrows denote these geometric vectors, bold letters denote tangent vectors) with a Euclidean inner product. After choosing an origin $O$, $P\mapsto\overrightarrow{OP}$ identifies $A$ with $V$.</p>
+$$\mathbb E^n=(A,V,\langle\cdot,\cdot\rangle_{\rm Euc})\tag{3.65}$$
+<p>With an origin and an orthonormal basis $\langle\vec e_i,\vec e_j\rangle=\delta_{ij}$, Cartesian coordinates are the components of $\overrightarrow{OP}$ (3.66). This identifies $\mathbb E^n\cong\mathbb R^n$, <i>not canonically</i>. $(\mathbb R^n,\delta_{ij})$ is the <b>standard model</b> of Euclidean space.</p>
+<fig name="affine">Affine space has points and displacements but no preferred origin. Translating a vector does not change which geometric vector it is.</fig>
+<details class="deriv" open><summary>Step by step: tangent spaces of Euclidean space</summary>
+<p><b>1.</b> For $\vec v\in V$ take the line $\gamma_{\vec v}(\lambda)=P+\lambda\vec v$ and set $\Phi_P(\vec v):=\dot\gamma_{\vec v}(0)\in T_P\mathbb E^n$ (3.67), i.e. $\Phi_P(\vec v)(f)=\frac{\d}{\d\lambda}f(P+\lambda\vec v)\big|_0$ (3.68).</p>
+<p><b>2.</b> $\Phi_P$ is linear, bijective and needs no coordinates or origin, only the affine structure. Hence canonically $T_P\mathbb E^n=T_PA\cong V\cong\mathbb R^n$ (3.69). ($T_PA$ stresses the affine view, $T_P\mathbb E^n$ the manifold view.)</p>
+<p><b>3. Translations</b> $\tau_{\vec d}:P\mapsto P+\vec d$ (3.70). With $\vb v_P(f)=\frac{\d}{\d\lambda}f(P+\lambda\vec v)|_0$ (3.71):</p>
+$$\vb v_P(f\circ\tau_{\vec d})=\frac{\d}{\d\lambda}f(P+\vec d+\lambda\vec v)\Big|_{0}=\vb v_{P+\vec d}(f)\tag{3.72}$$
+<p>So $\vb v_P$ and $\vb v_{P+\vec d}$ are the same geometric vector: all tangent spaces are copies of $V$, and the tangent bundle is canonically trivial, $TA\cong A\times V$ (3.73), where $\times$ is the Cartesian product.</p></details>
+<p>This turns the inner product on $V$ into a translation-invariant Riemannian metric:</p>
+$$\vb g_{P,{\rm Euc}}(\vb u,\vb v)=\langle\Phi_P^{-1}\vb u,\Phi_P^{-1}\vb v\rangle_{\rm Euc}\tag{3.74}$$
+<p><b>Summary of identifications:</b></p>
+$$T_PA\ \xleftrightarrow[\text{canonical}]{\Phi_P}\ V\ \xleftrightarrow[\text{basis choice}]{B}\ \mathbb R^n,\qquad A\ \xleftrightarrow[\text{origin + basis}]{\text{non-canonical}}\ \mathbb R^n$$
+<p>In any Cartesian chart the metric components are constant; orthonormal ones give $\vb g_{\rm Euc}=\delta_{ij}\,dx^i\otimes dx^j$ (3.75). Then $v_i=\delta_{ij}v^j=v^i$ (3.76): raising and lowering do nothing numerically. Still $\vb v$ and $\vb v^\flat$ are different objects, and the distinction returns as soon as $g_{ij}\neq\delta_{ij}$.</p>
+<div class="box example"><p class="bt">★ Example: polar coordinates</p>
+$$ds^2=dr^2+r^2d\theta^2\quad\Rightarrow\quad g_{ij}={\rm diag}(1,r^2)\tag{3.77}$$
+<p>For $\vb v=v^r\pd_r+v^\theta\pd_\theta$:</p>
+$$v_i=g_{ij}v^j=(v_r,v_\theta)=(v^r,\ r^2v^\theta)\tag{3.78}$$
+<p>Radial components agree; angular ones differ by $r^2$.</p></div>

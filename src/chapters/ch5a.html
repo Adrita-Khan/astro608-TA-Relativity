@@ -1,0 +1,235 @@
+<chapter title="The Schwarzschild solution" pages="135–198">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>It solves Einstein's equations exactly for the vacuum outside a spherical body, then explores the solution: radii and clocks, light and orbits, what really happens at $r=r_s$, and black holes.</p></div>
+
+<h2 id="s5-map">Chapter 5 mind map</h2>
+<p>The whole chapter on one page. Select any entry to go to where it is explained. Use <b>recall mode</b> to hide the details so that each branch can be self-tested.</p>
+<mindmap>
+= The Schwarzschild solution :: The spacetime outside any spherical mass, and the simplest black hole
+# Finding the metric @@ s5-2
+- Static, spherical ansatz @@ s5-2-1
+- Vacuum: $R_{\mu\nu}=0$ @@ s5-2-2
+- $g_{tt}=-(1-r_s/r)c^2$, $g_{rr}=(1-r_s/r)^{-1}$ @@ s5-2-5
+- Birkhoff: staticity is automatic @@ s5-2-6
+# Reading the metric @@ s5-3
+- $r_s=2GM/c^2$ @@ s5-3-1
+- $r$ measures area, not distance @@ s5-3-4
+- Clocks: $\d\tau=\sqrt{1-r_s/r}\,\d t$ @@ s5-3-5
+- Gravitational redshift @@ s5-3-6
+# Orbits @@ s5-4
+- Conserved $E$ and $L$ @@ s5-4-3
+- Effective potential @@ s5-4-4
+- Innermost stable orbit $3r_s$ @@ s5-4-5
+- Photon sphere $1.5\,r_s$ @@ s5-4-7
+# The horizon @@ s5-5
+- $r=r_s$ is only a coordinate singularity @@ s5-3-2
+- $r=0$ is a true singularity @@ s5-3-2
+- Light cones tip: one-way surface @@ s5-5-1
+- Infall takes finite proper time @@ s5-5-1b
+# Better coordinates @@ s5-5-2
+- Tortoise and null coordinates @@ s5-5-2
+- Eddington–Finkelstein @@ s5-5-3
+- Kruskal–Szekeres: four regions @@ s5-6-4
+- Penrose diagrams @@ s5-6-5
+# Black-hole physics @@ s5-7
+- Eternal or formed by collapse @@ s5-7-2
+- No-hair conjecture @@ s5-7-3
+- Singularities: geodesics that end @@ s5-7-5
+- Cosmic censorship, still unproven @@ s5-7-6
+- Event versus apparent horizon @@ s5-8-1
+# Evidence @@ s5-9
+- Compact dark objects @@ s5-9-1
+- Accretion and X-rays @@ s5-9-2
+- Relativistic jets @@ s5-9-3
+- Gravitational waves from mergers @@ s5-9-4
+- Black-hole shadows @@ s5-9-5
+- Horizon: compelling but indirect @@ s5-9-6
+* Symmetry turns ten coupled equations into something solvable by hand.
+* Coordinates can fail where the spacetime is perfectly smooth. Test with invariants.
+* A horizon is a global, causal boundary and not a material surface.
+</mindmap>
+<flow title="How the argument runs">
+a: Assume spherical symmetry in vacuum @@ s5-2
+b*: Schwarzschild metric @@ s5-2-5
+c: Clocks, rulers, redshift @@ s5-3
+d: Geodesics: orbits and light @@ s5-4
+e: Trouble at $r_s$? @@ s5-3-2
+f: New coordinates remove it @@ s5-6
+g*: Black hole: causal structure @@ s5-6-5
+h: Collapse and observations @@ s5-7-2
+a > b
+b > c
+b > d
+b > e
+e > f
+f > g
+g > h
+</flow>
+
+<h2 id="s5-1">5.1 Historical background</h2>
+<p>Einstein completed the field equations in November 1915. Within weeks <b>Karl Schwarzschild</b> (1873–1916), serving as an artillery officer on the Eastern Front and suffering from the autoimmune disease pemphigus, found the first exact solution. He sent it to Einstein on 22 December 1915; Einstein replied with admiration, surprised that the non-linear equations could be solved exactly. The paper ("On the gravitational field of a point mass according to Einstein's theory") appeared in January 1916. Schwarzschild died in May 1916.</p>
+<p><b>Johannes Droste</b> (1886–1963), working under Lorentz in Leiden, found the geometry independently (PhD thesis, 1916). He introduced the radial coordinate now standard: the <mark><b>areal radius</b> $r$</mark>, for which <mark>spheres centred on the mass have area $4\pi r^2$</mark>, giving</p>
+$$ds^2=-\left(1-\frac{2GM}{c^2r}\right)c^2dt^2+\left(1-\frac{2GM}{c^2r}\right)^{-1}dr^2+r^2(d\theta^2+\sin^2\theta\,d\varphi^2)$$
+<p>Droste also treated geodesics of particles and light, gravitational redshift with its Newtonian limit, and circular and radial orbits, in places more clearly than Schwarzschild.</p>
+
+<h2 id="s5-2">5.2 Derivation of the Schwarzschild metric</h2>
+
+<flow title="Derivation at a glance">
+a: Static and spherically symmetric: two unknown functions $A(r)$, $B(r)$ @@ s5-2-1
+b: Christoffel symbols, then Ricci tensor @@ s5-2-2
+c: Impose vacuum, $R_{\mu\nu}=0$ @@ s5-2-2
+d: Combine equations: $AB=$ constant @@ s5-2-3
+e: Integrate for $A(r)$ @@ s5-2-3
+f: Fix constants: flat far away, Newtonian limit @@ s5-2-4
+g*: Schwarzschild metric @@ s5-2-5
+a > b
+b > c
+c > d
+d > e
+e > f
+f > g
+</flow>
+
+<p>We seek a <b>static, spherically symmetric vacuum</b> solution.</p>
+<ul><li><b>Vacuum:</b> <mark>spacetime regions where the energy–momentum tensor vanishes</mark>, $T_{\mu\nu}=0$ (5.1).</li>
+<li><b>Spherically symmetric:</b> invariant under the rotation group SO(3) about a centre.</li>
+<li><b>Static:</b> there are coordinates in which the metric does not depend on time (<i>stationary</i>) <i>and</i> is time-reversal invariant: no rotation.</li></ul>
+<p>The physical realisation is the outside of a non-rotating spherical body (overall translation can be removed by coordinates). <mark>So the solution applies only to the <i>exterior</i> of the body.</mark> The interior needs matter's $T_{\mu\nu}$ and matching at the surface.</p>
+<details class="adv"><summary>Advanced material: symmetries and Killing vectors</summary>
+<p>Isometries preserve the metric. Continuous ones are generated by <b>Killing vector fields</b> $\boldsymbol\xi$ with $\Lie_{\boldsymbol\xi}\vb g=0$, equivalently the <b>Killing equation</b></p>
+$$@Killing equation@ \nabla_\mu\xi_\nu+\nabla_\nu\xi_\mu=0$$
+<p>A spacetime is <b>stationary</b> if it has a timelike Killing vector, and <b>static</b> if that vector is also hypersurface orthogonal (no vorticity, $\xi_{[\mu}\nabla_\nu\xi_{\rho]}=0$), which gives spacelike slices orthogonal to time and a global time coordinate. Spherical symmetry means three rotational Killing vectors generating SO(3).</p></details>
+
+<h3 id="s5-2-1">5.2.1 Adapted coordinates</h3>
+<p>Build the symmetries into the coordinates: $t$ along time translation, $(\theta,\varphi)$ on the symmetry spheres. Coefficients are independent of $t$ and of the symmetry angles; time-reversal invariance excludes $g_{ti}$. Hence</p>
+$$ds^2=g_{tt}(r)\,dt^2+g_{rr}(r)\,dr^2+r^2d\Omega^2\tag{5.2}$$
+$$d\Omega^2=d\theta^2+\sin^2\theta\,d\varphi^2,\qquad\theta\in[0,\pi],\ \varphi\in[0,2\pi)\tag{5.3}$$
+<div class="box margin"><p class="bt">Handwritten note (p. 136)</p><p>$\theta$ is the north–south angle.</p></div>
+<p>The form $r^2d\Omega^2$ is <i>by construction</i>: $r$ is defined so that the sphere at constant $(t,r)$ has area $4\pi r^2$. It does not mean space is flat, nor that $r$ is the distance from the centre. (Introduced by Droste, popularised by Hilbert: <b>Droste–Hilbert coordinates</b>. Schwarzschild used a different radial coordinate.) No coordinate freedom remains, so two functions $A=-g_{tt}/c^2$ and $B=g_{rr}$ describe everything:</p>
+$$ds^2=-A(r)c^2dt^2+B(r)dr^2+r^2d\Omega^2,\qquad A,B>0\ \text{outside the source}\tag{5.4}$$
+
+<h3 id="s5-2-2">5.2.2 Vacuum field equations</h3>
+<p>We need $R_{\mu\nu}=0$ (5.5). Non-vanishing Christoffel symbols (up to symmetry in the lower indices; prime $=\d/\d r$):</p>
+<table class="plain"><thead><tr><th>Symbol</th><th>Value</th><th>Eq.</th></tr></thead><tbody>
+<tr><td>$\Gamma^t{}_{tr}$</td><td>$A'/2A$</td><td>5.6</td></tr><tr><td>$\Gamma^r{}_{tt}$</td><td>$A'c^2/2B$</td><td>5.7</td></tr><tr><td>$\Gamma^r{}_{rr}$</td><td>$B'/2B$</td><td>5.8</td></tr><tr><td>$\Gamma^r{}_{\theta\theta}$</td><td>$-r/B$</td><td>5.9</td></tr><tr><td>$\Gamma^r{}_{\varphi\varphi}$</td><td>$-(r/B)\sin^2\theta$</td><td>5.10</td></tr><tr><td>$\Gamma^\theta{}_{r\theta}=\Gamma^\varphi{}_{r\varphi}$</td><td>$1/r$</td><td>5.11</td></tr><tr><td>$\Gamma^\theta{}_{\varphi\varphi}$</td><td>$-\sin\theta\cos\theta$</td><td>5.12</td></tr><tr><td>$\Gamma^\varphi{}_{\theta\varphi}$</td><td>$\cot\theta$</td><td>5.13</td></tr></tbody></table>
+<p>The independent Ricci components are</p>
+$$R_{tt}=\frac{c^2}{2B}\left[A''-\frac{A'}{2}\left(\frac{A'}A+\frac{B'}B\right)+\frac{2A'}r\right]\tag{5.14}$$
+$$R_{rr}=-\frac1{2A}\left[A''-\frac{A'}2\left(\frac{A'}A+\frac{B'}B\right)\right]+\frac{B'}{rB}\tag{5.15}$$
+$$R_{\theta\theta}=1-\frac1B-\frac{r}{2B}\left(\frac{A'}A-\frac{B'}B\right),\qquad R_{\varphi\varphi}=\sin^2\theta\,R_{\theta\theta}\tag{5.16}$$
+<p>All others vanish. $R_{tt}=R_{rr}=R_{\theta\theta}=0$ (5.17) are three equations that are not independent.</p>
+<div class="box check"><p class="bt">Check this in the notes (eqs. 5.15, 5.18, 5.19)</p><p>The printed $R_{rr}$ has an extra term $-\frac1{r^2}(1-1/B)$, and (5.18) states $R_{tt}B+R_{rr}Ac^2=\frac{c^2}{rB^2}\frac{\d}{\d r}[r(1-1/B)]$. The correct combination is $c^2(AB)'/(rB)$, as derived below. The final metric is unaffected.</p></div>
+
+<h3 id="s5-2-3">5.2.3 Solving the field equations</h3>
+<details class="deriv" open><summary>Step by step: find $A$ and $B$</summary>
+<p><b>1. A clever combination.</b> Add $B\,R_{tt}$ and $Ac^2R_{rr}$; the $A''$ brackets cancel:</p>
+$$BR_{tt}+Ac^2R_{rr}=\frac{c^2}{r}\left(A'+\frac{AB'}{B}\right)=\frac{c^2}{rB}\frac{\d}{\d r}(AB)$$
+<p>In vacuum this is zero, so $AB={\rm const}\equiv D$.</p>
+<p><b>2. Use $R_{\theta\theta}=0$.</b> From $A=D/B$ we get $A'/A=-B'/B$, so</p>
+$$R_{\theta\theta}=1-\frac1B+\frac{rB'}{B^2}=\frac{\d}{\d r}\left[r\left(1-\frac1B\right)\right]=0\tag{5.19}$$
+<p><b>3. Integrate:</b></p>
+$$r\left[1-\frac1{B(r)}\right]=C\quad\Rightarrow\quad B(r)=\frac1{1-C/r}\tag{5.20–5.21}$$
+<p><b>4. $A$:</b> $A'/A=\dfrac{C}{r(r-C)}$ (5.22). Using partial fractions,</p>
+$$\ln A=\int\left(\frac1{r-C}-\frac1r\right)dr=\ln\left(1-\frac Cr\right)+{\rm const}\tag{5.23}$$
+<p>so $A=D(1-C/r)$ (5.24).</p></details>
+$$ds^2=-D\left(1-\frac Cr\right)c^2dt^2+\left(1-\frac Cr\right)^{-1}dr^2+r^2d\Omega^2\tag{5.25}$$
+
+<h3 id="s5-2-4">5.2.4 ★ Fixing the integration constants</h3>
+<p><b>$D$:</b> require <b>asymptotic flatness</b>. As $r\to\infty$, $g_{tt}\to-Dc^2$, $g_{rr}\to1$ (5.26). $D$ only rescales $t$; the standard choice is $D=1$ (5.27), so $A=1-C/r$, $B=(1-C/r)^{-1}$ (5.28). Then static observers far away measure $ds^2=-c^2d\tau^2=-c^2dt^2$ (5.29): $t$ is their proper time.</p>
+<p><b>$C$:</b> match the Newtonian limit, $g_{tt}\simeq-(1+2\phi/c^2)c^2$ (5.30) with $\phi=-GM/r$ (5.31). Our solution has $g_{tt}=-(1-C/r)c^2$ (5.32). Matching for $C/r\ll1$:</p>
+$$C=\frac{2GM}{c^2}\tag{5.33}$$
+
+<h3 id="s5-2-5">5.2.5 The Schwarzschild metric</h3>
+$$@★ Schwarzschild metric@ ds^2=-\left(1-\frac{2GM}{c^2r}\right)c^2dt^2+\left(1-\frac{2GM}{c^2r}\right)^{-1}dr^2+r^2\left(d\theta^2+\sin^2\theta\,d\varphi^2\right)\tag{5.34}$$
+<p><mark>It is the unique (up to coordinate changes) static, spherically symmetric vacuum solution of the Einstein equations outside a central mass $M$.</mark></p>
+<nota>
+$t$ :: coordinate time :: proper time of static clocks at infinity
+$r$ :: areal radius, sphere area $4\pi r^2$ :: not the proper distance from the centre
+$\theta,\varphi$ :: polar and azimuthal angles :: coordinates on the symmetry spheres
+$M$ :: mass parameter :: strength of the field far away
+$d\Omega^2$ :: metric of the unit 2-sphere :: spherical symmetry
+$G,\ c$ :: Newton's constant, speed of light :: $G=6.674\times10^{-11}\,{\rm m^3kg^{-1}s^{-2}}$
+</nota>
+<details class="adv"><summary>On the concept of "mass"</summary>
+<p>In Newtonian gravity mass measures the amount of matter, and binding energy $\sim GM^2/R$ is a tiny correction. The binding fraction $GM/(Rc^2)$ is about $10^{-9}$ for the Earth, $10^{-6}$ for the Sun, $10^{-4}$ for white dwarfs; only in neutron stars does binding reach 10–20% of $Mc^2$.</p>
+<p>In GR (1) gravity is non-linear, so gravitational energy gravitates, and (2) gravitational energy cannot be localised: there is no covariant local energy density for the field. So mass cannot be defined by integrating a density. It is defined globally or quasi-locally (surface integrals at infinity, or via Killing vectors): ADM, Komar and Bondi masses. For static asymptotically flat spacetimes like Schwarzschild they all agree with $M$. Mass is thus a global measure of the system's gravitational influence at large distance.</p></details>
+
+<h3 id="s5-2-6">5.2.6 Jebsen–Birkhoff theorem</h3>
+<div class="box law"><p class="bt">★ Theorem (Jebsen 1921; Birkhoff 1923)</p><p><mark>Any spherically symmetric solution of the vacuum Einstein equations is necessarily static and locally isometric to the Schwarzschild solution.</mark></p></div>
+<p>So (5.34) is not just <i>a</i> solution with these symmetries but <i>the</i> one. (Usually called Birkhoff's theorem; Jebsen has priority.) Idea of proof: start with the most general spherically symmetric metric; the vacuum equations remove all time dependence. <mark>Any spherically symmetric vacuum solution must be <i>static</i></mark>, which is the surprising part.</p>
+<p><b>Consequences.</b></p>
+<ul><li><mark>The exterior of <i>any</i> spherically symmetric body is exactly Schwarzschild, regardless of its composition, pressure profile or dynamical state</mark>. <mark>As long as the exterior is vacuum and spherical symmetry holds</mark>, this stays true while the body contracts, expands or pulsates radially.</li>
+<li><mark>★ No gravitational radiation in spherically symmetric collapse.</mark> The exterior stays static, and waves are time-dependent degrees of freedom.</li>
+<li>With $\Lambda\neq0$ the unique solution is Schwarzschild–de Sitter (Kottler), with the same conclusions.</li>
+<li>It is special to GR. Scalar–tensor, $f(R)$ or massive gravity have extra degrees of freedom, can have time-dependent monopole fields and can emit monopole radiation.</li></ul>
+
+<h2 id="s5-3">5.3 Properties of the Schwarzschild metric</h2>
+<h3 id="s5-3-1">5.3.1 The Schwarzschild radius</h3>
+$$ds^2=-\left(1-\frac{r_s}r\right)c^2dt^2+\left(1-\frac{r_s}r\right)^{-1}dr^2+r^2(d\theta^2+\sin^2\theta\,d\varphi^2)\tag{5.35}$$
+$$@★ Schwarzschild radius@ r_s=\frac{2GM}{c^2}\tag{5.36}$$
+<p>Departures from flat spacetime are controlled by $r_s/r$. For $r\gg r_s$ the field is weak; strong-field effects need $r\sim r_s$. Since the solution holds only in vacuum, a body must be very compact for its exterior to reach that regime.</p>
+<table class="plain"><thead><tr><th>Object</th><th>Mass</th><th>Radius $R$</th><th>$r_s$</th><th>$r_s/R$</th></tr></thead><tbody>
+<tr><td>Earth</td><td>$5.97\times10^{24}$ kg</td><td>$6.37\times10^3$ km</td><td>8.9 mm</td><td>$\sim1.4\times10^{-9}$</td></tr>
+<tr><td>Sun</td><td>$1\,M_\odot$</td><td>$7.0\times10^5$ km</td><td>2.95 km</td><td>$\sim4\times10^{-6}$</td></tr>
+<tr><td>Neutron star</td><td>$1.4\,M_\odot$</td><td>10–12 km</td><td>4.1 km</td><td>$\sim0.3$–$0.4$</td></tr>
+<tr><td>Milky Way (with dark halo)</td><td>$\sim10^{12}M_\odot$</td><td>$\sim5\times10^4$ ly</td><td>$\sim0.2$ ly</td><td>$\sim4\times10^{-6}$</td></tr></tbody></table>
+<p class="small">($M_\odot\approx1.99\times10^{30}$ kg is the solar mass. For exactly $10^{12}M_\odot$ the formula gives $r_s\approx0.3$ ly; the table's last row is an order-of-magnitude estimate.)</p>
+<widget name="rs">Schwarzschild radius and compactness for any mass and size.</widget>
+<p>Note that $r_s$ is a value of the <b>areal radius</b>, not a proper distance, so $r_s/R$ is not a ratio of two proper lengths; it is still a useful dimensionless compactness.</p>
+
+<h3 id="s5-3-2">5.3.2 Singularities</h3>
+<p>In these coordinates the metric coefficients</p>
+$$g_{tt}=-\left(1-\frac{r_s}r\right),\qquad g_{rr}=\left(1-\frac{r_s}r\right)^{-1}\tag{5.37}$$
+<p><mark>either vanish or diverge at $r=r_s$ and $r=0$</mark>, suggesting <mark>two singular points</mark>. But badly behaved components may only reflect bad coordinates: a <mark><b>coordinate singularity</b></mark>. One must examine invariants and global causal structure.</p>
+<p>A <b>physical singularity</b> is a <mark>genuine breakdown of the spacetime geometry</mark>, signalled by divergence of curvature scalars or by timelike or null geodesics that cannot be extended to arbitrary affine parameter. A scalar built from Riemann is coordinate independent, so one diverging invariant is enough. The <b>Kretschmann scalar</b>:</p>
+$$@Kretschmann scalar@ K\equiv R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}=\frac{48G^2M^2}{c^4r^6}=12\frac{r_s^2}{r^6}\tag{5.38}$$
+<p><mark>$K$ diverges as $r\to0$: $r=0$ is a genuine physical singularity.</mark> At $r=r_s$ it is finite, which is suggestive but not conclusive (another scalar could diverge). <mark>A singularity removable by a change of coordinates is by definition a coordinate singularity.</mark> The case $r=r_s$ is settled in §5.5.</p>
+
+<h3 id="s5-3-3">5.3.3 Coordinates and causal character</h3>
+<p>Coordinates are labels with no meaning of their own. Causal character belongs to vectors, curves and surfaces, but we can ask about objects attached to a chart.</p>
+<p><b>Basis vectors.</b> $\vb e_\mu=\pd/\pd x^\mu$ is tangent to curves where only $x^\mu$ varies, with squared norm $g_{\mu\mu}=\langle\vb e_\mu,\vb e_\mu\rangle$ (5.39, no sum). In $(-+++)$: negative = timelike, positive = spacelike, zero = null. (Reliable as a classification of "directions" only for a diagonal metric.)</p>
+<p><b>Coordinate hypersurfaces.</b> For $f(x)={\rm const}$ the normal is $n_\mu=\pd_\mu f$ and the invariant $n^\mu n_\mu=g^{\mu\nu}n_\mu n_\nu$ decides the character. For $x^\alpha={\rm const}$, $n_\mu=\delta^\alpha{}_\mu$ and</p>
+$$n^\mu n_\mu=g^{\alpha\alpha}\tag{5.40}$$
+<p>(again for a diagonal metric). A hypersurface is <i>spacelike</i> if its normal is timelike, <i>timelike</i> if its normal is spacelike, <i>null</i> if its normal is null.</p>
+<p>For Schwarzschild, $g_{tt}=-(1-r_s/r)c^2$ and $g_{rr}=(1-r_s/r)^{-1}$ (5.41):</p>
+<table class="plain"><thead><tr><th></th><th>$r>r_s$</th><th>$r<r_s$</th></tr></thead><tbody>
+<tr><td>$\vb e_t$</td><td>timelike</td><td>spacelike</td></tr><tr><td>$\vb e_r$</td><td>spacelike</td><td>timelike</td></tr><tr><td>surface $r={\rm const}$ ($g^{rr}=1-r_s/r$)</td><td>timelike</td><td>spacelike</td></tr></tbody></table>
+<p>Inside, the labels "time" and "radius" lose their usual meaning: <b>decreasing $r$ is as unavoidable as the passage of time</b>. The singularity $r=0$ is not a place but a moment in the future of every timelike worldline with $r<r_s$. Misner, Thorne and Wheeler compare it to ageing: just as a person is carried inevitably from age 20 to 40 and on to 80, so objects are carried inside the horizon to the singularity.</p>
+<div class="box check"><p class="bt">Check this in the notes (pp. 146–147)</p><p>The notes say that inside $r_s$ surfaces of constant $r$ are "time-like rather than space-like". It is the other way round: their normal is timelike ($g^{rr}<0$), so they are <b>spacelike</b> surfaces. That is exactly why crossing smaller and smaller $r$ is unavoidable.</p></div>
+<p>The Droste–Hilbert chart is really two patches, $r>r_s$ and $0<r<r_s$, which cannot be joined smoothly at $r_s$. For now stay outside.</p>
+<div class="box history"><p class="bt">Einstein's reaction</p><p>Einstein first admired the solution's elegance and speed of discovery. He soon became critical: a curved vacuum with singular behaviour clashed with his Machian expectation that geometry and inertia be fixed by matter. He called it "anti-Machian" and distrusted its singularities, which motivated later attempts such as the Einstein–Rosen bridge. The modern understanding of horizons and black holes emerged only in the late 1950s and 1960s.</p></div>
+
+<h3 id="s5-3-4">5.3.4 Non-Euclidean geometry</h3>
+<p>$r$ is not the distance that would be measured with metre sticks laid radially (with the simultaneity of static observers). At $dt=d\theta=d\varphi=0$:</p>
+$$ds^2=\frac{dr^2}{1-r_s/r}\tag{5.42}$$
+$$@Proper radial distance@ \Delta s=\int_{r_1}^{r_2}\frac{dr}{\sqrt{1-r_s/r}}\tag{5.43}$$
+$$s(r)=\sqrt{r(r-r_s)}+r_s\ln\left|\frac{\sqrt r+\sqrt{r-r_s}}{\sqrt{r_s}}\right|+{\rm const}\tag{5.44}$$
+<table class="plain num"><thead><tr><th>$(r_1/r_s,\ r_2/r_s)$</th><th>$\Delta r/r_s$</th><th>$\Delta s/r_s$</th></tr></thead><tbody>
+<tr><td>(1, 2)</td><td>1</td><td><b>2.30</b></td></tr><tr><td>(2, 3)</td><td>1</td><td>1.30</td></tr><tr><td>(3, 4)</td><td>1</td><td>1.19</td></tr><tr><td>(10, 11)</td><td>1</td><td>1.05</td></tr></tbody></table>
+<div class="box check"><p class="bt">Check this in the notes (p. 148 and Table 5.2): important</p><p>The notes list $\Delta s=\infty$ for the interval $(1,2)$ and say $r_s$ is infinitely far away. In (5.44) the logarithm tends to $\ln1=0$ as $r\to r_s$, and the integrand $\sim(r-r_s)^{-1/2}$ is integrable. The distance is <b>finite</b>: $\sqrt2+\ln(1+\sqrt2)\approx2.30\,r_s$. (What is infinite is the <i>coordinate time</i> for light to get there, §5.3.6.)</p></div>
+<fig name="flamm">Flamm's paraboloid: the equatorial slice $t={\rm const}$ drawn as a surface whose in-surface distances reproduce $ds^2=dr^2/(1-r_s/r)+r^2d\varphi^2$. Equal steps in $r$ are longer paths near the throat.</fig>
+<p>So the spatial slices are non-Euclidean: angular distances obey $r^2d\Omega^2$ by construction, radial ones do not follow Euclidean relations. This is spacetime curvature.</p>
+
+<h3 id="s5-3-5">5.3.5 Proper time of static observers</h3>
+<p>A static observer has <mark>$dr=d\theta=d\varphi=0$</mark> (it is not in free fall: it needs rocket thrust, unbounded as $r\to r_s$). Then</p>
+$$ds^2=-c^2d\tau^2=-\left(1-\frac{r_s}r\right)c^2dt^2\tag{5.45}$$
+$$@★ Gravitational time dilation@ d\tau=\sqrt{1-\frac{r_s}r}\,dt\tag{5.46}$$
+<p>Clocks deeper in the field run slow compared with clocks at infinity. As $r\to r_s^+$ the factor goes to zero: a static clock is no longer possible there.</p>
+
+<h3 id="s5-3-6">5.3.6 Radial null geodesics and gravitational redshift</h3>
+<p>For radial light, $ds^2=0$ and $d\theta=d\varphi=0$:</p>
+$$-\left(1-\frac{r_s}r\right)c^2dt^2+\left(1-\frac{r_s}r\right)^{-1}dr^2=0\tag{5.47}$$
+$$@★ Coordinate speed of radial light@ \frac{dr}{dt}=\pm c\left(1-\frac{r_s}r\right)\tag{5.48}$$
+<p>$+$ outgoing, $-$ ingoing. Ingoing light appears to slow down, $dr/dt\to0^-$ as $r\to r_s^+$ (revisited with a better time coordinate in §5.5).</p>
+<details class="deriv" open><summary>Step by step: integrate</summary>
+$$dt=\pm\frac{dr}{c(1-r_s/r)}=\pm\frac{r\,dr}{c(r-r_s)}=\pm\frac1c\left(1+\frac{r_s}{r-r_s}\right)dr\tag{5.49}$$
+$$t(r)=\pm\frac1c\big[r+r_s\ln|r-r_s|\big]+{\rm const}\tag{5.50}$$</details>
+<p>The travel time $\Delta t=t(r_2)-t(r_1)$ (5.51) depends only on the two radii. Compared with flat space ($t=r/c$) there is a logarithmic correction proportional to $r_s$, which diverges as $r\to r_s$: the surface is reached only at infinite coordinate time. Whether that is physics or bad coordinates is decided in §5.5.</p>
+<fig name="nullDH">Fig. 5.1 of the notes, recomputed: outgoing and ingoing radial light rays through $(r,ct)=(4r_s,0)$. Both crowd against $r=r_s$ without reaching it.</fig>
+<details class="deriv" open><summary>Step by step: gravitational redshift</summary>
+<p>Two successive wave crests emitted $\Delta t$ apart arrive $\Delta t$ apart, because (5.50) has no explicit $t$ dependence. But static observers convert $\Delta t$ to proper time with different factors (5.46). Frequency is the inverse proper period:</p>
+$$\frac{\nu_o}{\nu_e}=\frac{\Delta\tau_e}{\Delta\tau_o}=\sqrt{\frac{1-r_s/r_e}{1-r_s/r_o}}\tag{5.52}$$</details>
+$$@★ Gravitational redshift@ \nu_\infty=\nu_e\sqrt{1-\frac{r_s}{r_e}}\tag{5.53}$$
+<p>(e = emitter, o = observer, $\nu$ = frequency.) In weak fields, Taylor expansion gives</p>
+$$\frac{\nu_o}{\nu_e}\simeq1+\frac{\phi_e-\phi_o}{c^2}\tag{5.54}$$
+<p>Light climbing out of a potential well is redshifted. This matches the equivalence-principle result of §2.3.</p>
+<widget name="clocks">Clock rate and redshift as a function of radius.</widget>

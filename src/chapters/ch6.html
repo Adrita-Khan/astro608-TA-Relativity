@@ -1,0 +1,590 @@
+<chapter title="Gravitational waves" pages="199–226">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p><b>Gravitational waves (GWs)</b> are propagating disturbances of spacetime curvature, a generic prediction of general relativity, first detected directly by LIGO in 2015. We linearise the field equations, sort real physics from coordinate effects, find what a wave does to matter, compute how binaries emit it, and see why the signals on Earth are so tiny and how they are still measured.</p></div>
+<ol class="flow"><li>$g=\eta+h$</li><li>Fix the gauge: Lorenz, then TT</li><li>Two polarisations $h_+,h_\times$</li><li>Tidal effect on test masses</li><li>Quadrupole formula</li><li>Binary chirp</li><li>Interferometers and data analysis</li></ol>
+
+<h2 id="s6-map">Chapter 6 mind map</h2>
+<p>The whole chapter on one page. Select any entry to go to where it is explained. Use <b>recall mode</b> to hide the details so that each branch can be self-tested.</p>
+<mindmap>
+= Gravitational waves :: Ripples of curvature from accelerating masses, measured as tiny changes in distance
+# Linear theory @@ s6-1
+- $g=\eta+h$ with $|h|\ll1$ @@ s6-1
+- Gauge freedom @@ s6-1-1
+- $\square\bar h_{\mu\nu}=-16\pi G\,T_{\mu\nu}/c^4$ @@ s6-1-3
+# Two polarisations @@ s6-1-5
+- TT gauge: 10 components to 2 @@ s6-1-5
+- $h_+$ and $h_\times$, 45° apart @@ s6-2-3
+- Transverse, travelling at $c$ @@ s6-1-5
+# Effect on matter @@ s6-2
+- Proper distances oscillate @@ s6-2-1
+- Gauge-independent tidal force @@ s6-2-2
+- Rings stretch and squeeze @@ s6-2-3
+# Emission @@ s6-3
+- Quadrupole: $h\propto\ddot Q/r$ @@ s6-3
+- No monopole or dipole radiation @@ s6-3
+- Energy flux and luminosity @@ s6-3-1
+- Binary: $f_{\rm GW}=2f_{\rm orb}$ @@ s6-3-2
+- Chirp mass sets $\dot f$ @@ s6-3-2
+# Detection @@ s6-4
+- Interferometer with 4 km arms @@ s6-4
+- Strain about $10^{-21}$ @@ s6-4
+- Matched filtering @@ s6-5-0
+- Coincidence between detectors @@ s6-5
+# Discoveries and future @@ s6-5-1
+- GW150914: two black holes @@ s6-5-1
+- GW170817: neutron stars and light @@ s6-5-2
+- Inspiral, merger, ringdown @@ s6-5-x
+- LISA, pulsar timing, next generation @@ s6-6
+* Only coordinate-independent effects are physical: here, the changing curvature.
+* Mass and momentum conservation silence monopole and dipole, so the quadrupole leads.
+* The waveform encodes the source: its frequency evolution gives the chirp mass.
+</mindmap>
+<flow title="How the argument runs">
+a: Weak field: $g=\eta+h$ @@ s6-1
+b: Linearised equations and gauge choice @@ s6-1-3
+c*: Waves with two polarisations @@ s6-1-5
+d: What they do to test masses @@ s6-2
+e: How sources emit them @@ s6-3
+f: Interferometers @@ s6-4
+g: Binary chirp templates @@ s6-3-2
+h*: Detections and what they teach @@ s6-5
+a > b
+b > c
+c > d
+c > e
+d > f
+e > g
+f > h
+g > h
+</flow>
+
+<h2 id="s6-1">6.1 Linearised Einstein equations and the wave equation</h2>
+
+<flow title="From Einstein to a wave equation">
+a: Split $g=\eta+h$ and keep first order in $h$ @@ s6-1
+b: Use the trace-reversed $\bar h_{\mu\nu}$ @@ s6-1-2
+c: Choose Lorenz gauge $\pd^\mu\bar h_{\mu\nu}=0$ @@ s6-1-3
+d*: $\square\bar h_{\mu\nu}=-16\pi G\,T_{\mu\nu}/c^4$ @@ s6-1-3
+e: With a source: retarded solution @@ s6-3
+f: In vacuum: use leftover gauge freedom, TT gauge @@ s6-1-5
+g*: Quadrupole formula @@ s6-3
+h*: $h_+$ and $h_\times$ @@ s6-1-5
+a > b
+b > c
+c > d
+d > e
+d > f
+e > g
+f > h
+</flow>
+
+<p><mark>In the weak‑field regime we write the metric as a perturbation of Minkowski spacetime:</mark></p>
+$$@★ Weak-field metric@ g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu},\qquad|h_{\mu\nu}|\ll1\tag{6.1}$$
+<p>with $\eta_{\mu\nu}={\rm diag}(-1,1,1,1)$. This is the same starting point as the Newtonian limit, but now we look for a different class of solutions: time‑dependent ones that travel.</p>
+<nota>
+$h_{\mu\nu}$ :: metric perturbation (dimensionless) :: the "gravitational field" of the linear theory
+$\eta_{\mu\nu}$ :: Minkowski metric :: the flat background; raises and lowers indices at this order
+$h\equiv\eta^{\alpha\beta}h_{\alpha\beta}$ :: trace of the perturbation :: used to build $\bar h_{\mu\nu}$
+$\xi^\mu$ :: infinitesimal coordinate shift :: generates gauge transformations
+$\square$ :: d'Alembert (wave) operator :: $\square f=0$ describes waves moving at $c$
+</nota>
+
+<h3 id="s6-1-1">6.1.1 ★ The gauge problem: which parts of h are physical?</h3>
+<p>$h_{\mu\nu}$ is a symmetric $4\times4$ array, so it has ten independent components. Not all are physical, because GR does not care which coordinates we use.</p>
+<p>Writing $g=\eta+h$ means <i>matching</i> the real, lumpy spacetime to an idealised smooth reference one. The matching is not unique. <b>Analogy:</b> map a real orange, with its bumps, onto a perfect sphere. The sphere may be rotated, the grid shifted or the correspondence slightly deformed; each choice gives different "bumps" for the very same orange.</p>
+<fig name="gauge">Gauge freedom: two ways of identifying points of the same physical spacetime with points of the flat background give two different perturbations $h$ and $h'$.</fig>
+<p>This ambiguity is <mark>gauge freedom</mark>. Under an infinitesimal coordinate change</p>
+$$x^\mu\to x'^\mu=x^\mu+\xi^\mu(x),\qquad|\pd_\nu\xi^\mu|\sim\mathcal O(h)\ll1\tag{6.2}$$
+$$@★ Gauge transformation of h@ h_{\mu\nu}\to h'_{\mu\nu}=h_{\mu\nu}-\pd_\mu\xi_\nu-\pd_\nu\xi_\mu\tag{6.3}$$
+<p>So <mark>some components of $h_{\mu\nu}$ can be changed, or even set to zero, by a choice of coordinates, and do not represent invariant physical information</mark>.</p>
+<div class="box margin"><p class="bt">Handwritten note (p. 200)</p><p><b>Gauge freedom</b> = the freedom to perform arbitrary coordinate transformations without changing the physical spacetime geometry. Example: for the Schwarzschild black hole one may use Eddington–Finkelstein or Kruskal–Szekeres coordinates.</p></div>
+<details class="adv"><summary>Gauge freedom in perturbation theory, geometrically</summary>
+<p>To write $g=\eta+h$ one chooses an identification map between a background $(\mathcal M_0,\boldsymbol\eta)$ and the physical spacetime $(\mathcal M,\vb g)$:</p>
+$$\Phi:\mathcal M_0\to\mathcal M\tag{6.4}$$
+$$\vb h\equiv\Phi^*\vb g-\boldsymbol\eta\tag{6.5}$$
+<p>($\Phi^*$ = pull‑back.) A second identification may differ by a near‑identity diffeomorphism $\psi$ of the background,</p>
+$$\Phi'=\Phi\circ\psi\tag{6.6}$$
+<p>In coordinates this is $x^\mu\to x^\mu+\xi^\mu$ and reproduces (6.3). Changing which events are matched and shifting coordinates are two descriptions of one ambiguity.</p></details>
+<p><b>Remark.</b> "$|h|\ll1$" cannot hold in every coordinate system, since $h$ changes under gauge transformations. Linearised gravity assumes that there <i>exists</i> a class of coordinates, related by small transformations ($|\pd\xi|\ll1$), in which the metric is close to Minkowski and terms quadratic in $h$ can be dropped.</p>
+<p>What <i>is</i> invariant? The linearised Riemann tensor:</p>
+$$@Linearised Riemann tensor@ R^{(1)}_{\mu\nu\rho\sigma}=\tfrac12\big(\pd_\rho\pd_\nu h_{\mu\sigma}+\pd_\sigma\pd_\mu h_{\nu\rho}-\pd_\sigma\pd_\nu h_{\mu\rho}-\pd_\rho\pd_\mu h_{\nu\sigma}\big)\tag{6.7}$$
+<p>Under (6.3) it changes by third‑derivative terms in $\xi$ that cancel identically, because partial derivatives commute. Gauge transformations change $h$ but not the curvature, so physical conclusions should be phrased in terms of such quantities (tidal fields).</p>
+
+<h3 id="s6-1-2">6.1.2 Linearised field equations</h3>
+<p><mark class="no">The perturbation $h_{\mu\nu}$ behaves mathematically like a field on Minkowski spacetime and, in linearised gravity, is often called the</mark> <b>gravitational field</b> (starred in the annotated notes). To first order:</p>
+$$G^{(1)}_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}\tag{6.8}$$
+$$G^{(1)}_{\mu\nu}=\tfrac12\Big(\pd_\alpha\pd_\mu h^\alpha{}_\nu+\pd_\alpha\pd_\nu h^\alpha{}_\mu-\square h_{\mu\nu}-\pd_\mu\pd_\nu h-\eta_{\mu\nu}\big[\pd_\alpha\pd_\beta h^{\alpha\beta}-\square h\big]\Big)\tag{6.9}$$
+$$@d'Alembert operator@ \square\equiv\eta^{\alpha\beta}\pd_\alpha\pd_\beta=-\frac1{c^2}\frac{\pd^2}{\pd t^2}+\nabla^2\tag{6.10}$$
+
+<h3 id="s6-1-3">6.1.3 ★ Lorenz gauge and the wave equation</h3>
+<p><b>Gauge fixing</b> means choosing a coordinate convention that simplifies the equations without changing the physics. The standard choice is the <b>Lorenz</b> (harmonic, de Donder) gauge, written with the <b>trace‑reversed</b> perturbation:</p>
+$$@★ Lorenz gauge@ \pd^\mu\bar h_{\mu\nu}=0,\qquad\bar h_{\mu\nu}\equiv h_{\mu\nu}-\tfrac12\eta_{\mu\nu}h\tag{6.11}$$
+<details class="deriv" open><summary>Step by step (added): why this collapses (6.9)</summary>
+<p><b>1.</b> Substitute $h_{\mu\nu}=\bar h_{\mu\nu}-\tfrac12\eta_{\mu\nu}\bar h$ (note $\bar h=-h$, hence "trace‑reversed").</p>
+<p><b>2.</b> All terms in (6.9) that contain $\bar h$ without a divergence cancel except one, leaving</p>
+$$G^{(1)}_{\mu\nu}=\tfrac12\big(-\square\bar h_{\mu\nu}+\pd_\mu\pd^\alpha\bar h_{\alpha\nu}+\pd_\nu\pd^\alpha\bar h_{\alpha\mu}-\eta_{\mu\nu}\pd^\alpha\pd^\beta\bar h_{\alpha\beta}\big)$$
+<p><b>3.</b> In Lorenz gauge only $-\tfrac12\square\bar h_{\mu\nu}$ survives.</p></details>
+$$@★ Linearised Einstein equations@ \square\bar h_{\mu\nu}=-\frac{16\pi G}{c^4}T_{\mu\nu}\tag{6.12}$$
+$$@★ Vacuum wave equation@ \square\bar h_{\mu\nu}=0\tag{6.13}$$
+<p>Its solutions are waves travelling at the speed of light.</p>
+
+<h3 id="s6-1-4">6.1.4 What exactly is gravitational radiation?</h3>
+<div class="box key"><p class="bt">Definition</p><p><mark>Gravitational radiation is the part of the gravitational field that propagates freely in vacuum and carries energy to infinity.</mark></p></div>
+<p>Far from the source lies the <b>wave zone</b>, where the radiative part (falling off as $1/r$) dominates over static and near‑field parts, propagates independently of the source's internal details, is well described by linear theory (so superposition holds) and carries energy and momentum away. Solutions describing this regime are gravitational waves.</p>
+
+<h3 id="s6-1-5">6.1.5 ★ From Lorenz gauge to TT gauge</h3>
+<p>The Lorenz condition does not fix the coordinates completely. The trace‑reversed field transforms as</p>
+$$\bar h_{\mu\nu}\to\bar h'_{\mu\nu}=\bar h_{\mu\nu}-\pd_\mu\xi_\nu-\pd_\nu\xi_\mu+\eta_{\mu\nu}\pd_\alpha\xi^\alpha\tag{6.14}$$
+<p>and taking the divergence,</p>
+$$\pd^\mu\bar h'_{\mu\nu}=\pd^\mu\bar h_{\mu\nu}-\square\xi_\nu\tag{6.15}$$
+<p>So Lorenz gauge is preserved if</p>
+$$\square\xi_\nu=0\tag{6.16}$$
+<p>These <b>residual gauge transformations</b> can be used, in vacuum, to impose the <b>transverse–traceless (TT) gauge</b>:</p>
+$$@★ TT gauge conditions@ h^{\rm TT}_{0\mu}=0,\qquad\pd^ih^{\rm TT}_{ij}=0,\qquad h^{{\rm TT}\,i}{}_i=0\tag{6.17}$$
+<p>These are conditions on $\xi^\mu$, imposed one after another together with $\square\xi_\mu=0$; each acts on the freedom left by the previous ones.</p>
+<details class="deriv" open><summary>Step by step: from ten components to two</summary>
+<p><b>1. A plane wave.</b></p>
+$$\bar h_{\mu\nu}={\rm Re}\big[\bar A_{\mu\nu}e^{ik_\alpha x^\alpha}\big],\qquad k_\alpha k^\alpha=0\tag{6.18}$$
+<p>($\bar A_{\mu\nu}$ = constant amplitudes, $k^\mu$ = null wave vector.) For travel along $+z$ with angular frequency $\omega$:</p>
+$$k_\alpha x^\alpha=\omega\left(-t+\frac zc\right)\tag{6.19}$$
+$$k^\mu=\left(\frac\omega c,0,0,\frac\omega c\right),\qquad k_\mu=\left(-\frac\omega c,0,0,\frac\omega c\right)\tag{6.20}$$
+<p><b>2. Lorenz condition</b> becomes algebraic: four relations, 10 → 6 components.</p>
+$$k^\mu\bar A_{\mu\nu}=0\tag{6.21}$$
+$$\bar A_{0\nu}+\bar A_{3\nu}=0\tag{6.22}$$
+<p><b>3. Residual freedom:</b> take $\xi^\mu=\epsilon^\mu e^{ik_\alpha x^\alpha}$ (it solves $\square\xi=0$), four constants $\epsilon^\mu$:</p>
+$$\bar A_{\mu\nu}\to\bar A'_{\mu\nu}=\bar A_{\mu\nu}-i\big(k_\mu\epsilon_\nu+k_\nu\epsilon_\mu\big)+i\,\eta_{\mu\nu}k_\alpha\epsilon^\alpha\tag{6.23}$$
+<p><b>4. Remove the time components</b> ($\bar A'_{0\nu}=0$):</p>
+$$\epsilon_0-\epsilon_3=i\frac c\omega\bar A_{00}\tag{6.24}$$
+$$\epsilon_1=i\frac c\omega\bar A_{01}\tag{6.25}$$
+$$\epsilon_2=i\frac c\omega\bar A_{02}\tag{6.26}$$
+$$\epsilon_0-\epsilon_3=-i\frac c\omega\bar A_{03}\tag{6.27}$$
+<p>This looks over‑constrained, but (6.24) and (6.27) agree because Lorenz gauge forces $\bar A_{03}=-\bar A_{00}$. The result $\bar A'_{00}=\bar A'_{01}=\bar A'_{02}=\bar A'_{03}=0$ is the <b>temporal gauge</b>.</p>
+<p><b>5. Transversality comes free.</b> With (6.22), $\bar A'_{0\nu}=0$ implies $\bar A'_{3\nu}=0$. Only $\bar A'_{11}$, $\bar A'_{12}=\bar A'_{21}$, $\bar A'_{22}$ can be non‑zero: the wave lives entirely in the plane perpendicular to its motion.</p>
+<p><b>6. Remove the trace.</b> $\epsilon_1,\epsilon_2$ and $\epsilon_0-\epsilon_3$ are fixed, but $\epsilon_0+\epsilon_3$ is still free. Choose it to set $\bar A'_{11}+\bar A'_{22}=0$:</p>
+$$\epsilon_0+\epsilon_3=\frac i2\frac c\omega\big(\bar A_{11}+\bar A_{22}\big)\tag{6.28}$$</details>
+<fig name="dof">Counting degrees of freedom: 10 components, minus 4 from the Lorenz condition, minus 4 from the residual gauge, leaves 2 physical polarisations.</fig>
+<p>TT gauge is therefore not eight independent conditions imposed at once. Because $k^\mu$ is null, time and longitudinal components are not independent, and one gauge parameter is left over to kill the trace. For propagation along $+z$:</p>
+$$@★ TT amplitude matrix@ A^{\rm TT}_{\mu\nu}=\begin{pmatrix}0&0&0&0\\0&A_+&A_\times&0\\0&A_\times&-A_+&0\\0&0&0&0\end{pmatrix}\tag{6.29}$$
+$$A^{\rm TT}_{\mu\nu}=A_+\,e^+_{\mu\nu}+A_\times\,e^\times_{\mu\nu}\tag{6.30}$$
+<p>$e^+,e^\times$ are the <b>polarisation basis tensors</b>. In TT gauge $h$ is traceless, so $\bar h^{\rm TT}_{\mu\nu}=h^{\rm TT}_{\mu\nu}$. A general (non‑monochromatic) plane wave:</p>
+$$@★ Plane gravitational wave@ h^{\rm TT}_{\mu\nu}(t,z)=\begin{pmatrix}0&0&0&0\\0&h_+&h_\times&0\\0&h_\times&-h_+&0\\0&0&0&0\end{pmatrix},\quad h_{+,\times}=h_{+,\times}\!\left(t-\frac zc\right)\tag{6.31}$$
+<p>This covers bursts, chirps (§6.3.2) and any superposition. <b>Gravitational waves have two independent polarisation states</b>, the two degrees of freedom of a massless spin‑2 field (helicities $\pm2$).</p>
+<details class="adv"><summary>TT gauge and Lorentz invariance</summary>
+<p>TT gauge is a convenient choice for the wave zone, relative to a chosen class of observers. It is <i>not</i> preserved by Lorentz boosts, which mix time and space and spoil $h_{0\mu}=0$, $\pd^ih_{ij}=0$, $h^i{}_i=0$. No information is lost: the linearised equations and curvature are Lorentz covariant, and the existence and number of polarisations are invariant. After changing inertial frame one can always apply a further gauge transformation to restore TT form. TT is <b>frame‑adapted</b> (its coordinates follow freely falling observers and their proper time), while physical observables are frame‑independent.</p></details>
+<p>TT gauge imposes no new physics; it displays the two radiative degrees of freedom. The transversality of radiation is a physical, gauge‑independent property that TT gauge makes visible in $h$.</p>
+<details class="adv"><summary>Added: how to project onto TT form for any direction n</summary>
+<p>With $P_{ij}=\delta_{ij}-n_in_j$ (projector perpendicular to $\vb n$),</p>
+$$\Lambda_{ij,kl}=P_{ik}P_{jl}-\tfrac12P_{ij}P_{kl},\qquad h^{\rm TT}_{ij}=\Lambda_{ij,kl}\,h_{kl}$$
+<p>This is the "TT" operation used in the quadrupole formula below.</p></details>
+
+<h2 id="s6-2">6.2 Observable effects</h2>
+<h3 id="s6-2-1">6.2.1 Geodesic motion in a weak wave</h3>
+<p>A freely falling particle obeys</p>
+$$\frac{d^2x^\mu}{d\tau^2}+\Gamma^\mu{}_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau}=0\tag{6.32}$$
+$$\Gamma^\mu{}_{\alpha\beta}=\tfrac12\eta^{\mu\nu}\big(\pd_\alpha h_{\beta\nu}+\pd_\beta h_{\alpha\nu}-\pd_\nu h_{\alpha\beta}\big)+\mathcal O(h^2)\tag{6.33}$$
+<p>For slow particles $dx^0/d\tau\simeq c$ and $dx^i/d\tau\ll c$, so</p>
+$$\frac{d^2x^i}{dt^2}\simeq-c^2\Gamma^i{}_{00}=-\frac{c^2}2\big(2\pd_0h_{0i}-\pd_ih_{00}\big),\qquad\pd_0\equiv\frac1c\pd_t\tag{6.34}$$
+<p>In TT gauge $h_{00}=h_{0i}=0$, hence $\Gamma^i{}_{00}=0$ and, for a particle initially at rest,</p>
+$$\frac{d^2x^i}{dt^2}=0\quad\Rightarrow\quad x^i={\rm constant}\tag{6.35}$$
+<p>This does <b>not</b> mean the wave does nothing. We have chosen coordinates that move with the freely falling masses. The effect is in the <b>proper distance</b> between them, from the spatial line element at fixed $t$:</p>
+$$@★ Proper distance in TT gauge@ dL^2=\big(\delta_{ij}+h^{\rm TT}_{ij}\big)dx^i\,dx^j\tag{6.36}$$
+<p>Coordinate separations stay fixed while $h^{\rm TT}_{ij}(t)$ makes the physical separation $L(t)$ oscillate. The observable is the dimensionless <b>strain</b></p>
+$$@★ Strain@ h(t)\equiv\frac{\Delta L(t)}{L}\tag{6.37}$$
+<div class="box tip"><p class="bt">Added: watch the factor ½</p><p>For one arm along $x$ and a pure plus wave, (6.36) gives $L(t)=L\sqrt{1+h_+}\simeq L(1+\tfrac12h_+)$, so that single arm changes by $\Delta L/L=h_+/2$. The <i>difference</i> between the $x$ and $y$ arms is $h_+L$ (§6.4). Read (6.37) as the definition of the measured differential strain.</p></div>
+
+<h3 id="s6-2-2">6.2.2 ★ Geodesic deviation: the gauge-independent view</h3>
+<p>Geodesic deviation (§3.10.3) relates the relative acceleration of neighbouring free‑fall worldlines to curvature, independently of coordinates (and of gauge at linear order). With separation $w^\mu$ and four‑velocity $u^\mu$:</p>
+$$\frac{D^2w^\mu}{D\tau^2}=-R^\mu{}_{\nu\rho\sigma}\,u^\nu w^\rho u^\sigma\tag{6.38}$$
+<details class="deriv" open><summary>Step by step: the detector equation</summary>
+<p><b>1.</b> Work in the freely falling frame of a reference worldline (e.g. the detector's centre of mass) with Fermi normal coordinates (§4.2.4). There covariant derivatives become ordinary ones, and slow neighbours have $u^\mu\simeq(c,0,0,0)$:</p>
+$$\frac{d^2w^\mu}{d\tau^2}=-c^2R^\mu{}_{0\sigma0}\,w^\sigma\tag{6.39}$$
+<p><b>2.</b> The separation compares events at equal proper time, so $u_\mu w^\mu=0$, giving $w^0=0$:</p>
+$$\frac{d^2w^i}{d\tau^2}=-c^2R^i{}_{0j0}\,w^j\tag{6.40}$$
+<p><b>3.</b> Use $\tau\simeq t$, lower the index and use the pair symmetry of Riemann. From here on, as in the notes, the label "0" in $R_{0i0j}$ refers to $t$ rather than $ct$, which absorbs the $c^2$:</p>
+$$\frac{d^2w_i}{dt^2}=-R_{0i0j}\,w^j\tag{6.41}$$</details>
+<div class="box check"><p class="bt">Check this in the notes (eqs. 6.38–6.40)</p><p>The printed forms $-R^\mu{}_{\nu\rho\sigma}u^\nu u^\rho w^\sigma$ and $-c^2R^\mu{}_{00\sigma}w^\sigma$ have the opposite sign to eq. (3.156) of these notes, because the last two indices are swapped. The versions above agree with (3.156), and lead to the correct results (6.41) and (6.43).</p></div>
+<p>For a plane wave in TT gauge,</p>
+$$R^{(1)}_{0i0j}=-\frac12\frac{\pd^2h^{\rm TT}_{ij}}{\pd t^2}\tag{6.42}$$
+$$@★ Tidal acceleration from a GW@ \frac{d^2w_i}{dt^2}=\frac12\,\frac{\pd^2h^{\rm TT}_{ij}}{\pd t^2}\,w^j\tag{6.43}$$
+<p>Waves are measurable because they produce a <b>time‑dependent tidal field</b> in the observer's local frame. Since linearised Riemann is gauge invariant, this is a gauge‑invariant statement.</p>
+<details class="adv"><summary>Footnote: electric and magnetic parts of the Weyl tensor</summary>
+<p>Relative to an observer $u^\mu$, the <b>electric</b> tidal part $E_{\mu\nu}=C_{\mu\alpha\nu\beta}u^\alpha u^\beta$ reduces to the Newtonian tidal field $\pd_i\pd_j\Phi$. In the comoving frame it is purely spatial, $E_{ij}=C_{i0j0}$, and in vacuum $R=C$, so $E_{ij}=R_{i0j0}=R_{0i0j}$. The <b>magnetic</b> part $B_{\mu\nu}$ has no Newtonian analogue and causes frame dragging. Both are spatial, symmetric and traceless in vacuum; the names copy electromagnetism.</p></details>
+<div class="box key"><p class="bt">★ What is real</p><ul>
+<li>$h_{\mu\nu}$ is not directly observable: it changes under gauge transformations. "$h\neq0$" alone does not prove a wave is present.</li>
+<li>Whether free particles "move" depends on the gauge. Motion needs a "relative to what".</li>
+<li>A wave is real if it produces curvature: in vacuum, a non‑zero $R^{(1)}_{\mu\nu\rho\sigma}(t,\vb x)$.</li>
+<li>One can choose coordinates in which individual masses sit still, but the oscillating <b>proper distance</b> between them cannot be gauged away.</li></ul></div>
+<details class="adv"><summary>TT gauge versus detector frame</summary>
+<p><b>TT frame:</b> adapted to waves in vacuum; free masses initially at rest keep their coordinates, and the wave appears in the spatial metric. <b>Detector (local inertial) frame:</b> tied to the detector's worldline; the metric is locally Minkowskian and the wave appears as tidal forces moving the test masses (geodesic deviation). The two are related by a gauge transformation. The observable, the relative separation (strain), is the same.</p></details>
+
+<h3 id="s6-2-3">6.2.3 ★ How + and × act on matter</h3>
+<p>Take a ring of free particles in the $(x,y)$ plane and a wave travelling along $z$.</p>
+<ul><li><b>Pure plus</b> ($h_\times=0$): the ring is stretched along $x$ and squeezed along $y$; half a period later the roles swap. The pattern is aligned with the axes.</li>
+<li><b>Pure cross</b> ($h_+=0$): the same, rotated by $45^\circ$.</li></ul>
+<fig name="polar">Fig. 6.1, redrawn: one period $T=2\pi/\omega$ of a wave travelling along $z$, and the ring of free particles at quarter periods for each polarisation (amplitude hugely exaggerated).</fig>
+<widget name="polarization">Drive a ring of test masses with plus, cross, or a circular mixture of the two.</widget>
+
+<h2 id="s6-3">6.3 Emission of gravitational waves</h2>
+
+<flow title="From a source to a chirp">
+a: Retarded solution of the wave equation @@ s6-3
+b: Far away, slow source: expand @@ s6-3
+c*: Strain from $\ddot Q_{ij}$ @@ s6-3
+d: Waves carry energy away @@ s6-3-1
+e: Binary orbit loses energy and shrinks @@ s6-3-2
+f*: Frequency and amplitude rise: the chirp @@ s6-3-2
+a > b
+b > c
+c > d
+d > e
+e > f
+</flow>
+
+<p>Now keep the source:</p>
+$$\square\bar h_{\mu\nu}=-\frac{16\pi G}{c^4}T_{\mu\nu}\tag{6.44}$$
+<p>This is a driven wave equation, solved with the <b>retarded Green's function</b> (the response to a point impulse, respecting causality):</p>
+$$G_{\rm ret}(t,\vb x;t',\vb x')=\frac{\delta\big(t-t'-|\vb x-\vb x'|/c\big)}{4\pi|\vb x-\vb x'|}\tag{6.45}$$
+$$\bar h_{\mu\nu}(t,\vb x)=\frac{16\pi G}{c^4}\int d^3x'\int dt'\,G_{\rm ret}\,T_{\mu\nu}(t',\vb x')\tag{6.46}$$
+<p>The $\delta$ function does the $t'$ integral:</p>
+$$@★ Retarded solution@ \bar h_{\mu\nu}(t,\vb x)=\frac{4G}{c^4}\int\frac{T_{\mu\nu}\big(t-\frac{|\vb x-\vb x'|}c,\vb x'\big)}{|\vb x-\vb x'|}\,d^3x'\tag{6.47}$$
+<p>Each piece of the source contributes what it was doing one light‑travel time ago.</p>
+
+<h4>Far zone and long wavelength</h4>
+<fig name="farzone">The geometry of the far‑zone expansion: source of size $d$, observer at distance $r\gg d$ in direction $\vb n$.</fig>
+<p>With $r=|\vb x|\gg d$ and $\vb n=\vb x/r$:</p>
+$$|\vb x-\vb x'|=r-\vb n\cdot\vb x'+\mathcal O(d^2/r),\qquad\frac1{|\vb x-\vb x'|}=\frac1r+\mathcal O(d/r^2)\tag{6.48}$$
+$$\bar h_{\mu\nu}\simeq\frac{4G}{c^4r}\int T_{\mu\nu}\Big(t-\frac rc+\frac{\vb n\cdot\vb x'}c,\vb x'\Big)d^3x'\tag{6.49}$$
+<p>Expand about the retarded time $u=t-r/c$ (dot $=\pd/\pd u$, which for fixed $r$ equals $\pd/\pd t$):</p>
+$$T_{\mu\nu}\Big(u+\frac{\vb n\cdot\vb x'}c\Big)=T_{\mu\nu}(u,\vb x')+\frac{\vb n\cdot\vb x'}c\,\dot T_{\mu\nu}(u,\vb x')+\dots\tag{6.50}$$
+<p>Each successive term is smaller by about $(d/c)\,\omega\simeq d/\lambda$, with $\lambda=2\pi c/\omega$ the wavelength. For $\lambda\gg d$ keep only the first term, i.e. ignore light‑travel delays <i>inside</i> the source.</p>
+<h4>Slow motion</h4>
+<p>For a self‑gravitating source of mass $M$ and size $d$ the internal dynamics set the timescale:</p>
+$$v\simeq\sqrt{\frac{GM}d}\quad\Rightarrow\quad\omega\simeq\sqrt{\frac{GM}{d^3}}\simeq\frac vd\tag{6.51}$$
+$$\frac{2\pi c}\omega\gg d\quad\Rightarrow\quad v\ll c\tag{6.52}$$
+<p>So "long wavelength" means "slow motion". Then $T^{00}\simeq\rho c^2$, $T^{0i}\simeq\rho cv^i$, while $T^{ij}\simeq\rho v^iv^j$ is smaller by $v^2/c^2$.</p>
+
+<h4>★ Trading stresses for the mass quadrupole</h4>
+<p>We need $\int T^{ij}d^3x$, which is awkward. Conservation laws turn it into something simple.</p>
+<details class="deriv" open><summary>Step by step: the virial-type identity</summary>
+<p><b>1. Conservation</b> $\pd_\mu T^{\mu\nu}=0$:</p>
+$$\pd_0T^{00}+\pd_kT^{k0}=0\tag{6.53}$$
+$$\pd_0T^{0i}+\pd_kT^{ki}=0\tag{6.54}$$
+<p>With $\pd_0=\pd_t/c$:</p>
+$$\pd_tT^{00}=-c\,\pd_kT^{k0}\tag{6.55}$$
+$$\pd_tT^{0i}=-c\,\pd_kT^{ki}\tag{6.56}$$
+<p><b>2. Define the mass quadrupole moment</b> (not yet trace‑free):</p>
+$$I^{ij}(t)\equiv\frac1{c^2}\int x^ix^jT^{00}\,d^3x=\int x^ix^j\rho\,d^3x\tag{6.57}$$
+<p><b>3. Differentiate once:</b></p>
+$$\dot I^{ij}=\frac1{c^2}\int x^ix^j\,\pd_tT^{00}\,d^3x\tag{6.58}$$
+<p>Insert (6.55) and integrate by parts; surface terms vanish because the source is localised:</p>
+$$\dot I^{ij}=-\frac1c\int x^ix^j\pd_kT^{k0}=\frac1c\int\pd_k(x^ix^j)T^{k0}=\frac1c\int\big(x^jT^{i0}+x^iT^{j0}\big)d^3x\tag{6.59}$$
+<p><b>4. Differentiate again:</b></p>
+$$\ddot I^{ij}=\frac1c\int\big(x^j\pd_tT^{i0}+x^i\pd_tT^{j0}\big)d^3x\tag{6.60}$$
+<p>Use (6.56) and the symmetry $T^{i0}=T^{0i}$, then integrate by parts once more:</p>
+$$\ddot I^{ij}=-\int\big(x^j\pd_kT^{ki}+x^i\pd_kT^{kj}\big)=\int\big(\delta^j_kT^{ki}+\delta^i_kT^{kj}\big)=2\int T^{ij}\,d^3x\tag{6.61}$$</details>
+$$@★ Virial identity@ \int T^{ij}(u,\vb x')\,d^3x'=\frac12\frac{d^2I^{ij}}{du^2}\tag{6.62}$$
+<h4>The 1/r radiative field</h4>
+<p>Insert into the leading term of (6.49):</p>
+$$\bar h_{ij}\simeq\frac{4G}{c^4r}\int T_{ij}(u,\vb x')\,d^3x'=\frac{2G}{c^4r}\frac{d^2I_{ij}}{du^2}\tag{6.63}$$
+<p>Only the TT part is observable. Split $I_{ij}=Q_{ij}+\tfrac13\delta_{ij}I$ with $Q^i{}_i=0$. TT projection kills the pure‑trace piece, so $(\ddot I_{ij})^{\rm TT}=(\ddot Q_{ij})^{\rm TT}$, where</p>
+$$@Trace-free quadrupole@ Q_{ij}\equiv I_{ij}-\tfrac13\delta_{ij}I^k{}_k\tag{6.64}$$
+$$@★★ Quadrupole formula@ h^{\rm TT}_{ij}(t,\vb x)=\frac{2G}{c^4r}\,\ddot Q^{\rm TT}_{ij}\Big(t-\frac rc\Big)\tag{6.65}$$
+<nota>
+$d,\ r,\ \lambda$ :: source size, distance, wavelength :: the expansion needs $d\ll\lambda$ and $d\ll r$
+$u=t-r/c$ :: retarded time :: when the signal left the source
+$I_{ij}$ :: second moment of the mass distribution :: measures shape
+$Q_{ij}$ :: trace-free quadrupole :: the part that can radiate
+$2G/c^4$ :: coupling, $\approx1.65\times10^{-44}\,{\rm s^2kg^{-1}m^{-1}}$ :: why strains are tiny
+</nota>
+
+<h4>Why is the signal so weak?</h4>
+<div class="cards3">
+<div class="box def"><p class="bt">1. Weak coupling</p><p>$2G/c^4\approx1.6\times10^{-44}$ in SI units.</p></div>
+<div class="box def"><p class="bt">2. Distance</p><p>Amplitude falls as $1/r$, like electromagnetic waves, and many sources are hundreds of megaparsecs away.</p></div>
+<div class="box def"><p class="bt">3. Quadrupole only</p><p>Only a rapidly changing non‑spherical mass distribution radiates. Most systems are nearly symmetric; compact binaries are the great exception.</p></div></div>
+<p>Order of magnitude, with $\ddot Q\sim Mv^2$:</p>
+$$@★ Strain estimate@ h\sim\frac G{c^4}\frac{Mv^2}{r}=\left(\frac{GM}{rc^2}\right)\left(\frac vc\right)^2\tag{6.66}$$
+<p>A large strain needs large compactness <i>and</i> $v\sim c$.</p>
+<div class="box example"><p class="bt">Could we make GWs in a lab?</p><p>Cars of $M\sim10^3\,{\rm kg}$ moving at $100\,{\rm km/h}$ so as to change the quadrupole give $h\sim10^{-41}$ at $1\,{\rm km}$: about twenty orders of magnitude below what detectors can see, at frequencies far below $1\,{\rm Hz}$, outside the ground‑based band.</p></div>
+<div class="box law"><p class="bt">Why radiation starts at the quadrupole</p>
+<p><b>Monopole</b> = total mass‑energy. It is conserved for an isolated system, so it cannot vary: no monopole radiation.</p>
+<p><b>Dipole</b> ∝ position of the centre of mass. Its first derivative is the total momentum, which is conserved, so the second derivative vanishes: no dipole radiation.</p>
+<p><b>Quadrupole</b> = distortion of the mass distribution. Its second derivative need not vanish: it is the leading source. Gravitational radiation is sourced by the <b>accelerated change of shape</b> of a mass distribution.</p></div>
+<fig name="multipoles">Monopole (total mass, conserved), dipole (centre of mass, moves uniformly) and quadrupole (shape, free to change).</fig>
+
+<h3 id="s6-3-1">6.3.1 Energy carried by gravitational waves</h3>
+<p>Localising gravitational energy is subtle. By the equivalence principle one can always choose a freely falling frame where the metric is Minkowskian with vanishing first derivatives at a point, so any local energy density built from them can be transformed away: <b>gravitational energy has no local tensorial density</b>. Only global, asymptotic or averaged definitions exist. (The same issue affects mass, which is defined through constructions such as ADM or Bondi mass: mass is not something found at a point but something spacetime has as a whole.)</p>
+<p>In the wave zone one defines an effective stress–energy tensor (the <b>Isaacson tensor</b>), averaged over several wavelengths; the flux is quadratic in first time derivatives of $h^{\rm TT}$:</p>
+$$@Isaacson stress–energy tensor@ t^{\rm GW}_{\mu\nu}=\frac{c^4}{32\pi G}\Big\langle\pd_\mu h^{\rm TT}_{ij}\,\pd_\nu h^{ij}_{\rm TT}\Big\rangle\tag{6.67}$$
+$$t^{\rm GW}_{00}=\frac{c^2}{32\pi G}\Big\langle\dot h^{\rm TT}_{ij}\dot h^{ij}_{\rm TT}\Big\rangle\tag{6.68}$$
+<p>$\langle\cdot\rangle$ = average over a region large compared with the wavelength. We can say the energy is within several wavelengths, not at a point. (Before averaging, the second‑order terms are gauge dependent and oscillate rapidly.) For a plane wave along $+z$, $\dot h_{ij}\dot h^{ij}=2(\dot h_+^2+\dot h_\times^2)$, so the energy density and flux are</p>
+$$@★ GW energy density and flux@ t_{00}=\frac{c^2}{16\pi G}\big\langle\dot h_+^2+\dot h_\times^2\big\rangle,\qquad F=c\,t_{00}=\frac{c^3}{16\pi G}\big\langle\dot h_+^2+\dot h_\times^2\big\rangle\tag{6.69}$$
+<p>Flux equals $c$ times energy density, as expected for radiation.</p>
+<div class="box check"><p class="bt">Check this in the notes (eq. 6.69)</p><p>The notes print $32\pi G$ in the $h_+,h_\times$ form. Since $h_{ij}h^{ij}$ counts $h_+$ twice (the $xx$ and $yy$ entries) and $h_\times$ twice ($xy$ and $yx$), eq. (6.68) gives $16\pi G$.</p></div>
+<p>Integrating the flux over a large sphere and using (6.65):</p>
+$$@★★ Quadrupole luminosity@ P\equiv-\frac{dE}{dt}=\frac{G}{5c^5}\Big\langle\dddot Q_{ij}\,\dddot Q^{ij}\Big\rangle\tag{6.70}$$
+<p>($\langle\cdot\rangle$ here = time average over several GW periods.)</p>
+
+<h3 id="s6-3-2">6.3.2 ★ Gravitational waves from a compact binary</h3>
+<p>The key sources for ground detectors are binaries of neutron stars and/or black holes: masses $m_1,m_2$, quasi‑circular orbit of separation $a$ and orbital angular frequency $\Omega$.</p>
+<fig name="binary">A quasi‑circular binary: separation $a$, orbital angular frequency $\Omega$, orbital angular momentum $\vb L$ inclined by $\iota$ to the line of sight.</fig>
+<h4>★ Frequency</h4>
+$$@★ GW frequency of a circular binary@ f_{\rm GW}=\frac{\omega_{\rm GW}}{2\pi}\simeq\frac\Omega\pi=2f_{\rm orb}\tag{6.71}$$
+<details class="deriv" open><summary>Step by step (added from the notes' footnote): why twice, and how strong</summary>
+<p><b>1.</b> Relative position $\vb r=a(\cos\Omega t,\sin\Omega t,0)$ and $I_{ij}=\mu\,r_ir_j$, with reduced mass $\mu=m_1m_2/M$.</p>
+<p><b>2.</b> Double‑angle formulas give</p>
+$$I_{xx}=\tfrac12\mu a^2(1+\cos2\Omega t),\quad I_{yy}=\tfrac12\mu a^2(1-\cos2\Omega t),\quad I_{xy}=\tfrac12\mu a^2\sin2\Omega t$$
+<p>Everything oscillates at $2\Omega$: swapping the two bodies (half an orbit) restores the same quadrupole.</p>
+<p><b>3.</b> Seen face‑on from distance $r$, (6.65) gives</p>
+$$h_+=-\frac{4G\mu a^2\Omega^2}{c^4r}\cos2\Omega t,\qquad h_\times=-\frac{4G\mu a^2\Omega^2}{c^4r}\sin2\Omega t$$
+<p><b>4.</b> Differentiate three times and use (6.70): $\dddot Q_{ij}\dddot Q^{ij}=32\mu^2a^4\Omega^6$, so $P=\dfrac{32}{5}\dfrac{G\mu^2a^4\Omega^6}{c^5}$. Eliminating $a$ with Kepler's law $\Omega^2a^3=GM$ gives (6.75) below.</p></details>
+<p>As the binary radiates, the separation shrinks, the frequency rises, and the waveform <b>chirps</b> (an upward sweep, like a bird call). Energy balance:</p>
+$$@★ Energy balance@ \frac{dE_{\rm orb}}{dt}=-P_{\rm GW}\tag{6.72}$$
+<p>This links the measured phase evolution to the masses.</p>
+<h4>★ The chirp mass</h4>
+<p>In the <b>inspiral</b>, quadrupole radiation plus Newtonian orbits suffice, and the masses enter only through</p>
+$$@★★ Chirp mass@ \mathcal M\equiv\mu^{3/5}M^{2/5}=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}\tag{6.73}$$
+<details class="deriv" open><summary>Step by step: from energy balance to the chirp</summary>
+<p><b>1.</b> Newtonian binding energy of a circular orbit:</p>
+$$E(\Omega)=-\tfrac12\mu\,(GM\Omega)^{2/3}\tag{6.74}$$
+<p><b>2.</b> Quadrupole luminosity:</p>
+$$P=-\frac{dE}{dt}=\frac{32}5\frac{G^{7/3}}{c^5}\mu^2M^{4/3}\Omega^{10/3}\tag{6.75}$$
+<p><b>3.</b> Since $dE/dt=-\tfrac13\mu(GM)^{2/3}\Omega^{-1/3}\dot\Omega$, solve for $\dot\Omega$:</p>
+$$\dot\Omega=\frac{96}5\frac{G^{5/3}}{c^5}\mu M^{2/3}\,\Omega^{11/3}\tag{6.76}$$
+<p><b>4.</b> Notice</p>
+$$\mu M^{2/3}=\mathcal M^{5/3}\tag{6.77}$$
+$$\dot\Omega=\frac{96}5\left(\frac{G\mathcal M}{c^3}\right)^{5/3}\Omega^{11/3}\tag{6.78}$$
+<p><b>5.</b> Use $f_{\rm GW}=\Omega/\pi$.</p></details>
+$$@★★ Chirp equation@ \dot f_{\rm GW}=\frac{96}5\,\pi^{8/3}\left(\frac{G\mathcal M}{c^3}\right)^{5/3}f_{\rm GW}^{11/3}\tag{6.79}$$
+<p>Heavier binaries evolve faster, and the frequency shoots up near merger. The inspiral ends when the bodies reach relativistic separations and merge; two black holes leave a perturbed remnant that settles by emitting damped oscillations, the <b>ringdown</b>.</p>
+<div class="box example"><p class="bt">Added: time left before merger</p><p>Integrating (6.79) gives the time remaining when the signal is at frequency $f$: $\tau=\dfrac{5}{256}(\pi f)^{-8/3}\Big(\dfrac{G\mathcal M}{c^3}\Big)^{-5/3}$. For $\mathcal M\approx28M_\odot$ (GW150914) and $f=35\,{\rm Hz}$, $\tau\approx0.19\,{\rm s}$: that is why the signal lasted only a fraction of a second.</p></div>
+<h4>Inspiral strain</h4>
+$$@★ Inspiral strain@ h(t)=\frac4r\left(\frac{G\mathcal M}{c^2}\right)^{5/3}\left(\frac{\pi f_{\rm GW}(t)}{c}\right)^{2/3}\mathcal F(\iota,\psi)\cos\Phi(t)\tag{6.80}$$
+<nota>
+$r$ :: distance to the source (luminosity distance $d_L$ cosmologically) :: amplitude $\propto1/r$
+$f_{\rm GW}(t)$ :: instantaneous GW frequency :: rises during the chirp
+$\Phi(t)=\int2\pi f_{\rm GW}\,dt$ :: GW phase :: what matched filtering tracks
+$\iota$ :: inclination between orbital angular momentum and line of sight :: sets the mix of $h_+$ and $h_\times$
+$\psi$ :: polarisation angle :: orientation of the axes on the sky
+$\mathcal F(\iota,\psi)$ :: orientation and detector-response factor, of order 1 :: bundles the angles
+$F_+,F_\times$ :: antenna pattern functions :: how strongly a detector responds to each polarisation
+</nota>
+$$h_+(t)=\frac2r\left(\frac{G\mathcal M}{c^2}\right)^{5/3}\left(\frac{\pi f_{\rm GW}}c\right)^{2/3}(1+\cos^2\iota)\cos\Phi(t)\tag{6.81}$$
+$$h_\times(t)=\frac4r\left(\frac{G\mathcal M}{c^2}\right)^{5/3}\left(\frac{\pi f_{\rm GW}}c\right)^{2/3}\cos\iota\,\sin\Phi(t)\tag{6.82}$$
+$$@Detector strain@ h(t)=F_+h_+(t)+F_\times h_\times(t)\tag{6.83}$$
+<div class="box check"><p class="bt">Check this in the notes (eqs. 6.80–6.82): important for calculations</p><p>The notes print $(\pi f_{\rm GW})^{2/3}$. That is not dimensionless: it must be $(\pi f_{\rm GW}/c)^{2/3}$, as above (the step‑by‑step result for $h_+$ confirms it).</p></div>
+<div class="box example"><p class="bt">Added worked example: GW150914</p><p>With $\mathcal M\approx28M_\odot$ (so $G\mathcal M/c^2\approx41\,{\rm km}$), $f=150\,{\rm Hz}$, $r\approx410\,{\rm Mpc}$ and $\mathcal F=1$, eq. (6.80) gives $h\approx2\times10^{-21}$, the size LIGO saw.</p></div>
+<p><b>What a chirp tells us:</b> the chirp mass very precisely (from the phase), constraints on mass ratio and spins, luminosity distance and sky position, and the nature of the source. Because both $h$ and $\dot f$ depend on the masses only through $\mathcal M$ (as $\mathcal M^{5/3}$), $\mathcal M$ is the best measured parameter. Inclination is set by the ratio of the polarisations, but detectors see only combinations of them, so inclination, distance and polarisation angle are strongly degenerate. A detector network, and especially an electromagnetic counterpart, breaks the degeneracy.</p>
+<fig name="chirp">Computed leading‑order inspiral for $\mathcal M=28M_\odot$ from (6.79) and (6.80): strain and frequency against time before merger. Merger and ringdown are not modelled by these formulas and are omitted.</fig>
+<widget name="chirp">Binary chirp calculator: choose the two masses and the distance.</widget>
+
+<h2 id="s6-4">6.4 ★ Detection: interferometers and strain sensitivity</h2>
+<p><b>LIGO</b> (Laser Interferometer Gravitational‑Wave Observatory), <b>Virgo</b> and <b>KAGRA</b> (Kamioka Gravitational Wave Detector) are huge Michelson interferometers that measure tiny, time‑dependent differences between two perpendicular arms.</p>
+<fig name="interferometer">A Michelson interferometer with Fabry–Pérot arm cavities. LIGO arms are $L\simeq4\,{\rm km}$. Without a wave the returning beams cancel at the photodetector.</fig>
+<ol class="flow"><li>Beam splitter divides the laser light</li><li>Light travels both arms and reflects</li><li>Beams recombine in destructive interference</li><li>A wave changes the arms oppositely</li><li>Phase shift lets light reach the detector</li></ol>
+$$@Differential strain@ h(t)\equiv\frac{\Delta L_x(t)-\Delta L_y(t)}{L}$$
+<p>For $h\sim10^{-21}$, $\Delta L\sim hL\sim4\times10^{-18}\,{\rm m}$, about 400 times smaller than a proton's diameter ($\simeq1.7\times10^{-15}\,{\rm m}$; a proton is really a fuzzy bound state of quarks and gluons, not a hard sphere). This is possible thanks to a <b>Fabry–Pérot cavity</b> in each arm: light bounces many times, giving an effective path about 300 times the arm length.</p>
+<widget name="interferometer">Exaggerated interferometer: see how a plus‑polarised wave changes the arms and the light at the photodetector.</widget>
+<p><b>What it takes to reach $10^{-21}$:</b></p>
+<ul><li>ultra‑stable, high‑power lasers;</li>
+<li>mirrors polished and positioned to better than a nanometre;</li>
+<li>seismic isolation over many orders of magnitude (mirrors hang at the bottom of a four‑stage suspension);</li>
+<li>ultra‑high vacuum (no acoustic noise, little laser scattering);</li>
+<li>control of quantum noise: <b>shot noise</b> (random photon arrival) and <b>radiation‑pressure noise</b> (photons pushing mirrors);</li>
+<li>active feedback: thousands of seismometer and accelerometer channels drive actuators that cancel ground motion before it reaches the optics.</li></ul>
+<p>Seismic and suspension noise dominate at low frequencies; photon shot noise (with the finite cavity bandwidth) at high frequencies; in between lies a quiet "sweet spot".</p>
+<fig name="noise">Schematic only (no measured data): which noise limits which frequency range in a ground‑based detector.</fig>
+<div class="box check"><p class="bt">Check this in the notes (p. 218)</p><p>The notes place the best sensitivity "around tens of Hz". For LIGO‑type detectors the quietest region is nearer one hundred to a few hundred hertz; tens of hertz is already where low‑frequency noise rises steeply.</p></div>
+<p>The target $h\sim10^{-21}$ came from astrophysics: neutron‑star and black‑hole mergers hundreds of megaparsecs away should, by the quadrupole formula, arrive with this amplitude. The 2015 detection confirmed both the theory and the instruments.</p>
+
+<h3 id="s6-4-1">Does the wave not stretch the light too?</h3>
+<p>A common objection: "if the wave stretches the arm, it stretches the laser wavelength by the same factor, so there is no phase shift". This treats the wavelength as a fixed ruler. An interferometer is better seen as a <b>phase clock</b>: it compares the phase accumulated along two null paths.</p>
+<details class="deriv" open><summary>Step by step: light travel time in a wave</summary>
+<p><b>1.</b> Wave along $+z$ in TT gauge, arms along $x$ and $y$. Along $x$, light has</p>
+$$ds^2=0\quad\Rightarrow\quad-c^2dt^2+\big[1+h^{\rm TT}_{xx}(t)\big]dx^2\simeq0\tag{6.84}$$
+<p><b>2.</b> One way, from beam splitter ($x=0$, time $t_0$) to end mirror ($x=L$), using $t\simeq t_0+x/c$:</p>
+$$t^\to_x=\int_0^L\frac{dx}c\Big(1+\tfrac12h^{\rm TT}_{xx}\Big)\simeq\frac Lc+\frac1{2c}\int_0^Lh^{\rm TT}_{xx}(t_0+x/c)\,dx\tag{6.85}$$
+<p><b>3.</b> If the wave barely changes during a crossing ($\omega L/c\ll1$), the round trips are</p>
+$$t^{\rm rt}_x\simeq\frac{2L}c\Big(1+\tfrac12h_{xx}(t_0)\Big),\qquad t^{\rm rt}_y\simeq\frac{2L}c\Big(1+\tfrac12h_{yy}(t_0)\Big)\tag{6.86}$$
+<p><b>4.</b> For a plus wave overhead $h_{yy}=-h_{xx}\equiv-h_+$:</p>
+$$\Delta t_{\rm rt}\equiv t^{\rm rt}_x-t^{\rm rt}_y\simeq\frac{2L}c\,h_+(t_0)\tag{6.87}$$
+<p><b>5.</b> The output is a phase difference ($\omega_0,\lambda_0$ = laser angular frequency and wavelength):</p>
+$$\Delta\phi\simeq\omega_0\,\Delta t_{\rm rt}\simeq\omega_0\frac{2L}c\,h_+=\frac{4\pi L}{\lambda_0}\,h_+(t_0)\tag{6.88}$$</details>
+<p>Any wave‑induced fractional change of the light's frequency is of order $h$ and does not cancel this time‑delay signal. Locally light always moves at $c$; what the wave changes is the <b>light travel time</b>, differently in the two arms. The measured quantity is the relative phase at recombination, calibrated as an effective strain.</p>
+
+<h2 id="s6-5">6.5 From noisy data to a signal</h2>
+<p>The photodetector power is calibrated into a strain series $h(t)$ and analysed statistically. Raw output is dominated by noise (seismic motion, suspension thermal fluctuations, shot noise, Brownian noise), many orders of magnitude larger than the signal, so events are not visible as simple spikes.</p>
+<flow title="Data-analysis pipeline">
+a: Detector output, dominated by noise @@ s6-5
+b: Calibrate to strain $h(t)$ @@ s6-5
+c: Band-pass 35–350 Hz @@ s6-5
+d: Notch narrow lines, veto artefacts @@ s6-5
+e: Matched filtering against templates @@ s6-5-0
+f?: Seen in coincidence by separate detectors?
+g*: Candidate event: estimate source parameters @@ s6-5-1
+h: Rejected as noise
+a > b
+b > c
+c > d
+d > e
+e > f
+f > g : yes
+f > h : no
+</flow>
+
+<p>A simple band‑pass keeping $35$–$350\,{\rm Hz}$ removes most noise. Narrow lines (mechanical resonances, mains harmonics, injected calibration and alignment signals) are notched out, since they are several times larger than expected signals.</p>
+<fig name="noisy">Simulated illustration of the idea in Fig. 6.2: a weak chirp is invisible under large low‑frequency noise (top) and becomes visible after band‑pass filtering (bottom). The original shows real Livingston data, with raw fluctuations of order $10^{-18}$ (Creswell et al., JCAP 2017).</fig>
+<h3 id="s6-5-0">★ Matched filtering</h3>
+<p>GR predicts the waveform of well understood sources precisely. The detector output $s(t)$ is compared with a large bank of templates $\{h_\alpha(t)\}$, one per set of source parameters (masses, spins, orientation), through a noise‑weighted inner product:</p>
+$$@★ Matched-filter inner product@ (s|h_\alpha)=4\,{\rm Re}\int_0^\infty\frac{\tilde s(f)\,\tilde h^*_\alpha(f)}{S_n(f)}\,df\tag{6.89}$$
+<nota>
+$s(t)$ :: detector output :: signal plus noise
+$h_\alpha$ :: template number $\alpha$ :: a predicted waveform
+tilde, e.g. $\tilde s(f)$ :: Fourier transform :: description by frequency
+$S_n(f)$ :: noise power spectral density :: down-weights noisy frequencies
+star $^*$ :: complex conjugate :: aligns phases
+</nota>
+<p>A signal is claimed when the correlation passes a statistically significant threshold. The power lies in <b>phase sensitivity</b>: even far below the noise, a waveform whose phase stays coherent over very many cycles accumulates signal‑to‑noise ratio. Long, predictable inspirals are ideal.</p>
+<fig name="matched">Simulated illustration: correlating noisy data with the right template produces a sharp peak at the arrival time, although the signal is invisible by eye.</fig>
+<p>Templates are essential for detection itself, not only interpretation. They combine <b>post‑Newtonian</b> theory (early inspiral), <b>numerical relativity</b> (merger) and <b>perturbation theory</b> (ringdown). The agreement with data is a precision test of GR in the strong, dynamical regime. Finally, consistent signals in several detectors, with time delays compatible with the speed of light, suppress false alarms and constrain the sky position.</p>
+
+<h3 id="s6-5-h">Historical milestones</h3>
+<ul class="timeline">
+<li><b>1916–1918</b> Einstein predicts waves in linearised GR and identifies quadrupole radiation as leading.</li>
+<li><b>Mid 20th century</b> Long debate: real, or coordinate artefacts? Resolved by studying curvature, tides and energy flux in the wave zone.</li>
+<li><b>1957</b> Chapel Hill conference: the "sticky bead" argument (Bondi, Feynman). A wave does work on beads on a rod, heating it, so it carries energy.</li>
+<li><b>1960s</b> Joseph Weber's resonant bars: claimed detections not confirmed, but experimental GW physics is born.</li>
+<li><b>1974–1993</b> Hulse–Taylor binary pulsar PSR B1913+16: orbital period decay matches GW energy loss (indirect evidence; Nobel Prize 1993).</li>
+<li><b>2015–2016</b> LIGO detects GW150914, a binary black‑hole merger (Nobel Prize 2017).</li>
+<li><b>2017</b> GW170817: first binary neutron‑star merger with an electromagnetic counterpart.</li></ul>
+
+<h3 id="s6-5-1">6.5.1 ★ The first direct detection: GW150914</h3>
+<p>Observed on <b>14 September 2015</b> (announced 2016) by the two LIGO detectors, Hanford, Washington (H1) and Livingston, Louisiana (L1), about 3000 km apart, with a time delay of 6.9 ms. The signal lasted a fraction of a second in band and showed the chirp: frequency and amplitude rising, then an abrupt end at merger. It matched GR for two black holes of $36M_\odot$ and $29M_\odot$ spiralling together and ringing down into a single $62M_\odot$ black hole. It was the first observed black‑hole binary merger: such binaries exist and can merge within the age of the universe.</p>
+<div class="box example"><p class="bt">Where did the missing mass go?</p><p>$36+29-62=3M_\odot$: about $3M_\odot c^2\approx5\times10^{47}\,{\rm J}$ was radiated as gravitational waves.</p></div>
+<fig name="posterior">Parameter ranges for GW150914, read approximately from the dashed lines of Fig. 6.4 (Abbott et al., PRL 116, 241102, 2016). The original shows full probability distributions for two waveform families.</fig>
+<p>In the data (Fig. 6.3 of the notes) each site shows the observed strain of order $10^{-21}$, the numerical‑relativity prediction and reconstructions, a featureless residual after subtraction, and a time–frequency map with the rising chirp. The inclination is poorly determined: two separate regions are allowed, the larger one near $150^\circ$, and distance is correlated with it.</p>
+
+<h3 id="s6-5-x">Anatomy of the signal</h3>
+<p>A summary, in our words, of the explainer by Berry, Farr and Kijbunchoo reproduced as Fig. 6.5 (p. 226).</p>
+<fig name="anatomy">Schematic waveform divided into inspiral, merger and ringdown, with the method used to compute each part.</fig>
+<table class="plain"><thead><tr><th>Property</th><th>How it shows up in the signal</th></tr></thead><tbody>
+<tr><td><b>Black holes</b></td><td>Each is described by just mass and spin. In a binary the spins keep their size but their directions precess; what we receive also depends on sky position and orientation.</td></tr>
+<tr><td><b>Chirp mass</b></td><td>Fixes how the inspiral evolves; measured to better than a fraction of a percent when many cycles are seen.</td></tr>
+<tr><td><b>Total mass</b></td><td>Sets the timescale. Heavy systems evolve at low frequencies, so mostly merger and ringdown are in band (total mass best measured); light ones show a long inspiral (chirp mass best). GW150914 is in between.</td></tr>
+<tr><td><b>Spin</b></td><td>Precession makes the signal louder and quieter; the heavier hole's spin matters more. Little precession is visible in GW150914.</td></tr>
+<tr><td><b>Amplitude</b></td><td>Halves when distance doubles; grows with mass; depends on inclination and sky position (detectors are most sensitive to sources directly above or below).</td></tr>
+<tr><td><b>Inclination</b></td><td>Face‑on is louder (detectable farther); edge‑on is quieter but shows precession more clearly.</td></tr>
+<tr><td><b>Redshift</b></td><td>Cosmic expansion lowers the frequency, so distant systems look more massive; the amplitude is described by the luminosity distance. In principle this probes the expansion.</td></tr>
+<tr><td><b>Ringdown</b></td><td>Depends on the final black hole's mass and spin. Final mass is slightly below the total (energy radiated); final spin depends on initial spins and orbit.</td></tr>
+<tr><td><b>Sky position</b></td><td>From arrival‑time differences (like locating a sound with two ears), plus relative loudness and phase. More detectors help.</td></tr>
+<tr><td><b>Neutron stars</b></td><td>Inspiral similar, but merger is messier (tidal disruption) before any collapse.</td></tr></tbody></table>
+
+<h3 id="s6-5-2">6.5.2 ★ Multi-messenger astronomy</h3>
+<p>Black‑hole mergers are expected to emit little or no light; neutron‑star mergers can emit across the spectrum because matter is involved. <b>GW170817</b>, the first binary neutron‑star merger seen in GWs, was followed by gamma rays, optical/infrared light and radio. Why a counterpart matters:</p>
+<ul><li><b>Speed of gravity.</b> The gamma‑ray burst arrived only about $1.7\,{\rm s}$ after the GW signal after some 130 million years of travel:</li></ul>
+$$@★ Speed of gravitational waves@ \left|\frac{c_{\rm GW}-c}{c}\right|\lesssim10^{-15}$$
+<p>in excellent agreement with GR, ruling out large classes of alternative theories.</p>
+<ul><li>Much better sky localisation, identifying the host galaxy.</li>
+<li>Information on the environment and the remnant (e.g. whether a black hole forms promptly).</li>
+<li>Support for neutron‑star mergers as sites of <b>r‑process</b> (rapid neutron capture) nucleosynthesis, making heavy elements and powering a <b>kilonova</b>.</li>
+<li>Cosmology: GWs give distance independently ("<b>standard sirens</b>"), the host galaxy gives redshift.</li></ul>
+<p>Different messengers probing one event is <b>multi‑messenger astronomy</b>.</p>
+
+<h2 id="s6-6">6.6 The future of gravitational-wave observations</h2>
+<fig name="spectrum">The gravitational‑wave spectrum: which instrument listens where, on a logarithmic frequency axis (band edges are approximate).</fig>
+<div class="cards3">
+<div class="box def"><p class="bt">LISA (millihertz)</p><p><b>Laser Interferometer Space Antenna</b>, planned by ESA (European Space Agency) for the 2030s: three spacecraft in a triangle with arms of millions of kilometres, free of seismic and gravity‑gradient noise. Targets: massive black‑hole binaries, extreme‑mass‑ratio inspirals, compact binaries in the Milky Way.</p></div>
+<div class="box def"><p class="bt">Pulsar timing arrays (nanohertz)</p><p><b>PTAs</b> monitor pulse arrival times of millisecond pulsars for correlated timing residuals. Targets: a stochastic background from supermassive black‑hole binaries in merging galaxies, and possible cosmological sources.</p></div>
+<div class="box def"><p class="bt">Third generation (ground)</p><p><b>Einstein Telescope</b> and <b>Cosmic Explorer</b> aim at ten times better sensitivity: mergers throughout most of the observable universe, precision tests of GR, neutron‑star matter, GW cosmology.</p></div></div>
+<p>Together these give a broadband gravitational‑wave view of the Universe and establish GW astronomy as a central tool of astrophysics.</p>
+<div class="box margin"><p class="bt">Added remark</p><p>The notes speak of "over twenty orders of magnitude in frequency". The three kinds of instrument above span roughly nanohertz to kilohertz, about twelve orders. Reaching twenty needs searches for primordial waves in the cosmic microwave background (around $10^{-17}\,{\rm Hz}$), which are not discussed in the course.</p></div>
+
+<h2 id="s6-sum">Chapter 6 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>$g=\eta+h$; $h$ changes by $-\pd_\mu\xi_\nu-\pd_\nu\xi_\mu$, curvature does not.</li>
+<li>Lorenz gauge: $\square\bar h_{\mu\nu}=-16\pi GT_{\mu\nu}/c^4$.</li>
+<li>TT gauge exposes two polarisations $h_+$, $h_\times$, transverse, travelling at $c$.</li>
+<li>Observable: oscillating proper distances, i.e. a time‑dependent tidal field.</li>
+<li>$h^{\rm TT}=(2G/c^4r)\ddot Q^{\rm TT}$; $P=(G/5c^5)\langle\dddot Q\,\dddot Q\rangle$.</li>
+<li>Binaries: $f_{\rm GW}=2f_{\rm orb}$, $\dot f\propto\mathcal M^{5/3}f^{11/3}$.</li>
+<li>Detection: 4 km interferometers, $h\sim10^{-21}$, matched filtering.</li>
+<li>GW150914 (black holes) and GW170817 (neutron stars, with light).</li></ul></div>
+<quiz>
+? How many independent polarisations does a gravitational wave have in GR?
++ 2
+- 1
+- 6
+- 10
+> Ten components, minus four (Lorenz), minus four (residual gauge).
+? In TT gauge, a free test mass initially at rest
++ keeps constant coordinates while proper distances oscillate
+- oscillates in coordinate position
+- accelerates along the propagation direction
+- is completely unaffected
+> The coordinates move with the masses.
+? Which quantity is gauge invariant at linear order?
++ The linearised Riemann tensor
+- $h_{\mu\nu}$
+- The Christoffel symbols
+- The trace $h$
+> The shifts in $\xi$ cancel because partial derivatives commute.
+? Why is there no dipole gravitational radiation?
++ Momentum conservation makes the second derivative of the mass dipole vanish
+- Gravity is always attractive
+- The dipole is always zero
+- Waves are longitudinal
+> The first derivative of the mass dipole is the total momentum.
+? A binary orbits at 50 Hz. The dominant gravitational-wave frequency is
++ 100 Hz
+- 50 Hz
+- 25 Hz
+- 200 Hz
+> $f_{\rm GW}=2f_{\rm orb}$.
+? Which mass combination is best measured from an inspiral?
++ $(m_1m_2)^{3/5}/(m_1+m_2)^{1/5}$
+- $m_1+m_2$
+- $m_1/m_2$
+- $m_1-m_2$
+> The chirp mass controls the phase evolution.
+? If the distance to a source doubles, the strain amplitude
++ halves
+- drops by a factor 4
+- is unchanged
+- drops by $\sqrt2$
+> $h\propto1/r$.
+? For $h=10^{-21}$ and 4 km arms, the arm-length change is about
++ $4\times10^{-18}$ m
+- $4\times10^{-15}$ m
+- $4\times10^{-21}$ m
+- 4 nm
+> $\Delta L\sim hL$.
+? What does matched filtering do?
++ Correlates data with theoretical templates, weighted by the noise spectrum
+- Only band-passes the data
+- Adds the two detector outputs
+- Removes all noise exactly
+> See eq. (6.89).
+? GW170817 showed that
++ gravitational waves travel at the speed of light to about $10^{-15}$
+- black holes emit gamma rays
+- LISA works
+- gravitons are massive
+> A gamma-ray burst followed 1.7 s later after 130 million years.
+</quiz>
+<cards>
+Weak-field split || $g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}$
+Gauge transformation || $h'_{\mu\nu}=h_{\mu\nu}-\pd_\mu\xi_\nu-\pd_\nu\xi_\mu$
+Trace-reversed perturbation || $\bar h_{\mu\nu}=h_{\mu\nu}-\tfrac12\eta_{\mu\nu}h$
+Lorenz gauge || $\pd^\mu\bar h_{\mu\nu}=0$
+TT gauge || $h_{0\mu}=0$, $\pd^ih_{ij}=0$, $h^i{}_i=0$
+Strain || Fractional change in separation, $\Delta L/L$.
+Quadrupole formula || $h^{\rm TT}_{ij}=\dfrac{2G}{c^4r}\ddot Q^{\rm TT}_{ij}(t-r/c)$
+Quadrupole luminosity || $\dfrac{G}{5c^5}\langle\dddot Q_{ij}\dddot Q^{ij}\rangle$
+Chirp mass || $(m_1m_2)^{3/5}/(m_1+m_2)^{1/5}$
+Chirp equation || $\dot f=\tfrac{96}{5}\pi^{8/3}(G\mathcal M/c^3)^{5/3}f^{11/3}$
+Fabry–Pérot cavity || Light bounces many times, lengthening the effective path about 300 times.
+Shot noise || Noise from the random arrival of photons; limits high frequencies.
+GW150914 || $36+29\to62\,M_\odot$, detected 14 September 2015.
+Standard siren || A GW source whose distance follows from the waveform itself.
+PTA || Pulsar timing array: nanohertz GW detector.
+</cards>

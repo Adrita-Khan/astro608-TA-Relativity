@@ -1,0 +1,251 @@
+<h2 id="s5-4">5.4 Geodesic motion: orbits of particles and light</h2>
+<p>With the metric known, we ask how test bodies and light move in it. Free motion follows the geodesic equation</p>
+$$@Geodesic equation@ \frac{d^2x^\mu}{d\lambda^2}+\Gamma^\mu{}_{\nu\rho}\frac{dx^\nu}{d\lambda}\frac{dx^\rho}{d\lambda}=0\tag{5.55}$$
+<p>For massive particles we choose $\lambda=\tau$ (proper time); for light $\lambda$ is any affine parameter, since $d\tau=0$ along a null curve. Below, a dot or prime on $t,r,\theta,\varphi$ means $d/d\lambda$.</p>
+<ol class="flow"><li>$\theta$ equation: motion stays in a plane</li><li>$\varphi$ equation: angular momentum $L$</li><li>$t$ equation: energy $E$</li><li>$r$ equation: replaced by a first integral</li><li>One‑dimensional problem in an effective potential</li></ol>
+
+<h3 id="s5-4-1">5.4.1 The θ equation: every orbit is planar</h3>
+<p>The $\theta$ component of (5.55) is</p>
+$$\ddot\theta+\Gamma^\theta{}_{r\theta}\,\dot r\dot\theta+\Gamma^\theta{}_{\theta r}\,\dot\theta\dot r+\Gamma^\theta{}_{\varphi\varphi}\,\dot\varphi^2=0\tag{5.56}$$
+<p>Insert $\Gamma^\theta{}_{r\theta}=1/r$ and $\Gamma^\theta{}_{\varphi\varphi}=-\sin\theta\cos\theta$:</p>
+$$\ddot\theta+\frac2r\,\dot r\dot\theta-\sin\theta\cos\theta\,\dot\varphi^2=0\tag{5.57}$$
+<p>Try $\theta={\rm const}$ (5.58). The first two terms drop out and we need</p>
+$$\sin\theta\cos\theta\,\dot\varphi^2=0\tag{5.59}$$
+<p>For non‑radial motion ($\dot\varphi\neq0$) this requires</p>
+$$\sin\theta\cos\theta=0\quad\Rightarrow\quad\theta\in\{0,\ \pi/2,\ \pi\}\tag{5.60}$$
+<p><mark>$\theta=0,\pi$ describe purely radial motion along the polar axis</mark> (where $\varphi$ is degenerate); <mark>$\theta=\pi/2$ is the equatorial plane</mark>.</p>
+<details class="deriv" open><summary>Why we may always set θ = π/2</summary>
+<p><b>1.</b> The initial position and velocity of a particle, together with the centre, define a plane. By spherical symmetry we may rotate coordinates so that this plane is the equator: $\theta(\lambda_0)=\pi/2$, $\dot\theta(\lambda_0)=0$.</p>
+<p><b>2.</b> The curve $\theta(\lambda)\equiv\pi/2$ solves (5.57) identically.</p>
+<p><b>3.</b> A second‑order ODE has a unique solution for given initial data. So the true motion <i>is</i> that curve: it never leaves the plane.</p></details>
+<p>This is the relativistic version of the Newtonian fact that motion in a central force is planar. From now on $\theta=\pi/2$ and $\sin\theta=1$.</p>
+
+<h3 id="s5-4-2">5.4.2 ★ The φ equation: conserved angular momentum</h3>
+$$\ddot\varphi+2\Gamma^\varphi{}_{r\varphi}\,\dot r\dot\varphi+2\Gamma^\varphi{}_{\theta\varphi}\,\dot\theta\dot\varphi=0\tag{5.61}$$
+<p>With $\Gamma^\varphi{}_{r\varphi}=1/r$ and $\Gamma^\varphi{}_{\theta\varphi}=\cot\theta$:</p>
+$$\ddot\varphi+\frac2r\,\dot r\dot\varphi+2\cot\theta\,\dot\theta\dot\varphi=0\tag{5.62–5.63}$$
+<p>In the equatorial plane $\dot\theta=0$, so $\ddot\varphi+\dfrac2r\dot r\dot\varphi=0$ (5.64). Multiply by $r^2$ and recognise a total derivative:</p>
+$$r^2\ddot\varphi+2r\dot r\dot\varphi=\frac{d}{d\lambda}\big(r^2\dot\varphi\big)=0\tag{5.65}$$
+$$@★ Conserved angular momentum@ L\equiv r^2\frac{d\varphi}{d\lambda}={\rm const}\tag{5.66}$$
+<p>$L$ is conserved because of rotational symmetry. For massive particles ($\lambda=\tau$) it is the <b>angular momentum per unit mass</b>. In the weak‑field, slow‑motion limit $d\tau\simeq dt$ and, with transverse speed $v_\perp=r\,d\varphi/dt$,</p>
+$$L\simeq r^2\frac{d\varphi}{dt}=r\,v_\perp\tag{5.67}$$
+<p>which is the Newtonian expression (Kepler's second law: equal areas in equal times). For photons the normalisation of $\lambda$ is arbitrary, so only the <i>ratio</i> of $L$ to the other conserved quantity $E$ has physical meaning (§5.4.7).</p>
+
+<h3 id="s5-4-3">5.4.3 The t equation: conserved energy</h3>
+$$\ddot t+2\Gamma^t{}_{tr}\,\dot t\dot r=0\tag{5.68}$$
+<details class="deriv" open><summary>Step by step: obtain E</summary>
+<p><b>1.</b> The needed ingredients: $g_{tt}=-(1-r_s/r)c^2$, $g^{tt}=-1/[(1-r_s/r)c^2]$, $\partial_r g_{tt}=-c^2r_s/r^2$. Therefore</p>
+$$\Gamma^t{}_{tr}=\tfrac12 g^{tt}\partial_r g_{tt}=\frac12\,\frac{r_s}{r^2(1-r_s/r)}\tag{5.69}$$
+<p><b>2.</b> Insert into (5.68):</p>
+$$\ddot t+\frac{r_s}{r^2(1-r_s/r)}\,\dot t\dot r=0\tag{5.70}$$
+<p><b>3.</b> Multiply by $(1-r_s/r)$. Because $\dfrac{d}{d\lambda}(1-r_s/r)=\dfrac{r_s}{r^2}\dot r$, the left side is a total derivative:</p>
+$$\frac{d}{d\lambda}\left[\left(1-\frac{r_s}r\right)\dot t\right]=0\tag{5.71}$$</details>
+$$@★ Conserved energy@ E\equiv\left(1-\frac{r_s}r\right)c^2\,\frac{dt}{d\lambda}={\rm const}\tag{5.72}$$
+<p>$E$ is conserved because the metric does not depend on $t$ (time‑translation symmetry).</p>
+
+<h4>What does E mean physically? Massive particles</h4>
+<p>An observer with four‑velocity $u^\mu$ measures the energy of a particle with four‑momentum $p^\mu$ as</p>
+$$@Energy measured by an observer@ E_{\rm obs}=-p^\mu u_\mu\tag{5.73}$$
+<p>A static observer has $u^\mu=\big((1-r_s/r)^{-1/2},0,0,0\big)$, which satisfies $u^\mu u_\mu=-c^2$. With $p^t=m\,dt/d\tau_{\rm part}$ (here $\tau_{\rm part}$ is the particle's own proper time):</p>
+$$E_{\rm obs}=-g_{tt}p^tu^t=c^2\sqrt{1-\frac{r_s}r}\,p^t=mc^2\sqrt{1-\frac{r_s}r}\,\frac{dt}{d\tau_{\rm part}}\tag{5.74}$$
+<p>At infinity the square root is 1:</p>
+$$\lim_{r\to\infty}E_{\rm obs}=mc^2\,\frac{dt}{d\tau_{\rm part}}\tag{5.75}$$
+<p>and the constant (5.72) tends to $E\to c^2\,dt/d\lambda$ (5.76). So with $\lambda=\tau$, <mark>$E$ is the energy per unit rest mass measured by static observers at infinity</mark>. Because $E$ is constant, it may be computed while the particle is at any finite $r$; its interpretation uses asymptotic flatness. At infinity special relativity applies:</p>
+$$E\to\gamma c^2\tag{5.77}$$
+<p>At finite $r$ the factor $(1-r_s/r)$ in (5.72) accounts for gravitational time dilation. Combining (5.72) and (5.74) gives a useful formula: $E_{\rm obs}(r)=mE/\sqrt{1-r_s/r}$.</p>
+<div class="box check"><p class="bt">Check this in the notes (eq. 5.75)</p><p>As printed, (5.75) is garbled. It should read $\lim_{r\to\infty}E_{\rm obs}=mc^2\,dt/d\tau_{\rm part}$, as above.</p></div>
+
+<h4>Massless particles</h4>
+<p>A photon has $p^\mu=(\tilde E/c,\vec p)$ with $\tilde E=c|\vec p|=h\nu$. Its tangent $k^\mu=dx^\mu/d\lambda$ obeys $k^\mu k_\mu=0$. Rescaling the affine parameter, $\lambda'=a\lambda+b$, rescales $k'^\mu=k^\mu/a$. At infinity $E\to c^2\,dt/d\lambda$ (5.78); we use the freedom in $a$ to <i>choose</i> $\lambda$ so that $E$ equals the photon energy at infinity. Then $k^\mu$ is the four‑momentum, and a static observer measures</p>
+$$E_{\rm obs}=c^2p^t\tag{5.79}$$
+<p>far away. Conservation of $E$ then reproduces the gravitational redshift (5.52): $E_{\rm obs}(r)\propto (1-r_s/r)^{-1/2}$, so frequency drops as light climbs out.</p>
+<details class="adv"><summary>Advanced material: E and L from Killing vectors</summary>
+<p>If $\xi^\mu$ is a Killing vector and $k^\mu$ the tangent of a geodesic, then</p>
+$$@Killing conservation law@ \xi_\mu k^\mu={\rm const}\ \text{along the geodesic}\tag{5.80}$$
+$$k^\nu\nabla_\nu(\xi_\mu k^\mu)=\underbrace{k^\nu k^\mu\,\nabla_\nu\xi_\mu}_{0\ \text{(Killing eq.)}}+\xi_\mu\underbrace{k^\nu\nabla_\nu k^\mu}_{0\ \text{(geodesic eq.)}}=0\tag{5.81}$$
+<p>The first term vanishes because $k^\nu k^\mu$ is symmetric while $\nabla_\nu\xi_\mu$ is antisymmetric.</p>
+<p><b>Rotations:</b> $\xi_{(\varphi)}=\partial_\varphi$, components $(0,0,0,1)$ (5.82), giving $L=\xi^{(\varphi)}_\mu k^\mu$ (5.83), with $k=u$ for massive particles.</p>
+<p><b>Time translations:</b> $\xi_{(t)}=\partial_t$, components $(1,0,0,0)$ (5.84), giving</p>
+$$E=-p_\mu\,\xi^\mu_{(t)}=-g_{tt}\,p^t\tag{5.85}$$
+<p>Far away $\xi_{(t)}$ coincides with the four‑velocity of observers at rest at infinity. So $E=\gamma c^2$ per unit mass there; for light it is proportional to the frequency measured at infinity. Locally measured energies differ because local clocks run differently.</p>
+<div class="box check no-flag"><p class="bt">Check this in the notes (eq. 5.81)</p><p>The printed $\nabla_\nu(\xi_\mu k^\mu)=0$ is too strong. Only the derivative <i>along</i> the geodesic, $k^\nu\nabla_\nu(\xi_\mu k^\mu)$, vanishes.</p></div></details>
+<div class="box key"><p class="bt">Symmetry → conservation law</p><p>Time translation → $E$. Rotation → $L$ (and planarity). Normalisation of the four‑velocity → a third constant. Three constants for the three non‑trivial coordinates $(t,r,\varphi)$: the motion is completely solvable.</p></div>
+
+<h3 id="s5-4-4">5.4.4 ★ The radial equation and the effective potential</h3>
+<p>The $r$ component of the geodesic equation (5.86) reads</p>
+$$\ddot r+\Gamma^r{}_{tt}\dot t^2+\Gamma^r{}_{rr}\dot r^2+\Gamma^r{}_{\theta\theta}\dot\theta^2+\Gamma^r{}_{\varphi\varphi}\dot\varphi^2=0\tag{5.87}$$
+<table class="plain"><thead><tr><th>Christoffel symbol</th><th>Value</th><th>Eq.</th></tr></thead><tbody>
+<tr><td>$\Gamma^r{}_{tt}$</td><td>$\tfrac12(1-r_s/r)\,c^2r_s/r^2$</td><td>5.88</td></tr>
+<tr><td>$\Gamma^r{}_{rr}$</td><td>$-\tfrac12\,r_s/\big[r^2(1-r_s/r)\big]$</td><td>5.89</td></tr>
+<tr><td>$\Gamma^r{}_{\theta\theta}$</td><td>$-(1-r_s/r)\,r$</td><td>5.90</td></tr>
+<tr><td>$\Gamma^r{}_{\varphi\varphi}$</td><td>$-(1-r_s/r)\,r\sin^2\theta$</td><td>5.91</td></tr></tbody></table>
+<p>Substituting gives (5.92); in the equatorial plane,</p>
+$$\ddot r+\frac12\left(1-\frac{r_s}r\right)\frac{c^2r_s}{r^2}\dot t^2-\frac12\,\frac{r_s}{r^2(1-r_s/r)}\dot r^2-\left(1-\frac{r_s}r\right)r\,\dot\varphi^2=0\tag{5.93}$$
+<p>These equations are non‑linear and coupled; solving them directly needs numerics. There is a better way: use a <b>first integral</b>, a conserved relation containing only first derivatives. It is the normalisation of the tangent vector:</p>
+$$k^\mu k_\mu=\varepsilon,\qquad\varepsilon=\begin{cases}-c^2&\text{massive}\\ 0&\text{massless (null)}\end{cases}\tag{5.94}$$
+<details class="deriv" open><summary>Step by step: from (5.94) to a one‑dimensional problem</summary>
+<p><b>1.</b> Write it out at $\theta=\pi/2$:</p>
+$$-\left(1-\frac{r_s}r\right)c^2\dot t^2+\left(1-\frac{r_s}r\right)^{-1}\dot r^2+r^2\dot\varphi^2=\varepsilon\tag{5.95}$$
+<p><b>2.</b> Eliminate velocities with the constants: $\dot t=E/\big[c^2(1-r_s/r)\big]$ and $\dot\varphi=L/r^2$:</p>
+$$-\frac{E^2}{c^2(1-r_s/r)}+\frac{\dot r^2}{1-r_s/r}+\frac{L^2}{r^2}=\varepsilon$$
+<p><b>3.</b> Multiply by $(1-r_s/r)$ and rearrange.</p></details>
+$$@★ Radial equation of motion@ \left(\frac{dr}{d\lambda}\right)^2+V_{\rm eff}(r;L)=\frac{E^2}{c^2}\tag{5.96}$$
+$$@★ Effective potential@ V_{\rm eff}(r;L)=\left(1-\frac{r_s}r\right)\left(\frac{L^2}{r^2}-\varepsilon\right)\tag{5.97}$$
+<nota>
+$V_{\rm eff}$ :: effective potential (units of speed²) :: packs gravity, centrifugal barrier and the GR correction into one curve
+$E^2/c^2$ :: the "total energy" of the 1D problem :: horizontal line on the potential plot
+$L$ :: angular momentum per unit mass :: sets the height of the centrifugal barrier
+$\varepsilon$ :: norm of the tangent vector :: switches between massive ($-c^2$) and null ($0$)
+$\lambda$ :: affine parameter :: plays the role of time for the fictitious particle
+</nota>
+<p>It looks like energy conservation for a fictitious particle moving in one dimension, with $\lambda$ as time. How to read the plot:</p>
+<ul><li>Motion is possible only where $E^2/c^2\ge V_{\rm eff}(r)$ (5.98), since $\dot r^2\ge0$.</li>
+<li>Where $E^2/c^2=V_{\rm eff}$ the radial velocity vanishes: a <b>turning point</b> (periapsis = closest approach, apoapsis = farthest).</li>
+<li>No turning point on the way in or out: the particle <b>plunges</b> or <b>escapes</b>.</li>
+<li><b>Circular orbit</b> at $r_0$: $E^2/c^2=V_{\rm eff}(r_0)$ <i>and</i> $V'_{\rm eff}(r_0)=0$. It is stable at a minimum, unstable at a maximum.</li></ul>
+<widget name="orbit">Effective‑potential and orbit explorer. Choose timelike or light, set $L$ and the energy, then watch the radial motion in the potential and the actual path in the equatorial plane side by side.</widget>
+
+<h3 id="s5-4-5">5.4.5 ★ Timelike orbits: classification and the ISCO</h3>
+<p>For a massive particle $\varepsilon=-c^2$:</p>
+$$V_{\rm eff}(r)=\left(1-\frac{r_s}r\right)\left(c^2+\frac{L^2}{r^2}\right)\tag{5.99}$$
+<p>Limits: $V_{\rm eff}(r_s)=0$ (5.100) and $V_{\rm eff}\to c^2$ as $r\to\infty$ (5.101), the rest energy.</p>
+<details class="deriv" open><summary>Step by step: where are the circular orbits?</summary>
+<p><b>1.</b> Expand: $V=c^2-\dfrac{c^2r_s}{r}+\dfrac{L^2}{r^2}-\dfrac{r_sL^2}{r^3}$.</p>
+<p><b>2.</b> Differentiate and multiply by $r^4$:</p>
+$$V'=0\iff c^2r_s\,r^2-2L^2r+3r_sL^2=0$$
+<p><b>3.</b> A real root needs a non‑negative discriminant, $4L^4-12c^2r_s^2L^2\ge0$:</p>
+$$L\ge\sqrt3\,c\,r_s\tag{5.102}$$
+<p><b>4.</b> Solve the quadratic, with $\ell\equiv L/(c\,r_s)$:</p>
+$$r_\pm=r_s\left(\ell^2\pm\ell\sqrt{\ell^2-3}\right)\tag{5.103}$$</details>
+<div class="cols">
+<fig name="rpm">Fig. 5.2: the two circular‑orbit radii against $\ell=L/(c\,r_s)$. The outer branch (minima, stable) and inner branch (maxima, unstable) merge at $3r_s$ when $\ell=\sqrt3$. As $\ell\to\infty$, $r_-\to\tfrac32 r_s$.</fig>
+<fig name="veff">Fig. 5.3: timelike effective potential for four values of $\ell$. Squares mark maxima (unstable), circles minima (stable).</fig></div>
+<p>So there is a <b>barrier</b> at $r_-$ and a <b>stable orbit</b> at $r_+$. At $\ell=\sqrt3$ they merge into an inflection point at $3r_s$. For smaller $\ell$ the potential is monotonic: no circular orbits, and even non‑radial motion plunges. This has <b>no Newtonian analogue</b>: in Newtonian gravity any $L\neq0$ gives an infinitely high centrifugal barrier.</p>
+
+<h4>Classification of trajectories</h4>
+<div class="cards3">
+<div class="box def"><p class="bt">Radial ($L=0$)</p><p>$V_{\rm eff}=c^2(1-r_s/r)$ (5.104). If $E<c^2$ there is one turning point: the particle cannot reach infinity and eventually falls in. If $E\ge c^2$ it falls in from, or escapes to, infinity.</p></div>
+<div class="box def"><p class="bt">Bound ($E<c^2$, $L\neq0$)</p><p>Oscillates between periapsis and apoapsis. The orbit does not close: <b>relativistic precession</b>. Near the unstable orbit it can "whirl" many times before moving out again (zoom–whirl).</p></div>
+<div class="box def"><p class="bt">Unbound ($E\ge c^2$)</p><p>One turning point → scattering with a finite deflection. No turning point → plunge to $r_s$ in finite proper time. The boundary between them is the unstable circular orbit at the barrier top.</p></div></div>
+
+<h4>Circular orbits in detail</h4>
+<p>Circular means $dr/d\tau=0$ and $d^2r/d\tau^2=0$ (5.105), equivalently $E^2/c^2=V_{\rm eff}$ and $V'_{\rm eff}=0$ (5.106). Solving $V'=0$ for $L$:</p>
+$$L^2(r_0)=\frac{c^2r_s\,r_0^2}{2r_0-3r_s},\qquad r_0>\tfrac32r_s\tag{5.107}$$
+<p>and substituting into $E^2/c^2=V_{\rm eff}$:</p>
+$$\frac{E}{c^2}=\frac{1-r_s/r_0}{\sqrt{1-3r_s/(2r_0)}}\tag{5.108}$$
+<p><b>Stable</b> for $r_0>3r_s$; <b>unstable</b> for $\tfrac32r_s<r_0<3r_s$.</p>
+$$@★ Innermost stable circular orbit (ISCO)@ r_{\rm ISCO}=3r_s=\frac{6GM}{c^2}\tag{5.109}$$
+<div class="box key"><p class="bt">★ ISCO</p><p><mark>The innermost stable circular orbit. No stable timelike circular orbits exist below this radius.</mark> It sets the inner edge of thin accretion discs and marks where the inspiral of a small body turns into a plunge.</p></div>
+<div class="box example"><p class="bt">Worked example (added): energy released in accretion</p><p>At $r_0=3r_s$, (5.108) gives $E/c^2=\sqrt{8/9}\approx0.943$. Matter that spirals slowly from far away ($E=c^2$) to the ISCO must have radiated about $5.7\%$ of its rest energy, far more than the $\approx0.7\%$ of hydrogen fusion.</p></div>
+
+
+<flow title="Fate of a massive particle arriving from outside the potential barrier">
+a?: Is $L>\sqrt3\,c\,r_s$, so that a barrier exists?
+b*: No barrier: an inward-moving particle reaches the horizon
+c?: Is $E^2/c^2$ above the top of the barrier?
+d*: Over the top: it plunges
+e?: Is $E\ge c^2$ (unbound)?
+f*: Scatters and escapes
+g*: Bound, precessing orbit (or a circle at the minimum)
+a > b : no
+a > c : yes
+c > d : yes
+c > e : no
+e > f : yes
+e > g : no
+</flow>
+
+<h3 id="s5-4-6">5.4.6 Newtonian limit and post‑Newtonian corrections</h3>
+<p>Newtonian orbits obey</p>
+$$\tfrac12\left(\frac{dr}{dt}\right)^2+V_N(r)=E_N\tag{5.110}$$
+$$V_N(r)=-\frac{GM}{r}+\frac{L^2}{2r^2}\tag{5.111}$$
+<p>where the centrifugal term guarantees a turning point for every $L\neq0$. The relativistic equation $(dr/d\tau)^2+V_{\rm eff}=E^2/c^2$ (5.112) has the <i>exact</i> potential</p>
+$$V_{\rm eff}=c^2-\frac{c^2r_s}{r}+\frac{L^2}{r^2}-\frac{r_sL^2}{r^3}\tag{5.113}$$
+<p>Comparing term by term is misleading, because $E$, $\tau$ and $r$ do not mean quite the same as $E_N$, $t$ and distance. <mark>Take a systematic weak‑field, slow‑motion limit</mark> with two small parameters:</p>
+$$\varepsilon_G=\frac{r_s}r\ll1,\qquad\varepsilon_v=\frac{v^2}{c^2}\ll1\tag{5.114}$$
+<p>For bound systems the virial theorem ties them together:</p>
+$$\frac{v^2}{c^2}\sim\frac{GM}{rc^2}\sim\frac{r_s}r\tag{5.115}$$
+<p>So one counts powers of $1/c^2$: order $(1/c^2)^0$ is <b>0PN</b> (Newtonian), order $(1/c^2)^1$ is <b>1PN</b>, and so on (PN = post‑Newtonian).</p>
+<details class="deriv" open><summary>Step by step: recover Newton</summary>
+<p><b>1.</b> The energy per unit mass splits into rest energy plus Newtonian energy (as in $\gamma c^2\approx c^2+\tfrac12v^2$):</p>
+$$E=c^2+E_N+O(1/c^2)\tag{5.116}$$
+<p><b>2.</b> Square:</p>
+$$\frac{E^2}{c^2}=c^2+2E_N+O(1/c^2)\tag{5.117}$$
+<p><b>3.</b> Insert into (5.112), subtract $c^2$ and halve:</p>
+$$\tfrac12\left(\frac{dr}{d\tau}\right)^2+\tfrac12\big(V_{\rm eff}-c^2\big)=E_N+O(1/c^2)\tag{5.118}$$
+<p><b>4.</b> Relate $\tau$ to $t$. From (5.72),</p>
+$$\frac{dt}{d\tau}=\frac{E}{c^2}\left(1-\frac{r_s}r\right)^{-1}\tag{5.119}$$
+$$\frac{dt}{d\tau}=1+\frac{E_N+2GM/r}{c^2}+O(c^{-4})\tag{5.120}$$
+<p>Using $E_N=\tfrac12v^2-GM/r$ this is $1+v^2/2c^2+GM/rc^2$: special‑relativistic time dilation plus gravitational redshift. Both are 1PN, so replacing $\tau$ by $t$ changes the radial equation only at higher order.</p></details>
+<p>The potential in (5.118) is $\tfrac12(V_{\rm eff}-c^2)=V_N+$ one extra term:</p>
+$$@Leading relativistic correction@ \delta V=-\frac{GM\,L^2}{c^2r^3}\tag{5.121}$$
+<p>It is attractive and weakens the centrifugal barrier. This single term is responsible for perihelion precession, unstable circular orbits, the ISCO and the plunge.</p>
+<table class="plain"><thead><tr><th>Piece of $\tfrac12(V_{\rm eff}-c^2)$</th><th>Behaviour</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>$-GM/r$</td><td>attractive, long range</td><td>Newtonian gravity</td></tr>
+<tr><td>$+L^2/2r^2$</td><td>repulsive</td><td>centrifugal barrier</td></tr>
+<tr><td>$-GML^2/c^2r^3$</td><td>attractive, short range</td><td>new in GR</td></tr></tbody></table>
+
+<h3 id="s5-4-7">5.4.7 ★ Null orbits: light, the photon sphere and capture</h3>
+<p>For light $\varepsilon=0$:</p>
+$$V_{\rm eff}(r)=\left(1-\frac{r_s}r\right)\frac{L^2}{r^2}\tag{5.122}$$
+<p>with $V_{\rm eff}(r_s)=0$ (5.123) and $V_{\rm eff}\to0$ as $r\to\infty$ (5.124). Setting $V'=0$ gives a <b>single maximum</b> at</p>
+$$r=\tfrac32r_s=\frac{3GM}{c^2}\tag{5.125}$$
+<p>of height $V_{\max}=4L^2/(27r_s^2)$. Changing $L$ only rescales the curve; it does not move the peak.</p>
+<fig name="vnull">Fig. 5.4: the null effective potential in units of $L^2/r_s^2$. The maximum $4/27\approx0.148$ sits at $r=1.5\,r_s$.</fig>
+<h4>The impact parameter</h4>
+<p>A photon orbit has constants $E$ and $L$ (5.126), but neither is meaningful alone because $\lambda$ can be rescaled. Their ratio is:</p>
+$$@★ Impact parameter@ b\equiv\frac{cL}{E}\tag{5.127}$$
+<p>Far from the mass, $E\to c^2\,dt/d\lambda$ and $L=r^2d\varphi/d\lambda$ (5.128), so</p>
+$$b=\frac{r^2\,d\varphi}{c\,dt}\tag{5.129}$$
+<p>$b$ has dimensions of length. It is <b>the perpendicular distance between the centre and the straight line along which the photon approaches from far away</b>. It measures the ratio of transverse to longitudinal photon momentum, and it is unchanged by rescaling $\lambda$.</p>
+<fig name="impact">The impact parameter $b$ and the three fates of incoming light. The dashed circle is the photon sphere at $1.5\,r_s$; the filled disc is $r\le r_s$. Paths are computed from the null geodesic equation.</fig>
+<table class="plain"><thead><tr><th>Impact parameter</th><th>What happens</th></tr></thead><tbody>
+<tr><td>$b=0$ (radial)</td><td>$V_{\rm eff}=0$: straight in or straight out; reaches $r_s$ only as $t\to\infty$</td></tr>
+<tr><td>$0<b<b_{\rm crit}$</td><td><b>capture</b></td></tr>
+<tr><td>$b=b_{\rm crit}$</td><td>spirals asymptotically onto the photon sphere (ideally infinitely many turns)</td></tr>
+<tr><td>$b>b_{\rm crit}$</td><td><b>scattering</b>: one turning point, finite deflection (light bending)</td></tr></tbody></table>
+<details class="deriv" open><summary>Step by step: the critical impact parameter</summary>
+<p>Light passes over the barrier if $E^2/c^2>V_{\max}=4L^2/27r_s^2$. Dividing by $L^2$ and using $E^2/(c^2L^2)=1/b^2$:</p>
+$$\frac1{b^2}>\frac{4}{27r_s^2}\quad\Longleftrightarrow\quad b<\frac{3\sqrt3}{2}r_s$$</details>
+$$@★ Critical impact parameter@ b_{\rm crit}=\frac{3\sqrt3}{2}\,r_s\approx2.598\,r_s$$
+<p>Seen from finite radius: a photon emitted <i>inside</i> $1.5r_s$ whose $E^2/c^2<V_{\max}$ cannot cross the barrier outwards and falls back.</p>
+<h4>Circular light orbits</h4>
+<p>They need $\dot r=0$ and $\ddot r=0$ (5.130), i.e. $E^2/c^2=V_{\rm eff}$ and $V'_{\rm eff}=0$ (5.131):</p>
+$$@★ Photon sphere@ r_0=\tfrac32r_s=\frac{3GM}{c^2}\tag{5.132}$$
+<p>Since $V''_{\rm eff}(r_0)<0$ (5.133), the orbit is <b>unstable</b>. There are no stable circular null orbits.</p>
+<div class="box margin"><p class="bt">Added note: what would Newton say?</p><p>The notes say that deflection and trapping of massless particles has no Newtonian counterpart, since in GR everything, massive or not, follows geodesics. Historically, a Newtonian "light corpuscle" moving at $c$ would also be bent, but by exactly <b>half</b> the relativistic value. The factor of 2 is what the 1919 eclipse measurement tested.</p></div>
+
+<div class="box example"><p class="bt">Added beyond the notes: the classic Solar-System tests</p>
+<p>The orbit equations above lead to two famous weak‑field results. They are quoted here without derivation.</p>
+<ul><li><b>Perihelion advance</b> per orbit of semi‑major axis $a$ and eccentricity $e$: $\Delta\varphi=\dfrac{6\pi GM}{c^2a(1-e^2)}$. For Mercury this adds up to about $43''$ per century.</li>
+<li><b>Deflection of light</b> with impact parameter $b\gg r_s$: $\alpha=\dfrac{4GM}{c^2b}=\dfrac{2r_s}{b}$. At the solar limb it is about $1.75''$.</li></ul></div>
+
+
+<flow title="Fate of light coming in from far away">
+a?: Compare the impact parameter $b$ with $b_{\rm crit}=\tfrac{3\sqrt3}{2}r_s$
+b*: $b<b_{\rm crit}$: captured
+c*: $b=b_{\rm crit}$: winds onto the photon sphere
+d*: $b>b_{\rm crit}$: deflected, then escapes
+a > b
+a > c
+a > d
+</flow>
+
+<h2 id="s5-5">5.5 Causal structure of the Schwarzschild spacetime</h2>
+<p>Is something special happening at $r=r_s$, or are the coordinates failing? <mark>The standard Schwarzschild (Droste–Hilbert) coordinates are not physical; their strange behaviour there is an artifact of the coordinate system.</mark> <mark>Eddington–Finkelstein and Kruskal–Szekeres coordinates describe the behaviour of causal curves</mark> (all allowed worldlines) smoothly across $r_s$ and give the maximal analytic extension of the spacetime.</p>
+<p>It is enough to keep radial motion, i.e. the $(t,r)$ plane.</p>
+
+<h3 id="s5-5-1">5.5.1 Light cones in Droste–Hilbert coordinates</h3>
+<p>Integrating (5.48) for radial light:</p>
+$$ct=\pm\left(r+r_s\ln\left|\frac{r}{r_s}-1\right|\right)+{\rm const}\tag{5.134}$$
+$$\frac{dr}{dt}=\pm c\left(1-\frac{r_s}{r}\right)\tag{5.135}$$
+<fig name="conesDH">Fig. 5.5 (circled in the annotated notes): radial null geodesics and future light cones in Droste–Hilbert coordinates, at $r/r_s=1.85,\ 1.15,\ 0.85,\ 0.15$. Outside, cones narrow as $r\to r_s$; inside, they lie on their side and open toward $r=0$.</fig>
+<div class="cols">
+<div class="box def"><p class="bt">Outside, $r>r_s$</p><ul>
+<li>Far away the cones are at ±45°: <mark>local recovery of special relativity far from the gravitating source</mark>.</li>
+<li>Approaching $r_s$, <mark>the outgoing and ingoing null directions tilt toward the vertical, and at $r=r_s$ the cone collapses into a degenerate vertical line</mark>.</li>
+<li><mark>An infalling object reaches $r_s$ only after infinite coordinate time $t$ as measured by a distant observer.</mark></li></ul></div>
+<div class="box def"><p class="bt">Inside, $r<r_s$</p><ul>
+<li><mark>The roles of $t$ and $r$ are interchanged</mark>: $r$ is a timelike coordinate and $t$ spacelike.</li>
+<li>The cones are tipped toward decreasing $r$: <mark>all future‑directed causal directions point toward the singularity $r=0$</mark>.</li>
+<li>Moving to larger $r$ is as impossible as going back in time.</li></ul></div></div>
